@@ -3,6 +3,7 @@ message: "If you use this code or data, please cite the article."
 title: "UEDO-ES: code, raw runs and statistical analysis"
 type: software
 license: MIT
+doi: https://doi.org/10.5281/zenodo.25019134
 authors:
   - family-names: Agudelo
     given-names: Juan Felipe
