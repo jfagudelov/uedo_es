@@ -1,5 +1,7 @@
 # UEDO-ES: code, raw runs and analysis
 
+https://doi.org/10.5281/zenodo.25019134
+
 Code and data to reproduce every result of the paper
 
 > J. F. Agudelo, D. F. Fonseca, D. Sanin-Villa. *UEDO-ES: a simple elitist algorithm with fixed
