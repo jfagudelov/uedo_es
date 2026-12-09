@@ -1,0 +1,28 @@
+Tuning, best trial 88, value 1.4, CEC TRAIN rank 1.3, engineering TRAIN rank 1.5
+  parameters {'N': 30, 'sigma0': 0.804793920560987, 'phi': 0.7561995064113081, 'c': 1.2019973575504492}
+  fANOVA {'N': 0.42564937602794134, 'phi': 0.3724050773622079, 'c': 0.13439618565024022, 'sigma0': 0.06754936095961056}
+
+Hand-set UEDO-ES (normalize = False) in place of the tuned one, 119 CEC pairs
+  Friedman mean rank: UEDO-ES hand-set 4.52, jSOa 4.61, L-SHADE 4.67, jSO 4.67, NL-SHADE-LBC 5.36, GBO 7.29, ABC 7.49, MVO 7.58, RUN 7.76, PSO 7.91, GA 8.13, GWO 9.48, NRBO 11.53
+  signed-rank, hand-set vs: MVO p=3.1e-10+, GBO p=1.2e-11+, NRBO p=2.7e-19+, RUN p=5.4e-09+, GWO p=5.8e-18+, PSO p=3.9e-12+, ABC p=2.5e-07+, GA p=9.6e-11+, L-SHADE p=0.13=, jSO p=0.01-, jSOa p=0.039-, NL-SHADE-LBC p=0.53=
+  same with Holm over the 12: MVO p=2.1e-09+, GBO p=1e-10+, NRBO p=3.3e-18+, RUN p=3.2e-08+, GWO p=6.4e-17+, PSO p=3.9e-11+, ABC p=1.2e-06+, GA p=7.7e-10+, L-SHADE p=0.26=, jSO p=0.04-, jSOa p=0.12=, NL-SHADE-LBC p=0.53=
+  tuned vs hand-set signed-rank p=7e-10 (+ for the tuned version)
+
+Photovoltaic allocation, 69-bus network
+reference 1919.99 kWh/day, 1 % target = 1939.19
+              runs  median_10%  median_25%  median_50%  median_100%  std_100%     best  reach_1%  evals_1%_median  feasible
+algorithm                                                                                                                  
+ABC             30     1960.74     1940.13     1927.52      1922.55      2.20  1920.33        30           4000.0        30
+jSO             30     2030.29     1992.52     1968.76      1922.95      6.23  1920.05        29          13702.0        30
+jSOa            30     2054.03     1994.23     1970.20      1923.50      6.42  1920.09        29          13161.0        30
+UEDO-ES         30     1990.41     1949.78     1930.37      1923.68      7.29  1920.14        28           4846.0        30
+L-SHADE         30     2047.51     1987.19     1967.31      1924.82      2.68  1921.35        30          13631.0        30
+NL-SHADE-LBC    30     2050.54     2004.37     1974.38      1927.13      6.22  1920.87        28          11735.0        30
+GA              30     1943.02     1936.84     1935.44      1929.84     13.39  1920.03        25           1952.0        30
+GBO             30     1949.10     1935.72     1931.27      1930.59      7.86  1920.03        27           2778.0        30
+PSO             30     1954.89     1940.14     1933.83      1932.20      7.53  1920.00        26           3813.0        30
+MVO             30     1986.84     1964.44     1949.94      1936.08     11.54  1920.29        23          11684.0        30
+RUN             30     2033.84     1963.48     1947.45      1944.36      9.54  1921.13         8           7778.5        30
+GWO             30     1992.16     1971.14     1957.59      1947.91      9.43  1927.54         4          13691.5        30
+NRBO            30     1983.31     1968.79     1965.40      1963.43     13.90  1949.24         0              inf        30
+

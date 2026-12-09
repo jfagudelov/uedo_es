@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article."
+title: "UEDO-ES: code, raw runs and statistical analysis"
+type: software
+license: MIT
+authors:
+  - family-names: Agudelo
+    given-names: Juan Felipe
+    affiliation: "Universidad EAFIT"
+  - family-names: Fonseca
+    given-names: Diego Fernando
+    affiliation: "Universidad EAFIT"
+  - family-names: Sanin-Villa
+    given-names: Daniel
+    affiliation: "Universidad EAFIT"
+    orcid: "https://orcid.org/0000-0001-6853-340X"
+preferred-citation:
+  type: article
+  title: "UEDO-ES: a simple elitist algorithm with fixed parameters, competitive with adaptive differential evolution under a short evaluation budget"
+  authors:
+    - family-names: Agudelo
+      given-names: Juan Felipe
+    - family-names: Fonseca
+      given-names: Diego Fernando
+    - family-names: Sanin-Villa
+      given-names: Daniel
+  status: submitted

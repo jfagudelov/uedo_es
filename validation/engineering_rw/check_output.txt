@@ -1,0 +1,11 @@
+1. Optima
+  eng-PressureVessel     f(x*) = 6059.714407  f* = 6059.714335  max g/scale = 7.8e-09  (discrete, optimum of the literature)
+  eng-WeldedBeam         f(x*) = 1.724852309  f* = 1.724852309  max g/scale = 0.0e+00  SLSQP 200 starts 1.724852309
+  eng-Spring             f(x*) = 0.01266523281  f* = 0.0126652328  max g/scale = 2.9e-09  SLSQP 200 starts 0.01266523279
+  eng-ThreeBarTruss      f(x*) = 263.8958434  f* = 263.8958434  max g/scale = 0.0e+00  SLSQP 200 starts 263.8958431
+  eng-SpeedReducer       f(x*) = 2994.471066  f* = 2994.471066  max g/scale = 2.7e-10  SLSQP 200 starts 2994.471065
+  eng-CantileverBeam     f(x*) = 1.33995636  f* = 1.339956361  max g/scale = 7.0e-10  SLSQP 200 starts 1.33995636
+  eng-IBeam              f(x*) = 0.01307411891  f* = 0.01307411891  max g/scale = -2.3e-10  SLSQP 200 starts 0.0130741189
+  eng-DiscClutchBrake    f(x*) = 0.2352424579  f* = 0.235242458  max g/scale = 0.0e+00  (discrete, optimum of the literature)
+
+2. Octave not installed, comparison with the official code skipped

@@ -1,0 +1,1456 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{booktabs,adjustbox,multirow,graphicx,float,amsmath,rotating}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\begin{document}
+\section*{Supplementary material}
+\subsection*{Friedman test on the median error}
+\begin{table}[H]
+\centering
+\caption{Friedman mean rank on the median error (lower is better), Friedman statistic $\chi^2_F$ (12 degrees of freedom) with its p-value. 15000 evaluations, 30 runs}
+\label{tab:s_friedman}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccccccccccccc}
+\toprule
+Suite & UEDO-ES & MVO & GBO & NRBO & RUN & GWO & PSO & ABC & GA & L-SHADE & jSO & jSOa & NL-SHADE-LBC & $\chi^2_F$ & Friedman $p$ \\
+\midrule
+CEC 2005 D=10 & 3.78 & 8.56 & 7.34 & 11.62 & 8.38 & 9.56 & 7.74 & 7.58 & 9.32 & \textbf{3.28} & 4.00 & 4.24 & 5.60 & 134.18 & 8.9E-23 \\
+CEC 2005 D=30 & \textbf{3.24} & 6.16 & 6.76 & 10.68 & 7.24 & 8.84 & 8.08 & 8.44 & 7.40 & 6.48 & 5.80 & 5.12 & 6.76 & 66.90 & 1.2E-09 \\
+CEC 2005 D=50 & \textbf{3.04} & 5.60 & 6.80 & 10.56 & 7.52 & 8.20 & 6.72 & 8.84 & 7.48 & 7.12 & 6.12 & 5.20 & 7.80 & 66.64 & 1.4E-09 \\
+CEC 2020 D=10 & 4.00 & 9.10 & 7.50 & 12.20 & 9.30 & 10.50 & 7.40 & 6.90 & 8.80 & \textbf{3.10} & 4.00 & 4.40 & 3.80 & 67.82 & 8.2E-10 \\
+CEC 2020 D=20 & \textbf{2.90} & 8.20 & 7.60 & 12.40 & 7.60 & 10.00 & 7.30 & 6.60 & 7.70 & 5.00 & 5.20 & 5.90 & 4.60 & 47.53 & 3.8E-06 \\
+CEC 2022 D=10 & 4.67 & 9.58 & 7.25 & 12.33 & 8.83 & 10.67 & 6.83 & 7.75 & 8.42 & 3.62 & 3.67 & 3.83 & \textbf{3.54} & 82.70 & 1.3E-12 \\
+CEC 2022 D=20 & 3.83 & 8.42 & 7.75 & 12.75 & 7.42 & 9.58 & 7.58 & 7.58 & 8.92 & 4.75 & \textbf{3.67} & 4.17 & 4.58 & 68.76 & 5.5E-10 \\
+\midrule
+All CEC & \textbf{3.55} & 7.54 & 7.17 & 11.50 & 7.92 & 9.35 & 7.42 & 7.90 & 8.22 & 5.07 & 4.86 & 4.73 & 5.76 & 441.96 & 4.8E-87 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Wilcoxon signed-rank test of UEDO-ES vs each algorithm across functions, on the median error of each function (all dimensions of each suite together), two-sided, $\alpha = 0.05$, p-values adjusted with the Holm procedure over the 12 comparisons, $p \geq 0.05$ in bold. $^{+}$ UEDO-ES significantly better, $^{\approx}$ no significant difference, $^{-}$ UEDO-ES significantly worse}
+\label{tab:s_wilcoxon}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccccccccccc}
+\toprule
+Suite & Functions & vs MVO & vs GBO & vs NRBO & vs RUN & vs GWO & vs PSO & vs ABC & vs GA & vs L-SHADE & vs jSO & vs jSOa & vs NL-SHADE-LBC \\
+\midrule
+CEC 2005 & 75 & 2.9E-09$^{+}$ & 7.1E-08$^{+}$ & 3.0E-11$^{+}$ & 7.1E-08$^{+}$ & 1.4E-11$^{+}$ & 4.0E-12$^{+}$ & 4.4E-07$^{+}$ & 3.1E-08$^{+}$ & 1.4E-02$^{+}$ & \textbf{1.1E-01}$^{\approx}$ & \textbf{1.1E-01}$^{\approx}$ & 7.2E-06$^{+}$ \\
+CEC 2020 & 20 & 1.1E-03$^{+}$ & 1.1E-03$^{+}$ & 1.1E-03$^{+}$ & 5.4E-03$^{+}$ & 1.1E-03$^{+}$ & 1.5E-02$^{+}$ & \textbf{3.7E-01}$^{\approx}$ & 1.9E-02$^{+}$ & \textbf{1.0E+00}$^{\approx}$ & \textbf{1.0E+00}$^{\approx}$ & \textbf{1.0E+00}$^{\approx}$ & \textbf{1.0E+00}$^{\approx}$ \\
+CEC 2022 & 24 & 1.2E-02$^{+}$ & 8.1E-04$^{+}$ & 2.2E-04$^{+}$ & \textbf{1.2E-01}$^{\approx}$ & 2.2E-04$^{+}$ & 1.3E-03$^{+}$ & \textbf{1.2E-01}$^{\approx}$ & 2.8E-03$^{+}$ & \textbf{1.0E+00}$^{\approx}$ & \textbf{1.0E+00}$^{\approx}$ & \textbf{1.0E+00}$^{\approx}$ & \textbf{1.0E+00}$^{\approx}$ \\
+\midrule
+All CEC & 119 & 6.1E-15$^{+}$ & 4.8E-14$^{+}$ & 9.1E-19$^{+}$ & 7.8E-12$^{+}$ & 9.6E-19$^{+}$ & 1.4E-17$^{+}$ & 7.2E-09$^{+}$ & 1.7E-12$^{+}$ & \textbf{1.4E-01}$^{\approx}$ & \textbf{2.0E-01}$^{\approx}$ & \textbf{2.0E-01}$^{\approx}$ & 2.0E-04$^{+}$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection*{Ranks on each function}
+\begin{table}[H]
+\centering
+\caption{Number of functions on which UEDO-ES takes each position among the 13 algorithms, by mean error. Position = 1 + number of algorithms with a strictly lower mean error, so ties share the better position}
+\label{tab:s_positions}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccccccccccc}
+\toprule
+Suite & Functions & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 \\
+\midrule
+CEC 2005 D=10 & 25 & 10 & 1 & 1 & 2 & 3 & 6 & 1 &  &  &  &  & 1 &  \\
+CEC 2005 D=30 & 25 & 9 & 2 & 4 & 2 & 3 &  & 1 & 3 & 1 &  &  &  &  \\
+CEC 2005 D=50 & 25 & 9 & 3 & 4 & 3 & 1 & 3 &  & 1 & 1 &  &  &  &  \\
+CEC 2020 D=10 & 10 & 2 & 1 &  & 1 & 3 & 2 &  &  & 1 &  &  &  &  \\
+CEC 2020 D=20 & 10 & 4 & 1 & 1 & 2 & 1 & 1 &  &  &  &  &  &  &  \\
+CEC 2022 D=10 & 12 &  & 3 &  & 1 & 6 & 2 &  &  &  &  &  &  &  \\
+CEC 2022 D=20 & 12 & 5 &  &  & 1 & 2 & 1 & 2 &  & 1 &  &  &  &  \\
+\midrule
+All CEC & 119 & 39 & 11 & 10 & 12 & 19 & 15 & 4 & 4 & 4 &  &  & 1 &  \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{CEC 2005, D = 10. Rank of each algorithm on each function by mean error over 30 runs (1 = lowest error, ties share the average rank), best rank in bold. The mean rank is the Friedman mean rank}
+\label{tab:s_rangos_2005_10}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccccccccccc}
+\toprule
+Function & UEDO-ES & MVO & GBO & NRBO & RUN & GWO & PSO & ABC & GA & L-SHADE & jSO & jSOa & NL-SHADE-LBC \\
+\midrule
+\multicolumn{14}{l}{\textit{Unimodal functions}} \\
+\midrule
+F1 Shifted Sphere & 7 & 10 & \textbf{3.5} & 13 & 8 & 12 & 11 & \textbf{3.5} & 9 & \textbf{3.5} & \textbf{3.5} & \textbf{3.5} & \textbf{3.5} \\
+F2 Shifted Schwefel 1.2 & 5 & 8 & 7 & 13 & 6 & 12 & 10 & 11 & 9 & 3 & \textbf{1} & 2 & 4 \\
+F3 Shifted Rotated High Conditioned Elliptic & 5 & 9 & 7 & 12 & 6 & 11 & 8 & 13 & 10 & 3 & 2 & \textbf{1} & 4 \\
+F4 Shifted Schwefel 1.2 with Noise & 5 & 6 & 7 & 12 & 11 & 10 & 9 & 13 & 8 & 4 & \textbf{1} & 2 & 3 \\
+F5 Schwefel 2.6 with Optimum on Bounds & 6 & 8 & 4 & 10 & 11 & 12 & \textbf{1} & 13 & 9 & 5 & 3 & 2 & 7 \\
+\midrule
+\multicolumn{14}{l}{\textit{Basic multimodal functions}} \\
+\midrule
+F6 Shifted Rosenbrock & 6 & 10 & 7 & 13 & 8 & 12 & 11 & 4 & 9 & 3 & 2 & \textbf{1} & 5 \\
+F7 Shifted Rotated Griewank without Bounds & 6 & 11 & 7 & 12 & 9 & 10 & 13 & 4 & 5 & \textbf{2} & \textbf{2} & \textbf{2} & 8 \\
+F8 Shifted Rotated Ackley with Optimum on Bounds & \textbf{1} & 8 & 11 & 3 & 10 & 6 & 4 & 9 & 2 & 7 & 12 & 5 & 13 \\
+F9 Shifted Rastrigin & 6 & 11 & 10 & 13 & 12 & 9 & 8 & \textbf{1} & 3 & 2 & 4 & 7 & 5 \\
+F10 Shifted Rotated Rastrigin & 2 & 7 & 9 & 13 & 8 & 10 & 6 & 12 & 11 & \textbf{1} & 3 & 4 & 5 \\
+F11 Shifted Rotated Weierstrass & \textbf{1} & 2 & 6 & 13 & 8 & 5 & 3 & 12 & 11 & 7 & 9 & 10 & 4 \\
+F12 Schwefel 2.13 & 6 & 12 & 9 & 13 & 10 & 11 & 8 & 5 & 7 & \textbf{1} & 2 & 4 & 3 \\
+\midrule
+\multicolumn{14}{l}{\textit{Expanded multimodal functions}} \\
+\midrule
+F13 Expanded Extended Griewank plus Rosenbrock & 4 & 10 & 7 & 13 & 6 & 8 & 5 & \textbf{1} & 2 & 3 & 9 & 12 & 11 \\
+F14 Shifted Rotated Expanded Scaffer F6 & \textbf{1} & 10 & 8 & 12 & 5 & 3 & 6 & 13 & 11 & 4 & 9 & 7 & 2 \\
+\midrule
+\multicolumn{14}{l}{\textit{Hybrid composition functions}} \\
+\midrule
+F15 Hybrid Composition 1 & 12 & 10 & 7 & 13 & 9 & 11 & 8 & \textbf{1} & 3 & 2 & 5 & 6 & 4 \\
+F16 Rotated Hybrid Composition 1 & 4 & 8 & 10 & 13 & 9 & 7 & 6 & 11 & 12 & \textbf{1} & 2 & 5 & 3 \\
+F17 Rotated Hybrid Composition 1 with Noise & \textbf{1} & 9 & 7 & 13 & 8 & 6 & 11 & 12 & 10 & 3 & 4 & 5 & 2 \\
+F18 Rotated Hybrid Composition 2 & \textbf{1} & 9 & 7 & 11 & 6 & 10 & 12 & 5 & 13 & 3 & 2 & 4 & 8 \\
+F19 Rotated Hybrid Composition 2 with Narrow Basin & \textbf{1} & 9 & 10 & 11 & 7 & 8 & 12 & 5 & 13 & 2 & 4 & 3 & 6 \\
+F20 Rotated Hybrid Composition 2 with Optimum on Bounds & \textbf{1} & 9 & 10 & 11 & 6 & 8 & 12 & 5 & 13 & 2 & 3 & 4 & 7 \\
+F21 Rotated Hybrid Composition 3 & 3 & 7 & 12 & 13 & 9 & 11 & 8 & 5 & 10 & \textbf{1} & 2 & 4 & 6 \\
+F22 Rotated Hybrid Composition 3 with High Condition Number & \textbf{1} & 7 & 9 & 13 & 8 & 11 & 10 & 6 & 12 & 2 & 5 & 4 & 3 \\
+F23 Non-Continuous Rotated Hybrid Composition 3 & \textbf{1} & 7 & 8 & 13 & 10 & 12 & 9 & 3 & 11 & 2 & 5 & 4 & 6 \\
+F24 Rotated Hybrid Composition 4 & 6 & 10 & 8 & 12 & 5 & 11 & 13 & 7 & 9 & \textbf{2.5} & \textbf{2.5} & \textbf{2.5} & \textbf{2.5} \\
+F25 Rotated Hybrid Composition 4 without Bounds & \textbf{1} & 6 & 5 & 12 & 7 & 8 & 11 & 13 & 10 & 3 & 4 & 2 & 9 \\
+\midrule
+Mean rank & 3.72 & 8.52 & 7.82 & 12.00 & 8.08 & 9.36 & 8.60 & 7.50 & 8.88 & \textbf{2.88} & 4.04 & 4.24 & 5.36 \\
+Position & 2 & 9 & 7 & 13 & 8 & 12 & 10 & 6 & 11 & 1 & 3 & 4 & 5 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{CEC 2005, D = 50. Rank of each algorithm on each function by mean error over 30 runs (1 = lowest error, ties share the average rank), best rank in bold. The mean rank is the Friedman mean rank}
+\label{tab:s_rangos_2005_50}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccccccccccc}
+\toprule
+Function & UEDO-ES & MVO & GBO & NRBO & RUN & GWO & PSO & ABC & GA & L-SHADE & jSO & jSOa & NL-SHADE-LBC \\
+\midrule
+\multicolumn{14}{l}{\textit{Unimodal functions}} \\
+\midrule
+F1 Shifted Sphere & \textbf{1} & 3 & 6 & 13 & 4 & 12 & 11 & 2 & 5 & 9 & 8 & 7 & 10 \\
+F2 Shifted Schwefel 1.2 & 4 & \textbf{1} & 9 & 12 & 8 & 11 & 5 & 13 & 10 & 7 & 3 & 2 & 6 \\
+F3 Shifted Rotated High Conditioned Elliptic & 3 & 5 & 9 & 13 & 4 & 11 & 8 & 12 & 10 & 7 & 2 & \textbf{1} & 6 \\
+F4 Shifted Schwefel 1.2 with Noise & 5 & 8 & 10 & 12 & 9 & 7 & 6 & 13 & 11 & 4 & 2 & \textbf{1} & 3 \\
+F5 Schwefel 2.6 with Optimum on Bounds & 4 & 5 & 9 & 12 & 11 & 8 & 7 & 13 & 10 & 3 & 2 & \textbf{1} & 6 \\
+\midrule
+\multicolumn{14}{l}{\textit{Basic multimodal functions}} \\
+\midrule
+F6 Shifted Rosenbrock & 2 & 4 & 7 & 13 & 3 & 12 & 11 & \textbf{1} & 5 & 9 & 8 & 6 & 10 \\
+F7 Shifted Rotated Griewank without Bounds & 9 & 10 & 5 & 11 & 6 & 2 & 13 & 3 & \textbf{1} & 4 & 8 & 7 & 12 \\
+F8 Shifted Rotated Ackley with Optimum on Bounds & \textbf{1} & 9 & 7 & 5 & 11 & 12 & 4 & 3 & 2 & 10 & 6 & 8 & 13 \\
+F9 Shifted Rastrigin & 3 & 4 & 5 & 13 & 9 & 7 & 6 & \textbf{1} & 2 & 8 & 12 & 11 & 10 \\
+F10 Shifted Rotated Rastrigin & \textbf{1} & 2 & 9 & 12 & 10 & 7 & 3 & 13 & 11 & 6 & 5 & 4 & 8 \\
+F11 Shifted Rotated Weierstrass & \textbf{1} & 4 & 5 & 11 & 7 & 3 & 2 & 8 & 6 & 10 & 13 & 12 & 9 \\
+F12 Schwefel 2.13 & \textbf{1} & 6 & 10 & 13 & 4 & 11 & 2 & 9 & 3 & 12 & 7 & 5 & 8 \\
+\midrule
+\multicolumn{14}{l}{\textit{Expanded multimodal functions}} \\
+\midrule
+F13 Expanded Extended Griewank plus Rosenbrock & 3 & 8 & 6 & 13 & 5 & 7 & 4 & \textbf{1} & 2 & 12 & 11 & 10 & 9 \\
+F14 Shifted Rotated Expanded Scaffer F6 & \textbf{1} & 5 & 6 & 7 & 4 & 2 & 3 & 9 & 8 & 12 & 13 & 11 & 10 \\
+\midrule
+\multicolumn{14}{l}{\textit{Hybrid composition functions}} \\
+\midrule
+F15 Hybrid Composition 1 & 3 & 11 & 8 & 13 & 12 & 10 & 9 & \textbf{1} & 2 & 7 & 5 & 4 & 6 \\
+F16 Rotated Hybrid Composition 1 & \textbf{1} & 2 & 8 & 13 & 7 & 10 & 9 & 12 & 11 & 6 & 4 & 5 & 3 \\
+F17 Rotated Hybrid Composition 1 with Noise & \textbf{1} & 6 & 7 & 12 & 10 & 8 & 9 & 13 & 11 & 5 & 3 & 2 & 4 \\
+F18 Rotated Hybrid Composition 2 & 8 & 5 & \textbf{2} & \textbf{2} & \textbf{2} & 11 & 9 & 12 & 13 & 7 & 6 & 4 & 10 \\
+F19 Rotated Hybrid Composition 2 with Narrow Basin & 6 & 5 & \textbf{2} & \textbf{2} & \textbf{2} & 11 & 9 & 12 & 13 & 8 & 7 & 4 & 10 \\
+F20 Rotated Hybrid Composition 2 with Optimum on Bounds & 6 & 5 & \textbf{2} & \textbf{2} & \textbf{2} & 11 & 9 & 12 & 13 & 8 & 7 & 4 & 10 \\
+F21 Rotated Hybrid Composition 3 & 2 & 5 & 11 & 13 & 12 & 9 & 7 & 10 & 6 & 8 & \textbf{1} & 4 & 3 \\
+F22 Rotated Hybrid Composition 3 with High Condition Number & 4 & 8 & 6 & 12 & 11 & 9 & 5 & 13 & 10 & \textbf{1} & 3 & 2 & 7 \\
+F23 Non-Continuous Rotated Hybrid Composition 3 & 2 & 5 & 11 & 13 & 12 & 9 & 7 & 10 & 3 & 8 & \textbf{1} & 6 & 4 \\
+F24 Rotated Hybrid Composition 4 & \textbf{1} & 2 & 9 & 12 & 11 & 10 & 6 & 13 & 8 & 5 & 3 & 4 & 7 \\
+F25 Rotated Hybrid Composition 4 without Bounds & 6 & 8 & 3 & 9 & 7 & 2 & 10 & 13 & 12 & \textbf{1} & 5 & 4 & 11 \\
+\midrule
+Mean rank & \textbf{3.16} & 5.44 & 6.88 & 10.52 & 7.32 & 8.48 & 6.96 & 8.88 & 7.52 & 7.08 & 5.80 & 5.16 & 7.80 \\
+Position & 1 & 3 & 5 & 13 & 8 & 11 & 6 & 12 & 9 & 7 & 4 & 2 & 10 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{CEC 2020, D = 10. Rank of each algorithm on each function by mean error over 30 runs (1 = lowest error, ties share the average rank), best rank in bold. The mean rank is the Friedman mean rank}
+\label{tab:s_rangos_2020_10}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccccccccccc}
+\toprule
+Function & UEDO-ES & MVO & GBO & NRBO & RUN & GWO & PSO & ABC & GA & L-SHADE & jSO & jSOa & NL-SHADE-LBC \\
+\midrule
+\multicolumn{14}{l}{\textit{Unimodal function}} \\
+\midrule
+F1 Shifted and Rotated Bent Cigar & 5 & 11 & 8 & 13 & 7 & 12 & 9 & 6 & 10 & 3 & \textbf{1} & 2 & 4 \\
+\midrule
+\multicolumn{14}{l}{\textit{Basic functions}} \\
+\midrule
+F2 Shifted and Rotated Schwefel & 4 & 9 & 10 & 13 & 7 & 8 & 5 & 2 & 3 & \textbf{1} & 12 & 11 & 6 \\
+F3 Shifted and Rotated Lunacek bi-Rastrigin & \textbf{1} & 9 & 10 & 13 & 12 & 11 & 4 & 6 & 3 & 2 & 5 & 7 & 8 \\
+F4 Expanded Rosenbrock plus Griewank & \textbf{1} & 6 & 3 & 13 & 11 & 12 & 5 & 10 & 7 & 2 & 8 & 9 & 4 \\
+\midrule
+\multicolumn{14}{l}{\textit{Hybrid functions}} \\
+\midrule
+F5 Hybrid Function 1 & 5 & 9 & 6 & 10 & 8 & 11 & 7 & 13 & 12 & 4 & \textbf{1} & 3 & 2 \\
+F6 Hybrid Function 2 & 6 & 11 & 9 & 13 & 8 & 10 & 12 & 5 & 7 & 3 & \textbf{1} & 2 & 4 \\
+F7 Hybrid Function 3 & 5 & 10 & 6 & 9 & 7 & 11 & 8 & 13 & 12 & 4 & 2 & \textbf{1} & 3 \\
+\midrule
+\multicolumn{14}{l}{\textit{Composition functions}} \\
+\midrule
+F8 Composition Function 1 & 2 & 5 & 6 & 13 & 10 & 11 & 12 & \textbf{1} & 3 & 9 & 7 & 8 & 4 \\
+F9 Composition Function 2 & 9 & 7 & 5 & 13 & 10 & 12 & 8 & \textbf{1} & 11 & 4 & 6 & 3 & 2 \\
+F10 Composition Function 3 & 6 & 9 & 7 & 13 & 8 & 12 & 10 & \textbf{1} & 11 & 3 & 2 & 4 & 5 \\
+\midrule
+Mean rank & 4.40 & 8.60 & 7.00 & 12.30 & 8.80 & 11.00 & 8.00 & 5.80 & 7.90 & \textbf{3.50} & 4.50 & 5.00 & 4.20 \\
+Position & 3 & 10 & 7 & 13 & 11 & 12 & 9 & 6 & 8 & 1 & 4 & 5 & 2 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{CEC 2022, D = 10. Rank of each algorithm on each function by mean error over 30 runs (1 = lowest error, ties share the average rank), best rank in bold. The mean rank is the Friedman mean rank}
+\label{tab:s_rangos_2022_10}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccccccccccc}
+\toprule
+Function & UEDO-ES & MVO & GBO & NRBO & RUN & GWO & PSO & ABC & GA & L-SHADE & jSO & jSOa & NL-SHADE-LBC \\
+\midrule
+\multicolumn{14}{l}{\textit{Unimodal function}} \\
+\midrule
+F1 Shifted and full Rotated Zakharov & 5 & 9 & 8 & 11 & 7 & 12 & 6 & 13 & 10 & 3 & \textbf{1} & 2 & 4 \\
+\midrule
+\multicolumn{14}{l}{\textit{Basic functions}} \\
+\midrule
+F2 Shifted and full Rotated Rosenbrock & 5 & 11 & 8 & 13 & 3 & 12 & 10 & 2 & 9 & 4 & 7 & 6 & \textbf{1} \\
+F3 Shifted and full Rotated Expanded Schaffer f6 & 6 & 11 & 8 & 13 & 12 & 10 & 9 & 3 & 7 & 5 & 2 & 4 & \textbf{1} \\
+F4 Shifted and full Rotated Non-Continuous Rastrigin & 2 & 9 & 8 & 13 & 10 & 7 & 6 & 12 & 11 & \textbf{1} & 3 & 4 & 5 \\
+F5 Shifted and full Rotated Levy & 5 & 6 & 9 & 12 & 11 & 10 & 7 & 13 & 8 & 4 & \textbf{1} & 2 & 3 \\
+\midrule
+\multicolumn{14}{l}{\textit{Hybrid functions}} \\
+\midrule
+F6 Hybrid Function 1 & 5 & 11 & 8 & 12 & 7 & 13 & 10 & 6 & 9 & 4 & \textbf{1} & 2 & 3 \\
+F7 Hybrid Function 2 & 4 & 12 & 9 & 13 & 11 & 10 & 8 & 2 & 5 & 3 & 7 & 6 & \textbf{1} \\
+F8 Hybrid Function 3 & 2 & 12 & 5 & 13 & 8 & 9 & 10 & 6 & 11 & 3 & 4 & 7 & \textbf{1} \\
+\midrule
+\multicolumn{14}{l}{\textit{Composition functions}} \\
+\midrule
+F9 Composition Function 1 & 5 & 11 & \textbf{1} & 13 & 7 & 12 & 8 & 9 & 10 & 4 & 3 & 2 & 6 \\
+F10 Composition Function 2 & 6 & 13 & 8 & 10 & 9 & 11 & 12 & \textbf{1} & 7 & 4 & 5 & 3 & 2 \\
+F11 Composition Function 3 & 5 & 10 & 8 & 13 & 7 & 12 & 11 & 6 & 9 & 3 & \textbf{1} & 2 & 4 \\
+F12 Composition Function 4 & 2 & 8 & 5 & 11 & 7 & 10 & 13 & 9 & 12 & \textbf{1} & 4 & 3 & 6 \\
+\midrule
+Mean rank & 4.33 & 10.25 & 7.08 & 12.25 & 8.25 & 10.67 & 9.17 & 6.83 & 9.00 & 3.25 & 3.25 & 3.58 & \textbf{3.08} \\
+Position & 5 & 11 & 7 & 13 & 8 & 12 & 10 & 6 & 9 & 2 & 2 & 4 & 1 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\clearpage
+\subsection*{Functions seen and not seen during tuning}
+\begin{sidewaystable}
+\centering
+\caption{Results split by tuning partition. TRAIN are the 20 CEC function and dimension pairs (2 functions of each type, every dimension) and the 4 engineering problems seen by the tuner, TEST are the remaining 99 CEC pairs and 4 engineering problems, never used during tuning. TEST strict also removes the 9 pairs of CEC 2005 functions that share their data file with a TRAIN function of the same suite (F15 and F17 with F16, F25 with F24). p-values adjusted with the Holm procedure over the 12 comparisons, Wilcoxon $p \geq 0.05$ in bold, $^{+}$ UEDO-ES significantly better, $^{\approx}$ no significant difference, $^{-}$ UEDO-ES significantly worse}
+\label{tab:s_particion}
+\begin{adjustbox}{max width=\textheight, max totalheight=0.9\textwidth}
+\begin{tabular}{lcccccccccccccccc}
+\toprule
+Set & Functions & UEDO-ES & MVO & GBO & NRBO & RUN & GWO & PSO & ABC & GA & L-SHADE & jSO & jSOa & NL-SHADE-LBC & $\chi^2_F$ & Friedman $p$ \\
+\midrule
+\multicolumn{17}{l}{\textit{Friedman mean rank on the mean error (CEC)}} \\
+\midrule
+TEST & 99 & \textbf{3.77} & 7.65 & 7.21 & 11.35 & 7.87 & 9.30 & 7.95 & 7.34 & 8.13 & 4.72 & 5.08 & 4.89 & 5.74 & 347.05 & 5.9E-67 \\
+TEST strict & 90 & \textbf{3.80} & 7.57 & 7.34 & 11.33 & 7.82 & 9.47 & 7.77 & 7.20 & 8.13 & 4.78 & 5.12 & 4.93 & 5.73 & 311.36 & 1.9E-59 \\
+TRAIN & 20 & \textbf{2.95} & 7.80 & 7.92 & 12.55 & 7.70 & 10.50 & 8.35 & 8.28 & 8.40 & 5.25 & 3.35 & 4.00 & 3.95 & 133.89 & 1.0E-22 \\
+All & 119 & \textbf{3.63} & 7.67 & 7.33 & 11.55 & 7.84 & 9.50 & 8.02 & 7.50 & 8.18 & 4.81 & 4.79 & 4.74 & 5.44 & 467.28 & 2.0E-92 \\
+\midrule
+\multicolumn{17}{l}{\textit{Wilcoxon signed-rank p-value, UEDO-ES vs each algorithm (CEC)}} \\
+\midrule
+TEST & 99 & -- & 1.6E-11$^{+}$ & 2.8E-10$^{+}$ & 1.7E-15$^{+}$ & 1.2E-08$^{+}$ & 3.5E-15$^{+}$ & 3.9E-14$^{+}$ & 6.7E-05$^{+}$ & 3.4E-10$^{+}$ & \textbf{1.0E+00}$^{\approx}$ & \textbf{1.0E+00}$^{\approx}$ & \textbf{1.0E+00}$^{\approx}$ & 8.0E-03$^{+}$ &  &  \\
+TEST strict & 90 & -- & 1.5E-10$^{+}$ & 4.0E-10$^{+}$ & 4.9E-14$^{+}$ & 7.0E-08$^{+}$ & 2.8E-14$^{+}$ & 2.9E-13$^{+}$ & 6.6E-05$^{+}$ & 4.0E-10$^{+}$ & \textbf{1.0E+00}$^{\approx}$ & \textbf{1.0E+00}$^{\approx}$ & \textbf{1.0E+00}$^{\approx}$ & 3.2E-02$^{+}$ &  &  \\
+TRAIN & 20 & -- & 1.1E-03$^{+}$ & 1.1E-03$^{+}$ & 1.1E-03$^{+}$ & 1.1E-03$^{+}$ & 1.1E-03$^{+}$ & 1.1E-03$^{+}$ & 3.0E-03$^{+}$ & 1.1E-03$^{+}$ & \textbf{6.2E-01}$^{\approx}$ & \textbf{6.2E-01}$^{\approx}$ & \textbf{6.2E-01}$^{\approx}$ & \textbf{6.2E-01}$^{\approx}$ &  &  \\
+All & 119 & -- & 5.7E-15$^{+}$ & 6.3E-14$^{+}$ & 5.1E-19$^{+}$ & 3.7E-12$^{+}$ & 1.1E-18$^{+}$ & 1.3E-17$^{+}$ & 2.2E-07$^{+}$ & 9.9E-14$^{+}$ & \textbf{5.2E-01}$^{\approx}$ & \textbf{8.8E-01}$^{\approx}$ & \textbf{7.5E-01}$^{\approx}$ & 4.3E-03$^{+}$ &  &  \\
+\midrule
+\multicolumn{17}{l}{\textit{Mann-Whitney U per function, +/$\approx$/$-$}} \\
+\midrule
+CEC TEST & 99 & -- & 80/15/4 & 74/10/15 & 93/0/6 & 75/14/10 & 88/8/3 & 78/18/3 & 66/12/21 & 77/12/10 & 39/32/28 & 41/29/29 & 40/24/35 & 59/18/22 &  &  \\
+Eng. TEST & 4 & -- & 3/1/0 & 2/2/0 & 3/1/0 & 3/1/0 & 3/1/0 & 3/1/0 & 4/0/0 & 3/1/0 & 0/3/1 & 0/3/1 & 0/3/1 & 1/2/1 &  &  \\
+Eng. TRAIN & 4 & -- & 4/0/0 & 3/0/1 & 4/0/0 & 4/0/0 & 4/0/0 & 4/0/0 & 3/0/1 & 4/0/0 & 0/2/2 & 0/2/2 & 0/2/2 & 2/0/2 &  &  \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{sidewaystable}
+
+\clearpage
+\subsection*{Mean and standard deviation, other dimensions}
+\begin{sidewaystable}
+\centering
+\caption{CEC 2005, D = 10. Mean (Ave) and standard deviation (Std) of the error $|f(x^*) - f^*|$, with $x^*$ the best point of the run, over 30 runs, 15000 evaluations, best mean in bold. Friedman rank on the mean error. Mann-Whitney U test (Wilcoxon rank-sum) of UEDO-ES vs each algorithm, $\alpha = 0.05$. $^{+}$ UEDO-ES significantly better, $^{\approx}$ no significant difference, $^{-}$ UEDO-ES significantly worse. All $p$-values and marks are adjusted with the Holm procedure over the twelve competitors of each function}
+\label{tab:s_ave_2005_10}
+\begin{adjustbox}{max width=\textheight, max totalheight=0.9\textwidth}
+\begin{tabular}{llrrrrrrrrrrrrr}
+\toprule
+Function &  & UEDO-ES & MVO & GBO & NRBO & RUN & GWO & PSO & ABC & GA & L-SHADE & jSO & jSOa & NL-SHADE-LBC \\
+\midrule
+\midrule
+\multicolumn{15}{l}{\textit{Unimodal functions}} \\
+\midrule
+\multirow{2}{*}{F1 Shifted Sphere} & Ave & 1.96E-06 & 1.27E-02$^{+}$ & \textbf{0.00E+00}$^{-}$ & 3.96E+02$^{+}$ & 1.81E-05$^{+}$ & 5.10E+01$^{+}$ & 2.41E+01$^{-}$ & \textbf{0.00E+00}$^{-}$ & 2.37E-03$^{+}$ & \textbf{0.00E+00}$^{-}$ & \textbf{0.00E+00}$^{-}$ & \textbf{0.00E+00}$^{-}$ & \textbf{0.00E+00}$^{-}$ \\
+ & Std & 2.88E-06 & 4.77E-03 & 0.00E+00 & 2.40E+02 & 2.07E-05 & 6.73E+01 & 4.44E+01 & 0.00E+00 & 1.40E-03 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 0.00E+00 \\
+\multirow{2}{*}{F2 Shifted Schwefel 1.2} & Ave & 3.49E-06 & 1.04E-01$^{+}$ & 1.42E-02$^{+}$ & 8.77E+02$^{+}$ & 7.73E-04$^{+}$ & 6.99E+02$^{+}$ & 3.47E+01$^{+}$ & 2.03E+02$^{+}$ & 3.04E+00$^{+}$ & 1.15E-08$^{-}$ & \textbf{0.00E+00}$^{-}$ & 1.02E-09$^{-}$ & 4.04E-07$^{-}$ \\
+ & Std & 5.81E-06 & 6.35E-02 & 6.28E-02 & 6.16E+02 & 1.03E-03 & 8.20E+02 & 6.24E+01 & 1.13E+02 & 1.94E+00 & 2.44E-08 & 0.00E+00 & 5.59E-09 & 1.50E-06 \\
+\multirow{2}{*}{F3 Shifted Rotated High Conditioned Elliptic} & Ave & 1.37E+04 & 2.52E+05$^{+}$ & 1.13E+05$^{+}$ & 1.71E+06$^{+}$ & 5.95E+04$^{+}$ & 1.10E+06$^{+}$ & 2.45E+05$^{+}$ & 2.09E+06$^{+}$ & 8.11E+05$^{+}$ & 2.02E-01$^{-}$ & 1.85E-02$^{-}$ & \textbf{1.49E-02}$^{-}$ & 3.11E+00$^{-}$ \\
+ & Std & 2.88E+04 & 2.56E+05 & 1.02E+05 & 1.47E+06 & 4.98E+04 & 1.13E+06 & 1.31E+05 & 1.03E+06 & 5.13E+05 & 5.91E-01 & 3.34E-02 & 2.93E-02 & 5.29E+00 \\
+\multirow{2}{*}{F4 Shifted Schwefel 1.2 with Noise} & Ave & 6.43E-06 & 3.13E-01$^{+}$ & 9.46E+00$^{+}$ & 2.65E+03$^{+}$ & 2.42E+03$^{+}$ & 1.17E+03$^{+}$ & 2.93E+01$^{+}$ & 3.78E+03$^{+}$ & 1.49E+01$^{+}$ & 3.06E-06$^{\approx}$ & \textbf{6.15E-08}$^{-}$ & 2.61E-07$^{-}$ & 9.88E-07$^{-}$ \\
+ & Std & 9.10E-06 & 4.16E-01 & 1.66E+01 & 1.61E+03 & 1.68E+03 & 1.36E+03 & 6.27E+01 & 1.59E+03 & 2.39E+01 & 4.79E-06 & 8.82E-08 & 3.55E-07 & 2.41E-06 \\
+\multirow{2}{*}{F5 Schwefel 2.6 with Optimum on Bounds} & Ave & 6.53E-02 & 7.28E+00$^{+}$ & 2.61E-05$^{-}$ & 5.93E+01$^{+}$ & 8.81E+01$^{+}$ & 3.04E+02$^{+}$ & \textbf{0.00E+00}$^{-}$ & 8.36E+02$^{+}$ & 3.51E+01$^{+}$ & 3.01E-05$^{-}$ & 9.61E-06$^{-}$ & 7.50E-06$^{-}$ & 1.12E+00$^{+}$ \\
+ & Std & 6.07E-02 & 4.35E+00 & 1.33E-04 & 1.83E+02 & 1.18E+02 & 2.53E+02 & 0.00E+00 & 7.72E+02 & 4.64E+01 & 3.69E-05 & 1.13E-05 & 1.03E-05 & 1.35E+00 \\
+\midrule
+\multicolumn{15}{l}{\textit{Basic multimodal functions}} \\
+\midrule
+\multirow{2}{*}{F6 Shifted Rosenbrock} & Ave & 2.75E+01 & 1.34E+03$^{+}$ & 2.89E+01$^{\approx}$ & 3.37E+06$^{+}$ & 3.39E+01$^{\approx}$ & 5.68E+05$^{+}$ & 5.37E+05$^{+}$ & 4.77E+00$^{\approx}$ & 3.84E+02$^{+}$ & 3.06E+00$^{\approx}$ & 1.26E+00$^{-}$ & \textbf{1.14E+00}$^{-}$ & 6.11E+00$^{+}$ \\
+ & Std & 7.73E+01 & 2.74E+03 & 6.23E+01 & 4.00E+06 & 5.56E+01 & 1.97E+06 & 9.06E+05 & 4.02E+00 & 1.63E+03 & 1.29E+00 & 9.72E-01 & 7.36E-01 & 7.69E-01 \\
+\multirow{2}{*}{F7 Shifted Rotated Griewank without Bounds} & Ave & \textbf{1.27E+03} & \textbf{1.27E+03}$^{+}$ & \textbf{1.27E+03}$^{-}$ & \textbf{1.27E+03}$^{+}$ & \textbf{1.27E+03}$^{\approx}$ & \textbf{1.27E+03}$^{+}$ & 1.30E+03$^{+}$ & \textbf{1.27E+03}$^{-}$ & \textbf{1.27E+03}$^{-}$ & \textbf{1.27E+03}$^{-}$ & \textbf{1.27E+03}$^{-}$ & \textbf{1.27E+03}$^{-}$ & \textbf{1.27E+03}$^{+}$ \\
+ & Std & 1.22E-05 & 6.85E-02 & 1.53E-01 & 3.21E-01 & 9.07E-02 & 1.58E-01 & 9.64E+01 & 9.13E-09 & 2.72E-07 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 7.27E-02 \\
+\multirow{2}{*}{F8 Shifted Rotated Ackley with Optimum on Bounds} & Ave & \textbf{2.01E+01} & 2.05E+01$^{+}$ & 2.05E+01$^{+}$ & 2.04E+01$^{+}$ & 2.05E+01$^{+}$ & 2.05E+01$^{+}$ & 2.05E+01$^{+}$ & 2.05E+01$^{+}$ & 2.03E+01$^{+}$ & 2.05E+01$^{+}$ & 2.05E+01$^{+}$ & 2.05E+01$^{+}$ & 2.05E+01$^{+}$ \\
+ & Std & 6.36E-02 & 9.69E-02 & 8.94E-02 & 1.13E-01 & 1.28E-01 & 8.86E-02 & 9.36E-02 & 9.45E-02 & 1.35E-01 & 7.02E-02 & 9.10E-02 & 9.81E-02 & 1.16E-01 \\
+\multirow{2}{*}{F9 Shifted Rastrigin} & Ave & 7.93E+00 & 2.33E+01$^{+}$ & 1.85E+01$^{+}$ & 3.92E+01$^{+}$ & 2.35E+01$^{+}$ & 1.53E+01$^{+}$ & 1.47E+01$^{+}$ & \textbf{9.16E-07}$^{-}$ & 3.75E-02$^{-}$ & 1.27E-03$^{-}$ & 5.73E+00$^{\approx}$ & 8.06E+00$^{\approx}$ & 7.14E+00$^{\approx}$ \\
+ & Std & 3.81E+00 & 1.24E+01 & 8.75E+00 & 1.24E+01 & 7.44E+00 & 5.83E+00 & 5.47E+00 & 4.36E-06 & 1.81E-01 & 1.89E-03 & 3.40E+00 & 5.37E+00 & 3.79E+00 \\
+\multirow{2}{*}{F10 Shifted Rotated Rastrigin} & Ave & 8.54E+00 & 2.00E+01$^{+}$ & 2.43E+01$^{+}$ & 5.45E+01$^{+}$ & 2.27E+01$^{+}$ & 2.51E+01$^{+}$ & 1.94E+01$^{+}$ & 3.68E+01$^{+}$ & 3.42E+01$^{+}$ & \textbf{7.65E+00}$^{\approx}$ & 9.53E+00$^{\approx}$ & 9.91E+00$^{\approx}$ & 1.16E+01$^{+}$ \\
+ & Std & 3.37E+00 & 1.07E+01 & 1.10E+01 & 1.47E+01 & 1.13E+01 & 1.03E+01 & 7.81E+00 & 1.29E+01 & 1.81E+01 & 2.67E+00 & 4.68E+00 & 3.61E+00 & 4.22E+00 \\
+\multirow{2}{*}{F11 Shifted Rotated Weierstrass} & Ave & \textbf{1.00E+00} & 3.00E+00$^{+}$ & 5.52E+00$^{+}$ & 8.19E+00$^{+}$ & 5.61E+00$^{+}$ & 4.25E+00$^{+}$ & 3.43E+00$^{+}$ & 6.92E+00$^{+}$ & 5.99E+00$^{+}$ & 5.60E+00$^{+}$ & 5.85E+00$^{+}$ & 5.86E+00$^{+}$ & 4.02E+00$^{+}$ \\
+ & Std & 1.18E+00 & 1.01E+00 & 1.63E+00 & 1.38E+00 & 1.34E+00 & 1.61E+00 & 1.64E+00 & 1.09E+00 & 1.98E+00 & 9.16E-01 & 1.29E+00 & 1.19E+00 & 2.04E+00 \\
+\multirow{2}{*}{F12 Schwefel 2.13} & Ave & 4.09E+02 & 4.67E+03$^{+}$ & 2.69E+03$^{+}$ & 1.68E+04$^{+}$ & 3.62E+03$^{+}$ & 4.37E+03$^{+}$ & 2.55E+03$^{+}$ & 3.51E+02$^{+}$ & 1.75E+03$^{+}$ & \textbf{2.47E+00}$^{-}$ & 3.36E+00$^{-}$ & 4.77E+01$^{-}$ & 6.03E+00$^{\approx}$ \\
+ & Std & 1.38E+03 & 6.79E+03 & 7.06E+03 & 1.52E+04 & 5.51E+03 & 6.03E+03 & 4.74E+03 & 3.46E+02 & 4.16E+03 & 5.86E+00 & 4.78E+00 & 2.46E+02 & 4.96E+00 \\
+\midrule
+\multicolumn{15}{l}{\textit{Expanded multimodal functions}} \\
+\midrule
+\multirow{2}{*}{F13 Expanded Extended Griewank plus Rosenbrock} & Ave & 7.45E-01 & 1.39E+00$^{+}$ & 1.02E+00$^{+}$ & 2.97E+00$^{+}$ & 9.39E-01$^{\approx}$ & 1.28E+00$^{+}$ & 7.93E-01$^{\approx}$ & \textbf{4.37E-01}$^{-}$ & 5.53E-01$^{-}$ & 6.39E-01$^{\approx}$ & 1.35E+00$^{+}$ & 1.46E+00$^{+}$ & 1.43E+00$^{+}$ \\
+ & Std & 2.23E-01 & 7.08E-01 & 4.12E-01 & 9.04E-01 & 4.04E-01 & 7.25E-01 & 3.35E-01 & 1.10E-01 & 2.14E-01 & 1.40E-01 & 4.53E-01 & 5.40E-01 & 4.81E-01 \\
+\multirow{2}{*}{F14 Shifted Rotated Expanded Scaffer F6} & Ave & \textbf{3.01E+00} & 3.49E+00$^{+}$ & 3.41E+00$^{+}$ & 3.65E+00$^{+}$ & 3.27E+00$^{+}$ & 3.24E+00$^{+}$ & 3.34E+00$^{+}$ & 3.65E+00$^{+}$ & 3.62E+00$^{+}$ & 3.26E+00$^{+}$ & 3.47E+00$^{+}$ & 3.38E+00$^{+}$ & 3.09E+00$^{\approx}$ \\
+ & Std & 3.67E-01 & 4.38E-01 & 3.58E-01 & 3.10E-01 & 3.87E-01 & 4.02E-01 & 5.09E-01 & 2.29E-01 & 3.36E-01 & 2.45E-01 & 2.52E-01 & 2.67E-01 & 2.79E-01 \\
+\midrule
+\multicolumn{15}{l}{\textit{Hybrid composition functions}} \\
+\midrule
+\multirow{2}{*}{F15 Hybrid Composition 1} & Ave & 3.67E+02 & 3.47E+02$^{\approx}$ & 3.08E+02$^{\approx}$ & 5.09E+02$^{+}$ & 3.30E+02$^{\approx}$ & 3.58E+02$^{\approx}$ & 3.27E+02$^{\approx}$ & \textbf{1.74E+01}$^{-}$ & 2.12E+02$^{\approx}$ & 1.46E+02$^{-}$ & 2.35E+02$^{-}$ & 2.62E+02$^{-}$ & 2.27E+02$^{-}$ \\
+ & Std & 1.01E+02 & 1.67E+02 & 1.35E+02 & 1.30E+02 & 1.14E+02 & 1.82E+02 & 1.72E+02 & 2.04E+01 & 2.07E+02 & 1.75E+02 & 1.51E+02 & 1.36E+02 & 1.57E+02 \\
+\multirow{2}{*}{F16 Rotated Hybrid Composition 1} & Ave & 1.10E+02 & 1.37E+02$^{+}$ & 1.58E+02$^{+}$ & 2.53E+02$^{+}$ & 1.40E+02$^{+}$ & 1.36E+02$^{+}$ & 1.28E+02$^{+}$ & 1.84E+02$^{+}$ & 1.90E+02$^{+}$ & \textbf{1.06E+02}$^{\approx}$ & 1.07E+02$^{\approx}$ & 1.11E+02$^{\approx}$ & 1.08E+02$^{\approx}$ \\
+ & Std & 9.76E+00 & 1.91E+01 & 3.21E+01 & 8.80E+01 & 2.37E+01 & 2.80E+01 & 2.49E+01 & 3.27E+01 & 5.93E+01 & 4.78E+00 & 8.41E+00 & 1.15E+01 & 1.14E+01 \\
+\multirow{2}{*}{F17 Rotated Hybrid Composition 1 with Noise} & Ave & \textbf{1.12E+02} & 1.63E+02$^{+}$ & 1.47E+02$^{+}$ & 2.48E+02$^{+}$ & 1.56E+02$^{+}$ & 1.45E+02$^{+}$ & 1.79E+02$^{+}$ & 2.13E+02$^{+}$ & 1.78E+02$^{+}$ & 1.27E+02$^{+}$ & 1.37E+02$^{+}$ & 1.42E+02$^{+}$ & 1.26E+02$^{+}$ \\
+ & Std & 1.01E+01 & 1.24E+02 & 2.22E+01 & 4.21E+01 & 2.79E+01 & 3.12E+01 & 1.09E+02 & 3.28E+01 & 3.21E+01 & 1.03E+01 & 1.65E+01 & 1.68E+01 & 1.58E+01 \\
+\multirow{2}{*}{F18 Rotated Hybrid Composition 2} & Ave & \textbf{4.53E+02} & 8.12E+02$^{+}$ & 7.80E+02$^{+}$ & 8.84E+02$^{+}$ & 7.50E+02$^{+}$ & 8.48E+02$^{+}$ & 9.33E+02$^{+}$ & 7.22E+02$^{+}$ & 1.00E+03$^{+}$ & 5.83E+02$^{\approx}$ & 5.50E+02$^{\approx}$ & 6.03E+02$^{\approx}$ & 8.04E+02$^{+}$ \\
+ & Std & 2.32E+02 & 2.18E+02 & 2.02E+02 & 6.30E+01 & 2.08E+02 & 1.86E+02 & 1.05E+02 & 1.82E+02 & 7.23E+01 & 2.52E+02 & 2.54E+02 & 2.53E+02 & 1.64E+01 \\
+\multirow{2}{*}{F19 Rotated Hybrid Composition 2 with Narrow Basin} & Ave & \textbf{5.00E+02} & 8.47E+02$^{+}$ & 8.75E+02$^{+}$ & 8.98E+02$^{+}$ & 8.22E+02$^{+}$ & 8.40E+02$^{+}$ & 9.47E+02$^{+}$ & 7.41E+02$^{+}$ & 9.56E+02$^{+}$ & 6.04E+02$^{\approx}$ & 6.33E+02$^{\approx}$ & 6.20E+02$^{\approx}$ & 8.05E+02$^{\approx}$ \\
+ & Std & 2.49E+02 & 1.92E+02 & 8.84E+01 & 9.09E+00 & 1.48E+02 & 2.11E+02 & 7.90E+01 & 1.89E+02 & 1.58E+02 & 2.53E+02 & 2.40E+02 & 2.48E+02 & 2.10E+01 \\
+\multirow{2}{*}{F20 Rotated Hybrid Composition 2 with Optimum on Bounds} & Ave & \textbf{4.00E+02} & 8.22E+02$^{+}$ & 8.25E+02$^{+}$ & 8.93E+02$^{+}$ & 7.98E+02$^{+}$ & 8.13E+02$^{+}$ & 9.39E+02$^{+}$ & 7.90E+02$^{+}$ & 9.97E+02$^{+}$ & 5.83E+02$^{\approx}$ & 6.17E+02$^{\approx}$ & 6.19E+02$^{\approx}$ & 8.08E+02$^{+}$ \\
+ & Std & 2.03E+02 & 2.06E+02 & 1.59E+02 & 3.61E+01 & 1.91E+02 & 2.49E+02 & 1.07E+02 & 1.92E+02 & 6.47E+01 & 2.52E+02 & 2.45E+02 & 2.47E+02 & 3.16E+01 \\
+\multirow{2}{*}{F21 Rotated Hybrid Composition 3} & Ave & 5.10E+02 & 7.63E+02$^{+}$ & 1.03E+03$^{+}$ & 1.18E+03$^{+}$ & 9.44E+02$^{+}$ & 1.01E+03$^{+}$ & 8.72E+02$^{+}$ & 5.51E+02$^{\approx}$ & 9.83E+02$^{+}$ & \textbf{4.67E+02}$^{-}$ & 4.80E+02$^{-}$ & 5.23E+02$^{-}$ & 5.93E+02$^{\approx}$ \\
+ & Std & 1.06E+02 & 3.62E+02 & 2.57E+02 & 1.45E+02 & 3.39E+02 & 2.13E+02 & 3.26E+02 & 2.19E+02 & 2.98E+02 & 1.27E+02 & 1.19E+02 & 1.43E+02 & 2.33E+02 \\
+\multirow{2}{*}{F22 Rotated Hybrid Composition 3 with High Condition Number} & Ave & \textbf{7.45E+02} & 7.91E+02$^{+}$ & 8.20E+02$^{+}$ & 9.10E+02$^{+}$ & 7.93E+02$^{+}$ & 8.32E+02$^{+}$ & 8.28E+02$^{+}$ & 7.90E+02$^{+}$ & 8.34E+02$^{+}$ & 7.62E+02$^{+}$ & 7.72E+02$^{+}$ & 7.70E+02$^{+}$ & 7.65E+02$^{+}$ \\
+ & Std & 2.04E+01 & 1.13E+02 & 6.91E+01 & 5.34E+01 & 1.07E+02 & 5.89E+01 & 6.96E+01 & 1.36E+02 & 7.13E+01 & 5.71E+00 & 7.81E+00 & 5.30E+00 & 7.72E+00 \\
+\multirow{2}{*}{F23 Non-Continuous Rotated Hybrid Composition 3} & Ave & \textbf{5.91E+02} & 8.44E+02$^{+}$ & 8.97E+02$^{+}$ & 1.20E+03$^{+}$ & 1.04E+03$^{+}$ & 1.07E+03$^{+}$ & 9.87E+02$^{+}$ & 5.93E+02$^{\approx}$ & 1.06E+03$^{+}$ & 5.92E+02$^{\approx}$ & 6.28E+02$^{\approx}$ & 6.00E+02$^{\approx}$ & 8.39E+02$^{+}$ \\
+ & Std & 1.03E+02 & 2.91E+02 & 2.81E+02 & 1.24E+02 & 2.78E+02 & 2.51E+02 & 2.39E+02 & 1.17E+02 & 2.68E+02 & 6.58E+01 & 1.32E+02 & 9.29E+01 & 1.75E+02 \\
+\multirow{2}{*}{F24 Rotated Hybrid Composition 4} & Ave & \textbf{2.00E+02} & 3.95E+02$^{+}$ & 2.93E+02$^{-}$ & 8.31E+02$^{+}$ & \textbf{2.00E+02}$^{\approx}$ & 4.60E+02$^{+}$ & 8.38E+02$^{+}$ & 2.01E+02$^{+}$ & 3.77E+02$^{+}$ & \textbf{2.00E+02}$^{-}$ & \textbf{2.00E+02}$^{-}$ & \textbf{2.00E+02}$^{-}$ & \textbf{2.00E+02}$^{-}$ \\
+ & Std & 2.82E-06 & 3.74E+02 & 1.89E+02 & 3.33E+02 & 1.93E-06 & 3.04E+02 & 2.55E+02 & 5.24E+00 & 2.85E+02 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 0.00E+00 \\
+\multirow{2}{*}{F25 Rotated Hybrid Composition 4 without Bounds} & Ave & \textbf{1.76E+03} & 1.77E+03$^{+}$ & 1.77E+03$^{+}$ & 1.78E+03$^{+}$ & 1.77E+03$^{+}$ & 1.77E+03$^{+}$ & 1.78E+03$^{+}$ & 1.78E+03$^{+}$ & 1.78E+03$^{+}$ & \textbf{1.76E+03}$^{+}$ & \textbf{1.76E+03}$^{+}$ & \textbf{1.76E+03}$^{+}$ & 1.77E+03$^{+}$ \\
+ & Std & 2.22E+00 & 4.97E+00 & 8.99E+00 & 7.42E+00 & 7.55E+00 & 4.93E+00 & 3.35E+01 & 7.64E+00 & 1.04E+01 & 2.38E+00 & 6.39E+00 & 2.41E+00 & 5.61E+00 \\
+\midrule
++/$\approx$/$-$ &  & -- & 24/1/0 & 19/2/4 & 25/0/0 & 20/5/0 & 24/1/0 & 21/2/2 & 17/3/5 & 21/1/3 & 6/9/10 & 7/7/11 & 7/7/11 & 13/6/6 \\
+Friedman mean rank &  & 3.72 & 8.52 & 7.82 & 12.00 & 8.08 & 9.36 & 8.60 & 7.50 & 8.88 & \textbf{2.88} & 4.04 & 4.24 & 5.36 \\
+Rank &  & 2 & 9 & 7 & 13 & 8 & 12 & 10 & 6 & 11 & 1 & 3 & 4 & 5 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{sidewaystable}
+
+\clearpage
+\begin{sidewaystable}
+\centering
+\caption{CEC 2005, D = 50. Mean (Ave) and standard deviation (Std) of the error $|f(x^*) - f^*|$, with $x^*$ the best point of the run, over 30 runs, 15000 evaluations, best mean in bold. Friedman rank on the mean error. Mann-Whitney U test (Wilcoxon rank-sum) of UEDO-ES vs each algorithm, $\alpha = 0.05$. $^{+}$ UEDO-ES significantly better, $^{\approx}$ no significant difference, $^{-}$ UEDO-ES significantly worse. All $p$-values and marks are adjusted with the Holm procedure over the twelve competitors of each function}
+\label{tab:s_ave_2005_50}
+\begin{adjustbox}{max width=\textheight, max totalheight=0.9\textwidth}
+\begin{tabular}{llrrrrrrrrrrrrr}
+\toprule
+Function &  & UEDO-ES & MVO & GBO & NRBO & RUN & GWO & PSO & ABC & GA & L-SHADE & jSO & jSOa & NL-SHADE-LBC \\
+\midrule
+\midrule
+\multicolumn{15}{l}{\textit{Unimodal functions}} \\
+\midrule
+\multirow{2}{*}{F1 Shifted Sphere} & Ave & \textbf{8.96E-02} & 9.05E+00$^{+}$ & 2.07E+01$^{+}$ & 5.17E+04$^{+}$ & 1.66E+01$^{+}$ & 8.07E+03$^{+}$ & 3.97E+03$^{+}$ & 3.22E-01$^{\approx}$ & 1.88E+01$^{+}$ & 2.96E+02$^{+}$ & 9.18E+01$^{+}$ & 4.92E+01$^{+}$ & 8.28E+02$^{+}$ \\
+ & Std & 4.94E-02 & 2.15E+00 & 8.79E+00 & 8.42E+03 & 1.18E+01 & 4.29E+03 & 2.83E+03 & 7.36E-01 & 3.72E+00 & 6.92E+01 & 4.00E+01 & 1.47E+01 & 3.59E+02 \\
+\multirow{2}{*}{F2 Shifted Schwefel 1.2} & Ave & 1.23E+04 & \textbf{6.58E+03}$^{-}$ & 2.37E+04$^{+}$ & 7.40E+04$^{+}$ & 2.05E+04$^{+}$ & 3.53E+04$^{+}$ & 1.40E+04$^{\approx}$ & 9.24E+04$^{+}$ & 3.09E+04$^{+}$ & 1.95E+04$^{+}$ & 1.09E+04$^{\approx}$ & 9.10E+03$^{-}$ & 1.41E+04$^{\approx}$ \\
+ & Std & 2.59E+03 & 2.06E+03 & 4.67E+03 & 1.56E+04 & 3.94E+03 & 6.99E+03 & 4.54E+03 & 1.31E+04 & 8.19E+03 & 3.71E+03 & 2.87E+03 & 2.13E+03 & 2.87E+03 \\
+\multirow{2}{*}{F3 Shifted Rotated High Conditioned Elliptic} & Ave & 2.22E+07 & 2.59E+07$^{\approx}$ & 4.67E+07$^{+}$ & 5.88E+08$^{+}$ & 2.57E+07$^{\approx}$ & 1.07E+08$^{+}$ & 4.49E+07$^{+}$ & 1.40E+08$^{+}$ & 6.66E+07$^{+}$ & 3.59E+07$^{+}$ & 1.60E+07$^{-}$ & \textbf{1.44E+07}$^{-}$ & 2.73E+07$^{+}$ \\
+ & Std & 7.20E+06 & 1.09E+07 & 1.46E+07 & 1.73E+08 & 9.39E+06 & 3.60E+07 & 1.70E+07 & 4.12E+07 & 2.16E+07 & 9.29E+06 & 5.24E+06 & 5.22E+06 & 8.13E+06 \\
+\multirow{2}{*}{F4 Shifted Schwefel 1.2 with Noise} & Ave & 4.52E+04 & 5.43E+04$^{\approx}$ & 6.93E+04$^{+}$ & 1.02E+05$^{+}$ & 6.53E+04$^{+}$ & 4.81E+04$^{\approx}$ & 4.66E+04$^{\approx}$ & 1.79E+05$^{+}$ & 7.18E+04$^{+}$ & 3.21E+04$^{-}$ & 2.25E+04$^{-}$ & \textbf{1.72E+04}$^{-}$ & 2.35E+04$^{-}$ \\
+ & Std & 1.16E+04 & 2.04E+04 & 1.48E+04 & 2.91E+04 & 9.16E+03 & 7.46E+03 & 1.25E+04 & 3.08E+04 & 1.52E+04 & 4.69E+03 & 3.45E+03 & 3.45E+03 & 3.75E+03 \\
+\multirow{2}{*}{F5 Schwefel 2.6 with Optimum on Bounds} & Ave & 8.95E+03 & 9.38E+03$^{\approx}$ & 1.83E+04$^{+}$ & 2.90E+04$^{+}$ & 2.58E+04$^{+}$ & 1.48E+04$^{+}$ & 1.12E+04$^{+}$ & 3.19E+04$^{+}$ & 2.05E+04$^{+}$ & 8.55E+03$^{\approx}$ & 7.62E+03$^{-}$ & \textbf{6.75E+03}$^{-}$ & 9.73E+03$^{\approx}$ \\
+ & Std & 1.79E+03 & 1.84E+03 & 3.13E+03 & 3.38E+03 & 3.26E+03 & 2.21E+03 & 2.11E+03 & 2.85E+03 & 3.14E+03 & 8.36E+02 & 7.71E+02 & 8.44E+02 & 1.18E+03 \\
+\midrule
+\multicolumn{15}{l}{\textit{Basic multimodal functions}} \\
+\midrule
+\multirow{2}{*}{F6 Shifted Rosenbrock} & Ave & 2.95E+03 & 1.51E+04$^{+}$ & 1.55E+05$^{+}$ & 9.86E+09$^{+}$ & 6.43E+03$^{+}$ & 1.18E+09$^{+}$ & 3.63E+08$^{+}$ & \textbf{2.26E+03}$^{\approx}$ & 1.91E+04$^{+}$ & 1.55E+06$^{+}$ & 3.29E+05$^{+}$ & 1.40E+05$^{+}$ & 2.82E+07$^{+}$ \\
+ & Std & 5.16E+03 & 1.56E+04 & 1.11E+05 & 3.35E+09 & 6.96E+03 & 1.33E+09 & 8.63E+08 & 4.30E+03 & 8.90E+03 & 7.26E+05 & 2.13E+05 & 8.38E+04 & 1.91E+07 \\
+\multirow{2}{*}{F7 Shifted Rotated Griewank without Bounds} & Ave & 6.36E+03 & 6.42E+03$^{+}$ & 6.25E+03$^{-}$ & 6.43E+03$^{+}$ & 6.26E+03$^{-}$ & 6.21E+03$^{-}$ & 7.51E+03$^{+}$ & 6.23E+03$^{-}$ & \textbf{6.20E+03}$^{-}$ & 6.23E+03$^{-}$ & 6.35E+03$^{\approx}$ & 6.32E+03$^{-}$ & 7.30E+03$^{+}$ \\
+ & Std & 3.72E+01 & 8.26E+01 & 6.46E+01 & 9.02E+01 & 4.27E+01 & 8.58E+00 & 6.94E+02 & 2.64E+01 & 2.40E-01 & 1.44E+01 & 3.45E+01 & 3.14E+01 & 1.08E+02 \\
+\multirow{2}{*}{F8 Shifted Rotated Ackley with Optimum on Bounds} & Ave & \textbf{2.06E+01} & 2.12E+01$^{+}$ & 2.12E+01$^{+}$ & 2.12E+01$^{+}$ & 2.12E+01$^{+}$ & 2.12E+01$^{+}$ & 2.12E+01$^{+}$ & 2.12E+01$^{+}$ & 2.11E+01$^{+}$ & 2.12E+01$^{+}$ & 2.12E+01$^{+}$ & 2.12E+01$^{+}$ & 2.12E+01$^{+}$ \\
+ & Std & 1.08E-01 & 4.16E-02 & 4.29E-02 & 3.82E-02 & 4.03E-02 & 4.16E-02 & 4.54E-02 & 5.52E-02 & 6.73E-02 & 3.71E-02 & 5.08E-02 & 4.05E-02 & 3.94E-02 \\
+\multirow{2}{*}{F9 Shifted Rastrigin} & Ave & 1.25E+02 & 2.43E+02$^{+}$ & 2.51E+02$^{+}$ & 6.43E+02$^{+}$ & 3.29E+02$^{+}$ & 2.74E+02$^{+}$ & 2.69E+02$^{+}$ & \textbf{3.17E+01}$^{-}$ & 4.84E+01$^{-}$ & 3.20E+02$^{+}$ & 3.59E+02$^{+}$ & 3.58E+02$^{+}$ & 3.30E+02$^{+}$ \\
+ & Std & 2.82E+01 & 5.36E+01 & 4.20E+01 & 4.57E+01 & 4.15E+01 & 4.63E+01 & 5.79E+01 & 5.95E+00 & 1.19E+01 & 2.73E+01 & 2.08E+01 & 1.80E+01 & 4.01E+01 \\
+\multirow{2}{*}{F10 Shifted Rotated Rastrigin} & Ave & \textbf{1.28E+02} & 2.65E+02$^{+}$ & 4.04E+02$^{+}$ & 9.98E+02$^{+}$ & 4.72E+02$^{+}$ & 3.94E+02$^{+}$ & 3.35E+02$^{+}$ & 1.22E+03$^{+}$ & 5.20E+02$^{+}$ & 3.87E+02$^{+}$ & 3.81E+02$^{+}$ & 3.66E+02$^{+}$ & 3.99E+02$^{+}$ \\
+ & Std & 2.52E+01 & 7.58E+01 & 9.43E+01 & 1.30E+02 & 8.95E+01 & 1.02E+02 & 7.26E+01 & 1.49E+02 & 1.18E+02 & 2.05E+01 & 2.43E+01 & 2.04E+01 & 3.19E+01 \\
+\multirow{2}{*}{F11 Shifted Rotated Weierstrass} & Ave & \textbf{3.33E+01} & 4.17E+01$^{+}$ & 5.86E+01$^{+}$ & 7.24E+01$^{+}$ & 6.10E+01$^{+}$ & 4.12E+01$^{+}$ & 4.09E+01$^{+}$ & 6.30E+01$^{+}$ & 5.99E+01$^{+}$ & 7.20E+01$^{+}$ & 7.52E+01$^{+}$ & 7.46E+01$^{+}$ & 7.05E+01$^{+}$ \\
+ & Std & 3.84E+00 & 5.58E+00 & 4.85E+00 & 2.58E+00 & 5.26E+00 & 4.35E+00 & 4.71E+00 & 2.55E+00 & 5.51E+00 & 1.81E+00 & 2.15E+00 & 2.74E+00 & 3.25E+00 \\
+\multirow{2}{*}{F12 Schwefel 2.13} & Ave & \textbf{1.77E+05} & 2.57E+05$^{\approx}$ & 3.89E+05$^{+}$ & 2.42E+06$^{+}$ & 2.24E+05$^{\approx}$ & 5.88E+05$^{+}$ & 1.82E+05$^{\approx}$ & 3.03E+05$^{+}$ & 2.15E+05$^{\approx}$ & 6.69E+05$^{+}$ & 2.64E+05$^{+}$ & 2.32E+05$^{+}$ & 2.91E+05$^{+}$ \\
+ & Std & 8.53E+04 & 1.47E+05 & 2.32E+05 & 4.28E+05 & 8.58E+04 & 2.12E+05 & 8.34E+04 & 7.28E+04 & 6.84E+04 & 1.75E+05 & 7.39E+04 & 6.15E+04 & 7.13E+04 \\
+\midrule
+\multicolumn{15}{l}{\textit{Expanded multimodal functions}} \\
+\midrule
+\multirow{2}{*}{F13 Expanded Extended Griewank plus Rosenbrock} & Ave & 1.10E+01 & 2.98E+01$^{+}$ & 2.28E+01$^{+}$ & 8.42E+01$^{+}$ & 1.81E+01$^{+}$ & 2.61E+01$^{+}$ & 1.39E+01$^{+}$ & \textbf{7.51E+00}$^{-}$ & 8.91E+00$^{-}$ & 3.32E+01$^{+}$ & 3.28E+01$^{+}$ & 3.24E+01$^{+}$ & 3.15E+01$^{+}$ \\
+ & Std & 2.64E+00 & 5.03E+00 & 4.52E+00 & 1.61E+01 & 4.07E+00 & 7.78E+00 & 5.42E+00 & 1.16E+00 & 1.57E+00 & 2.11E+00 & 1.78E+00 & 1.67E+00 & 3.12E+00 \\
+\multirow{2}{*}{F14 Shifted Rotated Expanded Scaffer F6} & Ave & \textbf{2.24E+01} & 2.27E+01$^{\approx}$ & 2.27E+01$^{\approx}$ & 2.31E+01$^{+}$ & 2.26E+01$^{\approx}$ & 2.26E+01$^{\approx}$ & 2.26E+01$^{\approx}$ & 2.33E+01$^{+}$ & 2.32E+01$^{+}$ & 2.35E+01$^{+}$ & 2.36E+01$^{+}$ & 2.35E+01$^{+}$ & 2.34E+01$^{+}$ \\
+ & Std & 4.98E-01 & 4.34E-01 & 5.12E-01 & 3.44E-01 & 5.04E-01 & 3.46E-01 & 3.83E-01 & 2.33E-01 & 3.45E-01 & 1.98E-01 & 1.47E-01 & 1.35E-01 & 1.57E-01 \\
+\midrule
+\multicolumn{15}{l}{\textit{Hybrid composition functions}} \\
+\midrule
+\multirow{2}{*}{F15 Hybrid Composition 1} & Ave & 3.96E+02 & 5.32E+02$^{+}$ & 5.04E+02$^{+}$ & 9.15E+02$^{+}$ & 6.04E+02$^{+}$ & 5.11E+02$^{+}$ & 5.05E+02$^{+}$ & \textbf{1.78E+02}$^{-}$ & 3.80E+02$^{\approx}$ & 4.56E+02$^{+}$ & 4.34E+02$^{+}$ & 4.33E+02$^{+}$ & 4.50E+02$^{+}$ \\
+ & Std & 2.35E+01 & 9.95E+01 & 1.07E+02 & 1.37E+02 & 1.28E+02 & 4.41E+01 & 8.99E+01 & 7.52E+01 & 1.29E+02 & 2.05E+01 & 2.29E+01 & 2.36E+01 & 3.13E+00 \\
+\multirow{2}{*}{F16 Rotated Hybrid Composition 1} & Ave & \textbf{1.12E+02} & 2.53E+02$^{+}$ & 3.27E+02$^{+}$ & 6.05E+02$^{+}$ & 3.17E+02$^{+}$ & 3.52E+02$^{+}$ & 3.44E+02$^{+}$ & 4.45E+02$^{+}$ & 4.10E+02$^{+}$ & 2.86E+02$^{+}$ & 2.66E+02$^{+}$ & 2.67E+02$^{+}$ & 2.60E+02$^{+}$ \\
+ & Std & 3.79E+01 & 1.19E+02 & 8.47E+01 & 6.85E+01 & 9.83E+01 & 1.20E+02 & 1.35E+02 & 1.49E+01 & 1.20E+02 & 1.53E+01 & 1.18E+01 & 1.44E+01 & 2.53E+01 \\
+\multirow{2}{*}{F17 Rotated Hybrid Composition 1 with Noise} & Ave & \textbf{2.30E+02} & 3.76E+02$^{+}$ & 3.82E+02$^{+}$ & 7.09E+02$^{+}$ & 4.28E+02$^{+}$ & 3.97E+02$^{+}$ & 3.99E+02$^{+}$ & 8.58E+02$^{+}$ & 5.08E+02$^{+}$ & 3.41E+02$^{+}$ & 3.14E+02$^{+}$ & 3.11E+02$^{+}$ & 3.17E+02$^{+}$ \\
+ & Std & 1.03E+02 & 1.78E+02 & 8.99E+01 & 1.58E+02 & 1.02E+02 & 1.23E+02 & 1.35E+02 & 8.16E+01 & 1.18E+02 & 1.62E+01 & 1.80E+01 & 1.45E+01 & 1.93E+01 \\
+\multirow{2}{*}{F18 Rotated Hybrid Composition 2} & Ave & 9.42E+02 & 9.38E+02$^{-}$ & \textbf{9.00E+02}$^{-}$ & \textbf{9.00E+02}$^{-}$ & \textbf{9.00E+02}$^{-}$ & 1.02E+03$^{+}$ & 9.62E+02$^{+}$ & 1.06E+03$^{+}$ & 1.10E+03$^{+}$ & 9.41E+02$^{\approx}$ & 9.39E+02$^{\approx}$ & 9.35E+02$^{-}$ & 9.85E+02$^{+}$ \\
+ & Std & 6.28E+00 & 8.24E+00 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 2.87E+01 & 2.06E+01 & 3.87E+01 & 6.23E+01 & 5.44E+00 & 5.25E+00 & 5.31E+00 & 1.61E+01 \\
+\multirow{2}{*}{F19 Rotated Hybrid Composition 2 with Narrow Basin} & Ave & 9.41E+02 & 9.40E+02$^{\approx}$ & \textbf{9.00E+02}$^{-}$ & \textbf{9.00E+02}$^{-}$ & \textbf{9.00E+02}$^{-}$ & 1.03E+03$^{+}$ & 9.54E+02$^{\approx}$ & 1.08E+03$^{+}$ & 1.11E+03$^{+}$ & 9.41E+02$^{\approx}$ & 9.41E+02$^{\approx}$ & 9.33E+02$^{-}$ & 9.80E+02$^{+}$ \\
+ & Std & 6.20E+00 & 1.07E+01 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 2.05E+01 & 2.54E+01 & 4.71E+01 & 7.09E+01 & 5.22E+00 & 8.42E+00 & 5.70E+00 & 1.19E+01 \\
+\multirow{2}{*}{F20 Rotated Hybrid Composition 2 with Optimum on Bounds} & Ave & 9.41E+02 & 9.38E+02$^{\approx}$ & \textbf{9.00E+02}$^{-}$ & \textbf{9.00E+02}$^{-}$ & \textbf{9.00E+02}$^{-}$ & 1.02E+03$^{+}$ & 9.63E+02$^{+}$ & 1.07E+03$^{+}$ & 1.15E+03$^{+}$ & 9.42E+02$^{\approx}$ & 9.41E+02$^{\approx}$ & 9.35E+02$^{-}$ & 9.79E+02$^{+}$ \\
+ & Std & 9.52E+00 & 7.05E+00 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 2.53E+01 & 2.68E+01 & 4.89E+01 & 6.03E+01 & 4.76E+00 & 9.58E+00 & 6.19E+00 & 2.60E+01 \\
+\multirow{2}{*}{F21 Rotated Hybrid Composition 3} & Ave & 6.70E+02 & 8.24E+02$^{+}$ & 1.18E+03$^{+}$ & 1.36E+03$^{+}$ & 1.28E+03$^{+}$ & 1.05E+03$^{+}$ & 1.00E+03$^{+}$ & 1.11E+03$^{+}$ & 8.61E+02$^{+}$ & 1.03E+03$^{+}$ & \textbf{5.34E+02}$^{+}$ & 7.95E+02$^{+}$ & 7.13E+02$^{+}$ \\
+ & Std & 2.49E+02 & 2.56E+02 & 1.62E+02 & 3.64E+01 & 1.52E+02 & 1.23E+02 & 1.18E+02 & 1.00E+02 & 3.65E+02 & 3.80E+00 & 1.85E+01 & 2.50E+02 & 1.45E+02 \\
+\multirow{2}{*}{F22 Rotated Hybrid Composition 3 with High Condition Number} & Ave & 9.81E+02 & 1.05E+03$^{+}$ & 1.04E+03$^{+}$ & 1.28E+03$^{+}$ & 1.13E+03$^{+}$ & 1.08E+03$^{+}$ & 1.03E+03$^{+}$ & 1.31E+03$^{+}$ & 1.13E+03$^{+}$ & \textbf{9.46E+02}$^{-}$ & 9.70E+02$^{-}$ & 9.57E+02$^{-}$ & 1.05E+03$^{+}$ \\
+ & Std & 2.08E+01 & 6.52E+01 & 5.44E+01 & 6.49E+01 & 5.00E+01 & 3.24E+01 & 4.56E+01 & 6.73E+01 & 5.58E+01 & 1.76E+01 & 1.65E+01 & 1.75E+01 & 1.45E+01 \\
+\multirow{2}{*}{F23 Non-Continuous Rotated Hybrid Composition 3} & Ave & 7.80E+02 & 8.53E+02$^{\approx}$ & 1.21E+03$^{+}$ & 1.35E+03$^{+}$ & 1.29E+03$^{+}$ & 1.10E+03$^{+}$ & 1.00E+03$^{+}$ & 1.11E+03$^{+}$ & 7.87E+02$^{\approx}$ & 1.03E+03$^{\approx}$ & \textbf{6.24E+02}$^{\approx}$ & 8.83E+02$^{\approx}$ & 8.29E+02$^{\approx}$ \\
+ & Std & 2.56E+02 & 2.24E+02 & 8.73E+01 & 3.27E+01 & 3.45E+01 & 9.50E+01 & 1.46E+02 & 1.14E+02 & 3.32E+02 & 2.43E+00 & 9.32E+01 & 1.97E+02 & 1.29E+02 \\
+\multirow{2}{*}{F24 Rotated Hybrid Composition 4} & Ave & \textbf{3.96E+02} & 4.35E+02$^{+}$ & 1.23E+03$^{+}$ & 1.40E+03$^{+}$ & 1.31E+03$^{+}$ & 1.25E+03$^{+}$ & 1.11E+03$^{+}$ & 1.41E+03$^{+}$ & 1.23E+03$^{+}$ & 1.05E+03$^{+}$ & 6.19E+02$^{+}$ & 7.09E+02$^{+}$ & 1.20E+03$^{+}$ \\
+ & Std & 3.99E+02 & 4.32E+02 & 9.97E+01 & 3.11E+01 & 3.26E+01 & 3.89E+01 & 1.26E+02 & 3.09E+01 & 2.77E+02 & 4.96E+00 & 2.72E+02 & 2.69E+02 & 5.84E+01 \\
+\multirow{2}{*}{F25 Rotated Hybrid Composition 4 without Bounds} & Ave & 1.72E+03 & 1.74E+03$^{+}$ & 1.71E+03$^{-}$ & 1.74E+03$^{+}$ & 1.73E+03$^{+}$ & \textbf{1.70E+03}$^{-}$ & 1.75E+03$^{+}$ & 1.86E+03$^{+}$ & 1.81E+03$^{+}$ & \textbf{1.70E+03}$^{-}$ & 1.72E+03$^{\approx}$ & 1.72E+03$^{-}$ & 1.76E+03$^{+}$ \\
+ & Std & 9.90E+00 & 1.49E+01 & 1.01E+01 & 8.58E+00 & 7.68E+00 & 4.15E+00 & 3.44E+01 & 1.74E+01 & 2.86E+01 & 3.14E+00 & 6.61E+00 & 5.73E+00 & 9.40E+00 \\
+\midrule
++/$\approx$/$-$ &  & -- & 15/8/2 & 19/1/5 & 22/0/3 & 18/3/4 & 21/2/2 & 20/5/0 & 19/2/4 & 19/3/3 & 16/5/4 & 14/7/4 & 14/1/10 & 21/3/1 \\
+Friedman mean rank &  & \textbf{3.16} & 5.44 & 6.88 & 10.52 & 7.32 & 8.48 & 6.96 & 8.88 & 7.52 & 7.08 & 5.80 & 5.16 & 7.80 \\
+Rank &  & 1 & 3 & 5 & 13 & 8 & 11 & 6 & 12 & 9 & 7 & 4 & 2 & 10 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{sidewaystable}
+
+\clearpage
+\begin{sidewaystable}
+\centering
+\caption{CEC 2020, D = 10. Mean (Ave) and standard deviation (Std) of the error $|f(x^*) - f^*|$, with $x^*$ the best point of the run, over 30 runs, 15000 evaluations, best mean in bold. Friedman rank on the mean error. Mann-Whitney U test (Wilcoxon rank-sum) of UEDO-ES vs each algorithm, $\alpha = 0.05$. $^{+}$ UEDO-ES significantly better, $^{\approx}$ no significant difference, $^{-}$ UEDO-ES significantly worse. All $p$-values and marks are adjusted with the Holm procedure over the twelve competitors of each function}
+\label{tab:s_ave_2020_10}
+\begin{adjustbox}{max width=\textheight, max totalheight=0.9\textwidth}
+\begin{tabular}{llrrrrrrrrrrrrr}
+\toprule
+Function &  & UEDO-ES & MVO & GBO & NRBO & RUN & GWO & PSO & ABC & GA & L-SHADE & jSO & jSOa & NL-SHADE-LBC \\
+\midrule
+\midrule
+\multicolumn{15}{l}{\textit{Unimodal function}} \\
+\midrule
+\multirow{2}{*}{F1 Shifted and Rotated Bent Cigar} & Ave & 1.37E+03 & 1.68E+04$^{+}$ & 2.93E+03$^{+}$ & 5.93E+08$^{+}$ & 2.59E+03$^{+}$ & 8.20E+07$^{+}$ & 3.19E+03$^{+}$ & 1.74E+03$^{+}$ & 1.49E+04$^{+}$ & 7.60E-02$^{-}$ & \textbf{4.37E-04}$^{-}$ & 1.83E-03$^{-}$ & 9.46E-01$^{-}$ \\
+ & Std & 2.29E+03 & 9.96E+03 & 3.26E+03 & 4.42E+08 & 1.70E+03 & 1.54E+08 & 3.77E+03 & 1.92E+03 & 3.30E+04 & 1.38E-01 & 1.05E-03 & 3.65E-03 & 2.96E+00 \\
+\midrule
+\multicolumn{15}{l}{\textit{Basic functions}} \\
+\midrule
+\multirow{2}{*}{F2 Shifted and Rotated Schwefel} & Ave & 4.40E+02 & 6.66E+02$^{+}$ & 6.75E+02$^{+}$ & 1.13E+03$^{+}$ & 5.86E+02$^{+}$ & 5.93E+02$^{\approx}$ & 4.77E+02$^{\approx}$ & 3.30E+02$^{-}$ & 4.36E+02$^{\approx}$ & \textbf{1.73E+02}$^{-}$ & 8.13E+02$^{+}$ & 8.09E+02$^{+}$ & 5.46E+02$^{\approx}$ \\
+ & Std & 1.76E+02 & 2.88E+02 & 2.81E+02 & 2.78E+02 & 2.04E+02 & 2.67E+02 & 2.44E+02 & 1.13E+02 & 2.37E+02 & 9.93E+01 & 3.42E+02 & 3.79E+02 & 2.72E+02 \\
+\multirow{2}{*}{F3 Shifted and Rotated Lunacek bi-Rastrigin} & Ave & \textbf{1.63E+01} & 2.87E+01$^{+}$ & 3.40E+01$^{+}$ & 6.76E+01$^{+}$ & 5.13E+01$^{+}$ & 3.85E+01$^{+}$ & 2.23E+01$^{+}$ & 2.30E+01$^{+}$ & 2.16E+01$^{+}$ & 1.64E+01$^{\approx}$ & 2.24E+01$^{+}$ & 2.39E+01$^{+}$ & 2.46E+01$^{+}$ \\
+ & Std & 5.73E+00 & 9.98E+00 & 1.12E+01 & 2.03E+01 & 1.39E+01 & 1.38E+01 & 6.72E+00 & 4.96E+00 & 5.99E+00 & 2.07E+00 & 4.69E+00 & 4.85E+00 & 6.22E+00 \\
+\multirow{2}{*}{F4 Expanded Rosenbrock plus Griewank} & Ave & \textbf{7.51E-01} & 1.45E+00$^{+}$ & 1.22E+00$^{+}$ & 1.06E+02$^{+}$ & 2.87E+00$^{+}$ & 3.75E+00$^{+}$ & 1.44E+00$^{+}$ & 2.33E+00$^{+}$ & 1.60E+00$^{+}$ & 1.02E+00$^{+}$ & 1.64E+00$^{+}$ & 1.66E+00$^{+}$ & 1.35E+00$^{+}$ \\
+ & Std & 2.51E-01 & 6.02E-01 & 5.61E-01 & 3.68E+02 & 3.13E+00 & 6.27E+00 & 8.75E-01 & 8.45E-01 & 6.16E-01 & 2.58E-01 & 4.69E-01 & 4.19E-01 & 3.91E-01 \\
+\midrule
+\multicolumn{15}{l}{\textit{Hybrid functions}} \\
+\midrule
+\multirow{2}{*}{F5 Hybrid Function 1} & Ave & 6.50E+01 & 4.86E+03$^{+}$ & 1.07E+03$^{+}$ & 6.17E+03$^{+}$ & 3.10E+03$^{+}$ & 7.19E+04$^{+}$ & 2.35E+03$^{+}$ & 8.43E+05$^{+}$ & 3.12E+05$^{+}$ & 6.50E+01$^{\approx}$ & \textbf{3.06E+01}$^{-}$ & 4.54E+01$^{\approx}$ & 4.43E+01$^{-}$ \\
+ & Std & 5.70E+01 & 3.92E+03 & 6.75E+02 & 5.19E+03 & 2.06E+03 & 1.56E+05 & 2.06E+03 & 8.59E+05 & 3.97E+05 & 5.00E+01 & 3.13E+01 & 4.17E+01 & 5.00E+01 \\
+\multirow{2}{*}{F6 Hybrid Function 2} & Ave & 4.40E+01 & 1.64E+02$^{+}$ & 1.51E+02$^{+}$ & 2.20E+02$^{+}$ & 1.45E+02$^{+}$ & 1.53E+02$^{+}$ & 1.91E+02$^{+}$ & 3.71E+01$^{+}$ & 1.28E+02$^{+}$ & 1.78E+00$^{\approx}$ & \textbf{1.48E+00}$^{\approx}$ & 1.66E+00$^{\approx}$ & 5.23E+00$^{\approx}$ \\
+ & Std & 7.89E+01 & 1.10E+02 & 1.06E+02 & 1.10E+02 & 8.63E+01 & 8.39E+01 & 8.03E+01 & 4.72E+01 & 1.12E+02 & 4.80E-01 & 4.22E-01 & 5.79E-01 & 2.18E+01 \\
+\multirow{2}{*}{F7 Hybrid Function 3} & Ave & 3.17E+01 & 4.34E+03$^{+}$ & 4.69E+02$^{+}$ & 2.75E+03$^{+}$ & 5.78E+02$^{+}$ & 8.71E+03$^{+}$ & 2.09E+03$^{+}$ & 1.60E+05$^{+}$ & 7.79E+04$^{+}$ & 6.90E+00$^{-}$ & 4.54E+00$^{-}$ & \textbf{3.94E+00}$^{-}$ & 6.34E+00$^{-}$ \\
+ & Std & 4.41E+01 & 4.24E+03 & 2.57E+02 & 2.49E+03 & 6.11E+02 & 5.27E+03 & 2.05E+03 & 2.15E+05 & 2.64E+05 & 6.75E+00 & 6.08E+00 & 5.47E+00 & 7.07E+00 \\
+\midrule
+\multicolumn{15}{l}{\textit{Composition functions}} \\
+\midrule
+\multirow{2}{*}{F8 Composition Function 1} & Ave & 9.44E+01 & 1.00E+02$^{+}$ & 1.00E+02$^{+}$ & 1.64E+02$^{+}$ & 1.01E+02$^{+}$ & 1.18E+02$^{+}$ & 1.28E+02$^{+}$ & \textbf{8.34E+01}$^{\approx}$ & 9.83E+01$^{+}$ & 1.00E+02$^{-}$ & 1.00E+02$^{-}$ & 1.00E+02$^{-}$ & 1.00E+02$^{-}$ \\
+ & Std & 2.42E+01 & 1.41E+01 & 1.22E+01 & 5.76E+01 & 1.70E+01 & 2.96E+01 & 1.42E+02 & 2.90E+01 & 2.11E+01 & 2.55E-01 & 2.29E-01 & 2.71E-01 & 1.11E-01 \\
+\multirow{2}{*}{F9 Composition Function 2} & Ave & 3.30E+02 & 3.25E+02$^{+}$ & 3.13E+02$^{+}$ & 3.64E+02$^{+}$ & 3.33E+02$^{+}$ & 3.48E+02$^{+}$ & 3.26E+02$^{+}$ & \textbf{1.60E+02}$^{-}$ & 3.44E+02$^{+}$ & 3.02E+02$^{-}$ & 3.20E+02$^{-}$ & 2.96E+02$^{-}$ & 2.70E+02$^{-}$ \\
+ & Std & 4.38E+01 & 7.72E+01 & 9.75E+01 & 7.56E+01 & 6.40E+01 & 1.16E+01 & 9.09E+01 & 3.99E+01 & 7.90E+01 & 7.84E+01 & 5.98E+01 & 8.94E+01 & 1.04E+02 \\
+\multirow{2}{*}{F10 Composition Function 3} & Ave & 4.17E+02 & 4.31E+02$^{+}$ & 4.30E+02$^{+}$ & 4.67E+02$^{+}$ & 4.31E+02$^{+}$ & 4.42E+02$^{+}$ & 4.33E+02$^{+}$ & \textbf{3.67E+02}$^{\approx}$ & 4.36E+02$^{+}$ & 4.10E+02$^{\approx}$ & 4.04E+02$^{\approx}$ & 4.15E+02$^{\approx}$ & 4.16E+02$^{\approx}$ \\
+ & Std & 2.30E+01 & 2.20E+01 & 2.43E+01 & 3.71E+01 & 2.30E+01 & 2.43E+01 & 2.35E+01 & 7.53E+01 & 2.84E+01 & 2.08E+01 & 1.57E+01 & 2.23E+01 & 2.26E+01 \\
+\midrule
++/$\approx$/$-$ &  & -- & 10/0/0 & 10/0/0 & 10/0/0 & 10/0/0 & 9/1/0 & 9/1/0 & 6/2/2 & 9/1/0 & 1/4/5 & 3/2/5 & 3/3/4 & 2/3/5 \\
+Friedman mean rank &  & 4.40 & 8.60 & 7.00 & 12.30 & 8.80 & 11.00 & 8.00 & 5.80 & 7.90 & \textbf{3.50} & 4.50 & 5.00 & 4.20 \\
+Rank &  & 3 & 10 & 7 & 13 & 11 & 12 & 9 & 6 & 8 & 1 & 4 & 5 & 2 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{sidewaystable}
+
+\clearpage
+\begin{sidewaystable}
+\centering
+\caption{CEC 2022, D = 10. Mean (Ave) and standard deviation (Std) of the error $|f(x^*) - f^*|$, with $x^*$ the best point of the run, over 30 runs, 15000 evaluations, best mean in bold. Friedman rank on the mean error. Mann-Whitney U test (Wilcoxon rank-sum) of UEDO-ES vs each algorithm, $\alpha = 0.05$. $^{+}$ UEDO-ES significantly better, $^{\approx}$ no significant difference, $^{-}$ UEDO-ES significantly worse. All $p$-values and marks are adjusted with the Holm procedure over the twelve competitors of each function}
+\label{tab:s_ave_2022_10}
+\begin{adjustbox}{max width=\textheight, max totalheight=0.9\textwidth}
+\begin{tabular}{llrrrrrrrrrrrrr}
+\toprule
+Function &  & UEDO-ES & MVO & GBO & NRBO & RUN & GWO & PSO & ABC & GA & L-SHADE & jSO & jSOa & NL-SHADE-LBC \\
+\midrule
+\midrule
+\multicolumn{15}{l}{\textit{Unimodal function}} \\
+\midrule
+\multirow{2}{*}{F1 Shifted and full Rotated Zakharov} & Ave & 6.12E-06 & 9.54E-02$^{+}$ & 3.62E-02$^{+}$ & 1.16E+03$^{+}$ & 5.39E-04$^{+}$ & 2.94E+03$^{+}$ & 2.02E-04$^{+}$ & 1.45E+04$^{+}$ & 4.09E+01$^{+}$ & 2.40E-07$^{-}$ & \textbf{3.63E-09}$^{-}$ & 4.83E-08$^{-}$ & 3.80E-07$^{-}$ \\
+ & Std & 9.62E-06 & 8.21E-02 & 1.29E-01 & 9.86E+02 & 5.20E-04 & 2.37E+03 & 4.82E-04 & 6.11E+03 & 3.73E+01 & 4.65E-07 & 9.12E-09 & 9.62E-08 & 6.05E-07 \\
+\midrule
+\multicolumn{15}{l}{\textit{Basic functions}} \\
+\midrule
+\multirow{2}{*}{F2 Shifted and full Rotated Rosenbrock} & Ave & 5.62E+00 & 1.39E+01$^{+}$ & 8.95E+00$^{\approx}$ & 5.51E+01$^{+}$ & 4.34E+00$^{\approx}$ & 2.34E+01$^{+}$ & 1.35E+01$^{\approx}$ & 1.89E+00$^{-}$ & 1.17E+01$^{\approx}$ & 4.49E+00$^{\approx}$ & 6.12E+00$^{\approx}$ & 5.67E+00$^{\approx}$ & \textbf{3.84E-03}$^{-}$ \\
+ & Std & 3.21E+00 & 2.41E+01 & 1.34E+01 & 2.79E+01 & 4.42E+00 & 2.38E+01 & 2.29E+01 & 2.33E+00 & 2.21E+01 & 1.50E+00 & 2.48E+00 & 2.62E+00 & 8.65E-03 \\
+\multirow{2}{*}{F3 Shifted and full Rotated Expanded Schaffer f6} & Ave & 5.47E-03 & 3.05E+00$^{+}$ & 2.80E-01$^{+}$ & 2.43E+01$^{+}$ & 1.38E+01$^{+}$ & 1.62E+00$^{+}$ & 3.78E-01$^{\approx}$ & 6.67E-04$^{-}$ & 1.59E-01$^{+}$ & 2.74E-03$^{-}$ & 5.63E-04$^{-}$ & 1.63E-03$^{-}$ & \textbf{2.60E-04}$^{-}$ \\
+ & Std & 4.02E-03 & 3.62E+00 & 5.65E-01 & 1.10E+01 & 7.29E+00 & 1.83E+00 & 5.32E-01 & 4.56E-04 & 2.73E-01 & 2.24E-03 & 5.58E-04 & 1.47E-03 & 2.24E-04 \\
+\multirow{2}{*}{F4 Shifted and full Rotated Non-Continuous Rastrigin} & Ave & 8.52E+00 & 2.19E+01$^{+}$ & 2.11E+01$^{+}$ & 3.41E+01$^{+}$ & 2.23E+01$^{+}$ & 2.02E+01$^{+}$ & 1.67E+01$^{+}$ & 3.31E+01$^{+}$ & 2.66E+01$^{+}$ & \textbf{6.88E+00}$^{\approx}$ & 8.75E+00$^{\approx}$ & 9.43E+00$^{\approx}$ & 1.28E+01$^{+}$ \\
+ & Std & 3.40E+00 & 1.25E+01 & 1.00E+01 & 7.98E+00 & 6.03E+00 & 1.14E+01 & 7.46E+00 & 7.59E+00 & 1.45E+01 & 2.09E+00 & 2.50E+00 & 6.33E+00 & 5.34E+00 \\
+\multirow{2}{*}{F5 Shifted and full Rotated Levy} & Ave & 1.50E-06 & 8.55E-02$^{+}$ & 9.55E+00$^{+}$ & 1.66E+02$^{+}$ & 9.69E+01$^{+}$ & 1.50E+01$^{+}$ & 2.05E-01$^{\approx}$ & 5.12E+02$^{+}$ & 1.83E+00$^{+}$ & 1.44E-08$^{-}$ & \textbf{0.00E+00}$^{-}$ & 3.51E-10$^{-}$ & 1.29E-08$^{-}$ \\
+ & Std & 1.92E-06 & 1.54E-01 & 1.66E+01 & 1.05E+02 & 6.76E+01 & 1.75E+01 & 3.48E-01 & 3.06E+02 & 1.76E+00 & 2.65E-08 & 0.00E+00 & 1.92E-09 & 7.09E-08 \\
+\midrule
+\multicolumn{15}{l}{\textit{Hybrid functions}} \\
+\midrule
+\multirow{2}{*}{F6 Hybrid Function 1} & Ave & 1.47E+01 & 2.10E+03$^{+}$ & 1.54E+03$^{+}$ & 2.12E+03$^{+}$ & 1.23E+03$^{+}$ & 5.03E+03$^{+}$ & 1.87E+03$^{+}$ & 9.84E+02$^{+}$ & 1.59E+03$^{+}$ & 1.53E+00$^{-}$ & \textbf{6.12E-01}$^{-}$ & 1.09E+00$^{-}$ & 1.50E+00$^{-}$ \\
+ & Std & 1.25E+01 & 2.08E+03 & 1.59E+03 & 2.13E+03 & 1.28E+03 & 2.19E+03 & 2.27E+03 & 8.50E+02 & 1.77E+03 & 1.21E+00 & 4.81E-01 & 1.65E+00 & 2.29E+00 \\
+\multirow{2}{*}{F7 Hybrid Function 2} & Ave & 1.63E+01 & 4.14E+01$^{+}$ & 2.43E+01$^{+}$ & 5.93E+01$^{+}$ & 3.82E+01$^{+}$ & 3.35E+01$^{+}$ & 2.30E+01$^{+}$ & 9.18E+00$^{-}$ & 1.95E+01$^{\approx}$ & 9.32E+00$^{-}$ & 2.06E+01$^{\approx}$ & 1.96E+01$^{\approx}$ & \textbf{6.55E+00}$^{-}$ \\
+ & Std & 9.28E+00 & 3.21E+01 & 6.14E+00 & 1.88E+01 & 1.02E+01 & 1.04E+01 & 8.93E+00 & 7.49E+00 & 8.62E+00 & 5.93E+00 & 6.33E+00 & 7.73E+00 & 6.47E+00 \\
+\multirow{2}{*}{F8 Hybrid Function 3} & Ave & 1.17E+01 & 4.66E+01$^{+}$ & 1.88E+01$^{+}$ & 5.88E+01$^{+}$ & 2.30E+01$^{+}$ & 2.47E+01$^{+}$ & 3.49E+01$^{\approx}$ & 1.97E+01$^{\approx}$ & 3.55E+01$^{\approx}$ & 1.67E+01$^{\approx}$ & 1.77E+01$^{+}$ & 2.17E+01$^{+}$ & \textbf{1.02E+01}$^{\approx}$ \\
+ & Std & 9.76E+00 & 4.50E+01 & 6.63E+00 & 5.19E+01 & 1.78E+00 & 7.48E+00 & 4.19E+01 & 3.63E+00 & 4.18E+01 & 5.73E+00 & 7.54E+00 & 5.58E+00 & 9.20E+00 \\
+\midrule
+\multicolumn{15}{l}{\textit{Composition functions}} \\
+\midrule
+\multirow{2}{*}{F9 Composition Function 1} & Ave & \textbf{2.29E+02} & 2.44E+02$^{+}$ & \textbf{2.29E+02}$^{-}$ & 2.96E+02$^{+}$ & \textbf{2.29E+02}$^{+}$ & 2.83E+02$^{+}$ & 2.35E+02$^{-}$ & 2.39E+02$^{+}$ & 2.39E+02$^{+}$ & \textbf{2.29E+02}$^{-}$ & \textbf{2.29E+02}$^{-}$ & \textbf{2.29E+02}$^{-}$ & \textbf{2.29E+02}$^{+}$ \\
+ & Std & 2.22E-07 & 4.48E+01 & 0.00E+00 & 4.85E+01 & 6.17E-04 & 3.70E+01 & 2.69E+01 & 1.11E+01 & 3.72E+01 & 5.04E-10 & 4.50E-10 & 3.05E-10 & 4.29E-05 \\
+\multirow{2}{*}{F10 Composition Function 2} & Ave & 1.08E+02 & 1.96E+02$^{+}$ & 1.25E+02$^{+}$ & 1.72E+02$^{+}$ & 1.46E+02$^{+}$ & 1.72E+02$^{+}$ & 1.79E+02$^{+}$ & \textbf{5.03E+00}$^{-}$ & 1.25E+02$^{+}$ & 1.00E+02$^{\approx}$ & 1.00E+02$^{\approx}$ & 1.00E+02$^{\approx}$ & 1.00E+02$^{\approx}$ \\
+ & Std & 2.85E+01 & 1.55E+02 & 5.00E+01 & 1.24E+02 & 5.68E+01 & 1.12E+02 & 1.33E+02 & 5.71E+00 & 6.08E+01 & 5.51E-02 & 6.31E-02 & 5.99E-02 & 6.58E-02 \\
+\multirow{2}{*}{F11 Composition Function 3} & Ave & 2.95E+01 & 1.11E+02$^{+}$ & 8.86E+01$^{-}$ & 3.01E+02$^{+}$ & 6.96E+01$^{+}$ & 2.08E+02$^{+}$ & 1.33E+02$^{\approx}$ & 6.64E+01$^{+}$ & 1.09E+02$^{+}$ & 4.79E-05$^{-}$ & \textbf{4.67E-06}$^{-}$ & 1.61E-05$^{-}$ & 5.06E-05$^{-}$ \\
+ & Std & 1.11E+02 & 1.73E+02 & 1.56E+02 & 2.10E+02 & 1.33E+02 & 1.57E+02 & 1.53E+02 & 6.15E+01 & 1.53E+02 & 3.74E-05 & 4.76E-06 & 2.24E-05 & 7.22E-05 \\
+\multirow{2}{*}{F12 Composition Function 4} & Ave & 1.62E+02 & 1.67E+02$^{+}$ & 1.64E+02$^{+}$ & 1.72E+02$^{+}$ & 1.65E+02$^{+}$ & 1.71E+02$^{+}$ & 1.78E+02$^{+}$ & 1.68E+02$^{+}$ & 1.75E+02$^{+}$ & \textbf{1.61E+02}$^{\approx}$ & 1.64E+02$^{+}$ & 1.63E+02$^{+}$ & 1.65E+02$^{+}$ \\
+ & Std & 1.46E+00 & 2.10E+01 & 1.85E+00 & 1.42E+01 & 1.68E+00 & 1.20E+01 & 1.74E+01 & 3.37E+00 & 2.06E+01 & 1.31E+00 & 1.08E+00 & 1.05E+00 & 4.06E-01 \\
+\midrule
++/$\approx$/$-$ &  & -- & 12/0/0 & 9/1/2 & 12/0/0 & 11/1/0 & 12/0/0 & 6/5/1 & 7/1/4 & 9/3/0 & 0/5/7 & 2/4/6 & 2/4/6 & 3/2/7 \\
+Friedman mean rank &  & 4.33 & 10.25 & 7.08 & 12.25 & 8.25 & 10.67 & 9.17 & 6.83 & 9.00 & 3.25 & 3.25 & 3.58 & \textbf{3.08} \\
+Rank &  & 5 & 11 & 7 & 13 & 8 & 12 & 10 & 6 & 9 & 2 & 2 & 4 & 1 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{sidewaystable}
+
+\clearpage
+\subsection*{Median and interquartile range}
+\begin{sidewaystable}
+\centering
+\caption{CEC 2005, D = 10. Median (Med) and interquartile range (IQR) of the error $|f(x^*) - f^*|$, with $x^*$ the best point of the run, over 30 runs, 15000 evaluations, best median in bold. Friedman rank on the median error. Mann-Whitney U test (Wilcoxon rank-sum) of UEDO-ES vs each algorithm, $\alpha = 0.05$. $^{+}$ UEDO-ES significantly better, $^{\approx}$ no significant difference, $^{-}$ UEDO-ES significantly worse. All $p$-values and marks are adjusted with the Holm procedure over the twelve competitors of each function}
+\label{tab:s_med_2005_10}
+\begin{adjustbox}{max width=\textheight, max totalheight=0.9\textwidth}
+\begin{tabular}{llrrrrrrrrrrrrr}
+\toprule
+Function &  & UEDO-ES & MVO & GBO & NRBO & RUN & GWO & PSO & ABC & GA & L-SHADE & jSO & jSOa & NL-SHADE-LBC \\
+\midrule
+\midrule
+\multicolumn{15}{l}{\textit{Unimodal functions}} \\
+\midrule
+\multirow{2}{*}{F1 Shifted Sphere} & Med & 8.10E-07 & 1.14E-02$^{+}$ & \textbf{0.00E+00}$^{-}$ & 4.00E+02$^{+}$ & 1.40E-05$^{+}$ & 1.36E+01$^{+}$ & \textbf{0.00E+00}$^{-}$ & \textbf{0.00E+00}$^{-}$ & 2.35E-03$^{+}$ & \textbf{0.00E+00}$^{-}$ & \textbf{0.00E+00}$^{-}$ & \textbf{0.00E+00}$^{-}$ & \textbf{0.00E+00}$^{-}$ \\
+ & IQR & 2.31E-06 & 5.21E-03 & 0.00E+00 & 3.32E+02 & 2.20E-05 & 8.60E+01 & 0.00E+00 & 0.00E+00 & 1.99E-03 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 0.00E+00 \\
+\multirow{2}{*}{F2 Shifted Schwefel 1.2} & Med & 7.65E-07 & 7.94E-02$^{+}$ & 3.87E-04$^{+}$ & 7.34E+02$^{+}$ & 3.57E-04$^{+}$ & 2.74E+02$^{+}$ & 4.58E-05$^{+}$ & 2.01E+02$^{+}$ & 2.12E+00$^{+}$ & \textbf{0.00E+00}$^{-}$ & \textbf{0.00E+00}$^{-}$ & \textbf{0.00E+00}$^{-}$ & 4.31E-08$^{-}$ \\
+ & IQR & 3.02E-06 & 8.48E-02 & 2.09E-03 & 8.40E+02 & 7.47E-04 & 1.23E+03 & 5.58E+01 & 1.69E+02 & 2.48E+00 & 1.54E-08 & 0.00E+00 & 0.00E+00 & 1.01E-07 \\
+\multirow{2}{*}{F3 Shifted Rotated High Conditioned Elliptic} & Med & 4.18E+03 & 1.70E+05$^{+}$ & 9.09E+04$^{+}$ & 1.46E+06$^{+}$ & 4.67E+04$^{+}$ & 7.84E+05$^{+}$ & 2.21E+05$^{+}$ & 1.82E+06$^{+}$ & 7.09E+05$^{+}$ & 2.45E-02$^{-}$ & \textbf{4.24E-03}$^{-}$ & 4.86E-03$^{-}$ & 1.31E+00$^{-}$ \\
+ & IQR & 1.15E+04 & 1.87E+05 & 1.22E+05 & 1.48E+06 & 4.18E+04 & 6.74E+05 & 1.71E+05 & 1.37E+06 & 6.77E+05 & 3.78E-02 & 1.25E-02 & 1.32E-02 & 3.41E+00 \\
+\multirow{2}{*}{F4 Shifted Schwefel 1.2 with Noise} & Med & 1.85E-06 & 1.33E-01$^{+}$ & 4.07E+00$^{+}$ & 2.22E+03$^{+}$ & 2.06E+03$^{+}$ & 7.89E+02$^{+}$ & 1.23E-02$^{+}$ & 3.89E+03$^{+}$ & 9.65E+00$^{+}$ & 9.64E-07$^{\approx}$ & \textbf{3.84E-08}$^{-}$ & 1.25E-07$^{-}$ & 2.02E-07$^{-}$ \\
+ & IQR & 1.06E-05 & 2.46E-01 & 6.72E+00 & 2.36E+03 & 2.66E+03 & 1.29E+03 & 9.49E-02 & 2.08E+03 & 9.94E+00 & 3.42E-06 & 3.80E-08 & 2.71E-07 & 6.04E-07 \\
+\multirow{2}{*}{F5 Schwefel 2.6 with Optimum on Bounds} & Med & 5.55E-02 & 6.36E+00$^{+}$ & 1.89E-07$^{-}$ & 1.15E+00$^{+}$ & 2.18E+01$^{+}$ & 4.40E+02$^{+}$ & \textbf{0.00E+00}$^{-}$ & 6.27E+02$^{+}$ & 1.83E+01$^{+}$ & 1.43E-05$^{-}$ & 5.99E-06$^{-}$ & 4.12E-06$^{-}$ & 7.16E-01$^{+}$ \\
+ & IQR & 9.14E-02 & 4.59E+00 & 7.68E-07 & 2.13E+01 & 1.32E+02 & 4.56E+02 & 0.00E+00 & 7.83E+02 & 3.70E+01 & 3.40E-05 & 6.65E-06 & 5.93E-06 & 6.36E-01 \\
+\midrule
+\multicolumn{15}{l}{\textit{Basic multimodal functions}} \\
+\midrule
+\multirow{2}{*}{F6 Shifted Rosenbrock} & Med & 4.18E+00 & 2.17E+02$^{+}$ & 4.81E+00$^{\approx}$ & 1.63E+06$^{+}$ & 5.16E+00$^{\approx}$ & 2.95E+04$^{+}$ & 1.78E+01$^{+}$ & 4.42E+00$^{\approx}$ & 7.60E+01$^{+}$ & 3.10E+00$^{\approx}$ & \textbf{9.80E-01}$^{-}$ & 1.02E+00$^{-}$ & 6.14E+00$^{+}$ \\
+ & IQR & 3.88E+00 & 9.13E+02 & 4.61E+00 & 3.14E+06 & 5.34E+00 & 6.13E+05 & 1.51E+06 & 4.60E+00 & 1.37E+02 & 1.29E+00 & 1.31E+00 & 9.86E-01 & 1.17E+00 \\
+\multirow{2}{*}{F7 Shifted Rotated Griewank without Bounds} & Med & \textbf{1.27E+03} & \textbf{1.27E+03}$^{+}$ & \textbf{1.27E+03}$^{-}$ & \textbf{1.27E+03}$^{+}$ & \textbf{1.27E+03}$^{\approx}$ & \textbf{1.27E+03}$^{+}$ & \textbf{1.27E+03}$^{+}$ & \textbf{1.27E+03}$^{-}$ & \textbf{1.27E+03}$^{-}$ & \textbf{1.27E+03}$^{-}$ & \textbf{1.27E+03}$^{-}$ & \textbf{1.27E+03}$^{-}$ & \textbf{1.27E+03}$^{+}$ \\
+ & IQR & 6.11E-06 & 8.12E-02 & 0.00E+00 & 6.22E-01 & 1.80E-01 & 1.77E-01 & 6.22E-01 & 0.00E+00 & 1.18E-07 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 4.24E-02 \\
+\multirow{2}{*}{F8 Shifted Rotated Ackley with Optimum on Bounds} & Med & \textbf{2.01E+01} & 2.05E+01$^{+}$ & 2.05E+01$^{+}$ & 2.04E+01$^{+}$ & 2.05E+01$^{+}$ & 2.05E+01$^{+}$ & 2.05E+01$^{+}$ & 2.05E+01$^{+}$ & 2.03E+01$^{+}$ & 2.05E+01$^{+}$ & 2.05E+01$^{+}$ & 2.05E+01$^{+}$ & 2.05E+01$^{+}$ \\
+ & IQR & 8.74E-02 & 8.13E-02 & 1.25E-01 & 1.04E-01 & 1.60E-01 & 1.17E-01 & 1.11E-01 & 1.62E-01 & 1.67E-01 & 1.05E-01 & 1.07E-01 & 1.59E-01 & 1.61E-01 \\
+\multirow{2}{*}{F9 Shifted Rastrigin} & Med & 6.96E+00 & 2.09E+01$^{+}$ & 1.59E+01$^{+}$ & 3.64E+01$^{+}$ & 2.29E+01$^{+}$ & 1.48E+01$^{+}$ & 1.39E+01$^{+}$ & \textbf{0.00E+00}$^{-}$ & 3.53E-03$^{-}$ & 4.31E-04$^{-}$ & 5.32E+00$^{\approx}$ & 7.41E+00$^{\approx}$ & 6.11E+00$^{\approx}$ \\
+ & IQR & 3.98E+00 & 1.42E+01 & 1.11E+01 & 2.10E+01 & 1.14E+01 & 9.62E+00 & 6.96E+00 & 0.00E+00 & 4.16E-03 & 1.24E-03 & 5.00E+00 & 6.97E+00 & 5.10E+00 \\
+\multirow{2}{*}{F10 Shifted Rotated Rastrigin} & Med & 8.95E+00 & 1.89E+01$^{+}$ & 2.59E+01$^{+}$ & 5.51E+01$^{+}$ & 1.94E+01$^{+}$ & 2.66E+01$^{+}$ & 1.69E+01$^{+}$ & 3.61E+01$^{+}$ & 2.79E+01$^{+}$ & \textbf{7.56E+00}$^{\approx}$ & 8.99E+00$^{\approx}$ & 9.70E+00$^{\approx}$ & 1.16E+01$^{+}$ \\
+ & IQR & 5.72E+00 & 1.44E+01 & 1.54E+01 & 1.96E+01 & 9.70E+00 & 1.60E+01 & 7.46E+00 & 1.42E+01 & 2.96E+01 & 3.97E+00 & 6.85E+00 & 4.95E+00 & 5.06E+00 \\
+\multirow{2}{*}{F11 Shifted Rotated Weierstrass} & Med & \textbf{3.65E-01} & 3.00E+00$^{+}$ & 5.26E+00$^{+}$ & 8.32E+00$^{+}$ & 5.37E+00$^{+}$ & 4.25E+00$^{+}$ & 3.30E+00$^{+}$ & 7.06E+00$^{+}$ & 5.93E+00$^{+}$ & 5.77E+00$^{+}$ & 6.20E+00$^{+}$ & 5.86E+00$^{+}$ & 3.83E+00$^{+}$ \\
+ & IQR & 1.72E+00 & 1.43E+00 & 2.38E+00 & 1.73E+00 & 1.95E+00 & 2.44E+00 & 2.25E+00 & 8.49E-01 & 3.06E+00 & 1.34E+00 & 1.72E+00 & 1.28E+00 & 3.27E+00 \\
+\multirow{2}{*}{F12 Schwefel 2.13} & Med & 1.82E+01 & 1.35E+03$^{+}$ & 2.09E+02$^{+}$ & 1.29E+04$^{+}$ & 1.56E+03$^{+}$ & 1.78E+03$^{+}$ & 1.45E+03$^{+}$ & 2.64E+02$^{+}$ & 3.34E+02$^{+}$ & 6.12E-04$^{-}$ & 1.12E-04$^{-}$ & \textbf{2.95E-05}$^{-}$ & 1.00E+01$^{\approx}$ \\
+ & IQR & 2.09E+01 & 7.38E+03 & 1.54E+03 & 1.13E+04 & 2.42E+03 & 3.82E+03 & 1.64E+03 & 2.46E+02 & 1.30E+03 & 3.75E-01 & 1.00E+01 & 1.00E+01 & 9.95E+00 \\
+\midrule
+\multicolumn{15}{l}{\textit{Expanded multimodal functions}} \\
+\midrule
+\multirow{2}{*}{F13 Expanded Extended Griewank plus Rosenbrock} & Med & 7.21E-01 & 1.16E+00$^{+}$ & 9.40E-01$^{+}$ & 3.20E+00$^{+}$ & 8.00E-01$^{\approx}$ & 1.03E+00$^{+}$ & 6.88E-01$^{\approx}$ & \textbf{4.49E-01}$^{-}$ & 5.33E-01$^{-}$ & 6.11E-01$^{\approx}$ & 1.25E+00$^{+}$ & 1.31E+00$^{+}$ & 1.42E+00$^{+}$ \\
+ & IQR & 3.17E-01 & 9.53E-01 & 5.69E-01 & 1.03E+00 & 5.51E-01 & 9.46E-01 & 4.49E-01 & 1.07E-01 & 2.68E-01 & 1.62E-01 & 4.41E-01 & 7.77E-01 & 7.21E-01 \\
+\multirow{2}{*}{F14 Shifted Rotated Expanded Scaffer F6} & Med & \textbf{3.05E+00} & 3.52E+00$^{+}$ & 3.52E+00$^{+}$ & 3.67E+00$^{+}$ & 3.41E+00$^{+}$ & 3.37E+00$^{+}$ & 3.41E+00$^{+}$ & 3.69E+00$^{+}$ & 3.58E+00$^{+}$ & 3.25E+00$^{+}$ & 3.42E+00$^{+}$ & 3.42E+00$^{+}$ & 3.10E+00$^{\approx}$ \\
+ & IQR & 5.18E-01 & 8.84E-01 & 3.46E-01 & 4.61E-01 & 4.44E-01 & 5.75E-01 & 4.91E-01 & 3.01E-01 & 4.37E-01 & 2.81E-01 & 4.02E-01 & 3.50E-01 & 2.99E-01 \\
+\midrule
+\multicolumn{15}{l}{\textit{Hybrid composition functions}} \\
+\midrule
+\multirow{2}{*}{F15 Hybrid Composition 1} & Med & 4.09E+02 & 4.51E+02$^{\approx}$ & 2.85E+02$^{\approx}$ & 5.18E+02$^{+}$ & 3.64E+02$^{\approx}$ & 4.33E+02$^{\approx}$ & 3.42E+02$^{\approx}$ & \textbf{6.35E+00}$^{-}$ & 2.03E+02$^{\approx}$ & 4.15E+01$^{-}$ & 1.54E+02$^{-}$ & 1.96E+02$^{-}$ & 1.49E+02$^{-}$ \\
+ & IQR & 1.56E+01 & 2.91E+02 & 2.35E+02 & 1.73E+02 & 2.04E+02 & 3.22E+02 & 2.89E+02 & 3.83E+01 & 4.21E+02 & 4.00E+02 & 3.02E+02 & 2.65E+02 & 3.10E+02 \\
+\multirow{2}{*}{F16 Rotated Hybrid Composition 1} & Med & 1.10E+02 & 1.33E+02$^{+}$ & 1.53E+02$^{+}$ & 2.27E+02$^{+}$ & 1.38E+02$^{+}$ & 1.30E+02$^{+}$ & 1.22E+02$^{+}$ & 1.79E+02$^{+}$ & 1.79E+02$^{+}$ & \textbf{1.06E+02}$^{\approx}$ & 1.07E+02$^{\approx}$ & 1.11E+02$^{\approx}$ & 1.09E+02$^{\approx}$ \\
+ & IQR & 9.91E+00 & 2.60E+01 & 4.84E+01 & 6.19E+01 & 3.88E+01 & 4.16E+01 & 1.58E+01 & 5.19E+01 & 6.23E+01 & 6.87E+00 & 9.32E+00 & 1.86E+01 & 1.31E+01 \\
+\multirow{2}{*}{F17 Rotated Hybrid Composition 1 with Noise} & Med & \textbf{1.11E+02} & 1.31E+02$^{+}$ & 1.46E+02$^{+}$ & 2.48E+02$^{+}$ & 1.54E+02$^{+}$ & 1.44E+02$^{+}$ & 1.39E+02$^{+}$ & 2.14E+02$^{+}$ & 1.73E+02$^{+}$ & 1.24E+02$^{+}$ & 1.35E+02$^{+}$ & 1.42E+02$^{+}$ & 1.25E+02$^{+}$ \\
+ & IQR & 1.11E+01 & 1.81E+01 & 2.95E+01 & 6.01E+01 & 3.31E+01 & 4.88E+01 & 5.42E+01 & 5.00E+01 & 3.35E+01 & 1.41E+01 & 1.90E+01 & 1.85E+01 & 2.38E+01 \\
+\multirow{2}{*}{F18 Rotated Hybrid Composition 2} & Med & \textbf{3.00E+02} & 8.85E+02$^{+}$ & 9.00E+02$^{+}$ & 9.00E+02$^{+}$ & 9.00E+02$^{+}$ & 9.12E+02$^{+}$ & 9.70E+02$^{+}$ & 7.43E+02$^{+}$ & 1.02E+03$^{+}$ & 8.00E+02$^{\approx}$ & 5.50E+02$^{\approx}$ & 8.00E+02$^{\approx}$ & 8.00E+02$^{+}$ \\
+ & IQR & 5.00E+02 & 1.53E+02 & 1.03E+02 & 0.00E+00 & 3.97E+02 & 1.25E+02 & 1.61E+02 & 3.40E+02 & 7.28E+01 & 5.00E+02 & 5.00E+02 & 5.00E+02 & 1.02E-04 \\
+\multirow{2}{*}{F19 Rotated Hybrid Composition 2 with Narrow Basin} & Med & \textbf{3.00E+02} & 9.30E+02$^{+}$ & 9.00E+02$^{+}$ & 9.00E+02$^{+}$ & 9.00E+02$^{+}$ & 9.18E+02$^{+}$ & 9.82E+02$^{+}$ & 7.40E+02$^{+}$ & 1.01E+03$^{+}$ & 8.00E+02$^{\approx}$ & 8.00E+02$^{\approx}$ & 8.00E+02$^{\approx}$ & 8.00E+02$^{\approx}$ \\
+ & IQR & 5.00E+02 & 1.53E+02 & 0.00E+00 & 0.00E+00 & 9.97E+01 & 1.51E+02 & 1.36E+02 & 3.72E+02 & 1.05E+02 & 5.00E+02 & 5.00E+02 & 5.00E+02 & 3.50E-05 \\
+\multirow{2}{*}{F20 Rotated Hybrid Composition 2 with Optimum on Bounds} & Med & \textbf{3.00E+02} & 9.05E+02$^{+}$ & 9.00E+02$^{+}$ & 9.00E+02$^{+}$ & 9.00E+02$^{+}$ & 8.94E+02$^{+}$ & 9.84E+02$^{+}$ & 8.29E+02$^{+}$ & 1.01E+03$^{+}$ & 8.00E+02$^{\approx}$ & 8.00E+02$^{\approx}$ & 8.00E+02$^{\approx}$ & 8.00E+02$^{+}$ \\
+ & IQR & 6.38E-05 & 1.42E+02 & 4.38E+01 & 0.00E+00 & 9.98E+01 & 1.79E+02 & 1.69E+02 & 3.17E+02 & 6.52E+01 & 5.00E+02 & 5.00E+02 & 5.00E+02 & 2.51E-04 \\
+\multirow{2}{*}{F21 Rotated Hybrid Composition 3} & Med & \textbf{5.00E+02} & 8.84E+02$^{+}$ & 1.14E+03$^{+}$ & 1.24E+03$^{+}$ & 1.13E+03$^{+}$ & 1.09E+03$^{+}$ & 9.42E+02$^{+}$ & \textbf{5.00E+02}$^{\approx}$ & 1.15E+03$^{+}$ & \textbf{5.00E+02}$^{-}$ & \textbf{5.00E+02}$^{-}$ & \textbf{5.00E+02}$^{-}$ & 8.00E+02$^{\approx}$ \\
+ & IQR & 1.13E-06 & 6.12E+02 & 2.36E+02 & 9.52E+01 & 6.94E+02 & 3.29E+02 & 3.27E+02 & 9.65E+01 & 2.96E+02 & 1.50E+02 & 0.00E+00 & 0.00E+00 & 5.00E+02 \\
+\multirow{2}{*}{F22 Rotated Hybrid Composition 3 with High Condition Number} & Med & \textbf{7.37E+02} & 7.80E+02$^{+}$ & 8.12E+02$^{+}$ & 9.11E+02$^{+}$ & 8.00E+02$^{+}$ & 8.15E+02$^{+}$ & 8.18E+02$^{+}$ & 8.12E+02$^{+}$ & 8.00E+02$^{+}$ & 7.62E+02$^{+}$ & 7.72E+02$^{+}$ & 7.71E+02$^{+}$ & 7.67E+02$^{+}$ \\
+ & IQR & 1.16E+01 & 5.45E+01 & 1.07E+02 & 8.67E+01 & 5.30E+01 & 5.41E+01 & 7.56E+01 & 2.97E+01 & 1.09E+02 & 8.48E+00 & 8.05E+00 & 5.90E+00 & 5.82E+00 \\
+\multirow{2}{*}{F23 Non-Continuous Rotated Hybrid Composition 3} & Med & \textbf{5.59E+02} & 7.21E+02$^{+}$ & 9.03E+02$^{+}$ & 1.25E+03$^{+}$ & 1.19E+03$^{+}$ & 1.20E+03$^{+}$ & 1.01E+03$^{+}$ & 5.60E+02$^{\approx}$ & 1.21E+03$^{+}$ & \textbf{5.59E+02}$^{\approx}$ & \textbf{5.59E+02}$^{\approx}$ & \textbf{5.59E+02}$^{\approx}$ & 8.43E+02$^{+}$ \\
+ & IQR & 0.00E+00 & 6.05E+02 & 5.81E+02 & 7.59E+01 & 4.18E+02 & 2.53E+02 & 5.04E+02 & 5.57E+00 & 2.71E+02 & 0.00E+00 & 1.21E+02 & 0.00E+00 & 2.49E+02 \\
+\multirow{2}{*}{F24 Rotated Hybrid Composition 4} & Med & \textbf{2.00E+02} & \textbf{2.00E+02}$^{+}$ & \textbf{2.00E+02}$^{-}$ & 7.37E+02$^{+}$ & \textbf{2.00E+02}$^{\approx}$ & 4.25E+02$^{+}$ & 9.07E+02$^{+}$ & \textbf{2.00E+02}$^{+}$ & \textbf{2.00E+02}$^{+}$ & \textbf{2.00E+02}$^{-}$ & \textbf{2.00E+02}$^{-}$ & \textbf{2.00E+02}$^{-}$ & \textbf{2.00E+02}$^{-}$ \\
+ & IQR & 2.64E-06 & 3.00E+02 & 0.00E+00 & 6.15E+02 & 1.29E-06 & 3.00E+02 & 2.24E+02 & 2.86E-02 & 3.00E+02 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 0.00E+00 \\
+\multirow{2}{*}{F25 Rotated Hybrid Composition 4 without Bounds} & Med & \textbf{1.76E+03} & 1.77E+03$^{+}$ & \textbf{1.76E+03}$^{+}$ & 1.78E+03$^{+}$ & 1.77E+03$^{+}$ & 1.77E+03$^{+}$ & 1.77E+03$^{+}$ & 1.78E+03$^{+}$ & 1.78E+03$^{+}$ & \textbf{1.76E+03}$^{+}$ & \textbf{1.76E+03}$^{+}$ & \textbf{1.76E+03}$^{+}$ & 1.78E+03$^{+}$ \\
+ & IQR & 3.34E+00 & 5.63E+00 & 8.80E+00 & 1.05E+01 & 1.05E+01 & 7.06E+00 & 9.40E+00 & 1.13E+01 & 1.17E+01 & 3.58E+00 & 9.30E+00 & 3.66E+00 & 6.37E+00 \\
+\midrule
++/$\approx$/$-$ &  & -- & 24/1/0 & 19/2/4 & 25/0/0 & 20/5/0 & 24/1/0 & 21/2/2 & 17/3/5 & 21/1/3 & 6/9/10 & 7/7/11 & 7/7/11 & 13/6/6 \\
+Friedman mean rank &  & 3.78 & 8.56 & 7.34 & 11.62 & 8.38 & 9.56 & 7.74 & 7.58 & 9.32 & \textbf{3.28} & 4.00 & 4.24 & 5.60 \\
+Rank &  & 2 & 10 & 6 & 13 & 9 & 12 & 8 & 7 & 11 & 1 & 3 & 4 & 5 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{sidewaystable}
+
+\clearpage
+\begin{sidewaystable}
+\centering
+\caption{CEC 2005, D = 30. Median (Med) and interquartile range (IQR) of the error $|f(x^*) - f^*|$, with $x^*$ the best point of the run, over 30 runs, 15000 evaluations, best median in bold. Friedman rank on the median error. Mann-Whitney U test (Wilcoxon rank-sum) of UEDO-ES vs each algorithm, $\alpha = 0.05$. $^{+}$ UEDO-ES significantly better, $^{\approx}$ no significant difference, $^{-}$ UEDO-ES significantly worse. All $p$-values and marks are adjusted with the Holm procedure over the twelve competitors of each function}
+\label{tab:s_med_2005_30}
+\begin{adjustbox}{max width=\textheight, max totalheight=0.9\textwidth}
+\begin{tabular}{llrrrrrrrrrrrrr}
+\toprule
+Function &  & UEDO-ES & MVO & GBO & NRBO & RUN & GWO & PSO & ABC & GA & L-SHADE & jSO & jSOa & NL-SHADE-LBC \\
+\midrule
+\midrule
+\multicolumn{15}{l}{\textit{Unimodal functions}} \\
+\midrule
+\multirow{2}{*}{F1 Shifted Sphere} & Med & \textbf{8.33E-05} & 1.03E+00$^{+}$ & 4.63E-02$^{+}$ & 1.49E+04$^{+}$ & 6.62E-03$^{+}$ & 1.51E+03$^{+}$ & 1.26E+03$^{+}$ & 4.73E-04$^{+}$ & 1.52E+00$^{+}$ & 2.19E+00$^{+}$ & 2.12E-01$^{+}$ & 2.16E-01$^{+}$ & 2.63E+00$^{+}$ \\
+ & IQR & 4.49E-05 & 4.15E-01 & 6.67E-02 & 6.55E+03 & 4.07E-03 & 1.76E+03 & 1.21E+03 & 8.53E-04 & 8.73E-01 & 1.56E+00 & 1.49E-01 & 1.52E-01 & 2.49E+00 \\
+\multirow{2}{*}{F2 Shifted Schwefel 1.2} & Med & 7.03E+02 & 1.80E+02$^{-}$ & 2.65E+03$^{+}$ & 2.70E+04$^{+}$ & 4.22E+03$^{+}$ & 1.58E+04$^{+}$ & 9.04E+02$^{+}$ & 3.15E+04$^{+}$ & 3.35E+03$^{+}$ & 6.57E+02$^{\approx}$ & 3.18E+02$^{-}$ & \textbf{1.45E+02}$^{-}$ & 1.12E+03$^{+}$ \\
+ & IQR & 5.80E+02 & 1.19E+02 & 9.72E+02 & 7.03E+03 & 1.39E+03 & 6.28E+03 & 8.54E+02 & 8.37E+03 & 2.10E+03 & 4.01E+02 & 2.91E+02 & 1.20E+02 & 4.99E+02 \\
+\multirow{2}{*}{F3 Shifted Rotated High Conditioned Elliptic} & Med & 4.19E+06 & 9.07E+06$^{+}$ & 5.87E+06$^{+}$ & 1.34E+08$^{+}$ & 4.04E+06$^{\approx}$ & 2.84E+07$^{+}$ & 1.13E+07$^{+}$ & 3.32E+07$^{+}$ & 2.22E+07$^{+}$ & 1.85E+06$^{-}$ & 1.38E+06$^{-}$ & \textbf{9.05E+05}$^{-}$ & 2.38E+06$^{-}$ \\
+ & IQR & 2.53E+06 & 4.24E+06 & 1.93E+06 & 5.54E+07 & 2.18E+06 & 1.99E+07 & 5.18E+06 & 1.66E+07 & 8.31E+06 & 1.01E+06 & 8.10E+05 & 6.92E+05 & 9.80E+05 \\
+\multirow{2}{*}{F4 Shifted Schwefel 1.2 with Noise} & Med & 6.78E+03 & 6.15E+03$^{\approx}$ & 2.30E+04$^{+}$ & 3.54E+04$^{+}$ & 3.16E+04$^{+}$ & 2.16E+04$^{+}$ & 7.32E+03$^{\approx}$ & 6.39E+04$^{+}$ & 1.49E+04$^{+}$ & 2.42E+03$^{-}$ & 1.19E+03$^{-}$ & \textbf{6.37E+02}$^{-}$ & 2.69E+03$^{-}$ \\
+ & IQR & 6.62E+03 & 5.54E+03 & 5.79E+03 & 1.13E+04 & 4.12E+03 & 8.02E+03 & 3.10E+03 & 1.61E+04 & 9.39E+03 & 1.07E+03 & 9.71E+02 & 5.33E+02 & 1.40E+03 \\
+\multirow{2}{*}{F5 Schwefel 2.6 with Optimum on Bounds} & Med & 2.86E+03 & 3.12E+03$^{\approx}$ & 8.16E+03$^{+}$ & 1.80E+04$^{+}$ & 1.29E+04$^{+}$ & 7.53E+03$^{+}$ & 6.39E+03$^{+}$ & 1.39E+04$^{+}$ & 8.54E+03$^{+}$ & 2.53E+03$^{\approx}$ & 2.55E+03$^{\approx}$ & \textbf{2.10E+03}$^{-}$ & 3.78E+03$^{+}$ \\
+ & IQR & 7.83E+02 & 1.49E+03 & 2.48E+03 & 4.43E+03 & 2.80E+03 & 3.91E+03 & 2.59E+03 & 1.84E+03 & 2.57E+03 & 3.99E+02 & 4.05E+02 & 7.95E+02 & 5.71E+02 \\
+\midrule
+\multicolumn{15}{l}{\textit{Basic multimodal functions}} \\
+\midrule
+\multirow{2}{*}{F6 Shifted Rosenbrock} & Med & 3.01E+02 & 2.06E+03$^{+}$ & 1.10E+03$^{\approx}$ & 1.35E+09$^{+}$ & 9.36E+02$^{\approx}$ & 3.85E+07$^{+}$ & 2.82E+07$^{+}$ & \textbf{2.10E+02}$^{\approx}$ & 1.04E+03$^{\approx}$ & 2.11E+03$^{+}$ & 5.21E+02$^{\approx}$ & 7.55E+02$^{\approx}$ & 1.67E+04$^{+}$ \\
+ & IQR & 1.69E+03 & 4.43E+03 & 2.39E+03 & 1.83E+09 & 8.14E+02 & 6.00E+07 & 2.18E+08 & 1.23E+02 & 8.83E+02 & 2.71E+03 & 6.30E+02 & 1.06E+03 & 2.89E+04 \\
+\multirow{2}{*}{F7 Shifted Rotated Griewank without Bounds} & Med & 4.72E+03 & 4.78E+03$^{+}$ & \textbf{4.70E+03}$^{-}$ & 4.78E+03$^{+}$ & \textbf{4.70E+03}$^{-}$ & \textbf{4.70E+03}$^{-}$ & 5.35E+03$^{+}$ & \textbf{4.70E+03}$^{-}$ & \textbf{4.70E+03}$^{-}$ & \textbf{4.70E+03}$^{-}$ & \textbf{4.70E+03}$^{-}$ & \textbf{4.70E+03}$^{-}$ & 4.90E+03$^{+}$ \\
+ & IQR & 1.97E+01 & 8.11E+01 & 1.00E-08 & 1.35E+02 & 8.63E+00 & 8.69E-02 & 7.06E+02 & 4.48E-02 & 2.42E-03 & 1.13E-01 & 2.32E+00 & 1.68E+00 & 4.88E+01 \\
+\multirow{2}{*}{F8 Shifted Rotated Ackley with Optimum on Bounds} & Med & \textbf{2.04E+01} & 2.10E+01$^{+}$ & 2.11E+01$^{+}$ & 2.10E+01$^{+}$ & 2.11E+01$^{+}$ & 2.11E+01$^{+}$ & 2.11E+01$^{+}$ & 2.10E+01$^{+}$ & 2.10E+01$^{+}$ & 2.11E+01$^{+}$ & 2.11E+01$^{+}$ & 2.11E+01$^{+}$ & 2.11E+01$^{+}$ \\
+ & IQR & 1.25E-01 & 6.64E-02 & 8.71E-02 & 8.17E-02 & 7.84E-02 & 7.30E-02 & 1.16E-01 & 7.58E-02 & 6.25E-02 & 5.94E-02 & 8.58E-02 & 7.74E-02 & 6.94E-02 \\
+\multirow{2}{*}{F9 Shifted Rastrigin} & Med & 4.78E+01 & 9.71E+01$^{+}$ & 9.27E+01$^{+}$ & 3.03E+02$^{+}$ & 1.75E+02$^{+}$ & 1.10E+02$^{+}$ & 1.10E+02$^{+}$ & 9.97E+00$^{-}$ & \textbf{9.52E+00}$^{-}$ & 9.86E+01$^{+}$ & 1.56E+02$^{+}$ & 1.58E+02$^{+}$ & 1.35E+02$^{+}$ \\
+ & IQR & 1.46E+01 & 4.09E+01 & 3.32E+01 & 2.96E+01 & 3.52E+01 & 3.47E+01 & 3.60E+01 & 3.82E+00 & 4.65E+00 & 1.87E+01 & 2.30E+01 & 2.31E+01 & 2.68E+01 \\
+\multirow{2}{*}{F10 Shifted Rotated Rastrigin} & Med & \textbf{5.12E+01} & 1.27E+02$^{+}$ & 1.64E+02$^{+}$ & 4.83E+02$^{+}$ & 1.64E+02$^{+}$ & 1.67E+02$^{+}$ & 1.21E+02$^{+}$ & 4.51E+02$^{+}$ & 1.91E+02$^{+}$ & 1.69E+02$^{+}$ & 1.72E+02$^{+}$ & 1.65E+02$^{+}$ & 1.69E+02$^{+}$ \\
+ & IQR & 3.66E+01 & 5.47E+01 & 7.14E+01 & 7.65E+01 & 4.96E+01 & 7.49E+01 & 3.62E+01 & 8.09E+01 & 5.78E+01 & 1.79E+01 & 1.81E+01 & 1.94E+01 & 1.91E+01 \\
+\multirow{2}{*}{F11 Shifted Rotated Weierstrass} & Med & \textbf{1.40E+01} & 1.94E+01$^{+}$ & 3.08E+01$^{+}$ & 4.01E+01$^{+}$ & 3.02E+01$^{+}$ & 2.09E+01$^{+}$ & 1.93E+01$^{+}$ & 3.28E+01$^{+}$ & 3.02E+01$^{+}$ & 3.69E+01$^{+}$ & 4.00E+01$^{+}$ & 3.93E+01$^{+}$ & 3.70E+01$^{+}$ \\
+ & IQR & 3.35E+00 & 2.96E+00 & 4.24E+00 & 3.22E+00 & 5.57E+00 & 3.13E+00 & 5.61E+00 & 2.21E+00 & 3.89E+00 & 2.16E+00 & 3.09E+00 & 2.75E+00 & 5.06E+00 \\
+\multirow{2}{*}{F12 Schwefel 2.13} & Med & \textbf{1.76E+04} & 3.38E+04$^{+}$ & 5.65E+04$^{+}$ & 5.02E+05$^{+}$ & 2.74E+04$^{\approx}$ & 1.32E+05$^{+}$ & 2.77E+04$^{\approx}$ & 5.55E+04$^{+}$ & 4.85E+04$^{+}$ & 7.88E+04$^{+}$ & 2.26E+04$^{\approx}$ & 2.08E+04$^{\approx}$ & 2.32E+04$^{\approx}$ \\
+ & IQR & 3.11E+04 & 2.60E+04 & 6.25E+04 & 2.08E+05 & 2.83E+04 & 8.17E+04 & 3.05E+04 & 2.70E+04 & 4.48E+04 & 4.48E+04 & 1.94E+04 & 9.40E+03 & 1.73E+04 \\
+\midrule
+\multicolumn{15}{l}{\textit{Expanded multimodal functions}} \\
+\midrule
+\multirow{2}{*}{F13 Expanded Extended Griewank plus Rosenbrock} & Med & 4.46E+00 & 1.17E+01$^{+}$ & 8.12E+00$^{+}$ & 2.83E+01$^{+}$ & 6.08E+00$^{+}$ & 8.44E+00$^{+}$ & 5.98E+00$^{+}$ & \textbf{3.36E+00}$^{-}$ & 3.61E+00$^{-}$ & 1.23E+01$^{+}$ & 1.51E+01$^{+}$ & 1.53E+01$^{+}$ & 1.56E+01$^{+}$ \\
+ & IQR & 1.65E+00 & 3.71E+00 & 2.56E+00 & 6.35E+00 & 2.55E+00 & 5.07E+00 & 2.42E+00 & 5.50E-01 & 1.15E+00 & 2.36E+00 & 1.46E+00 & 2.09E+00 & 2.56E+00 \\
+\multirow{2}{*}{F14 Shifted Rotated Expanded Scaffer F6} & Med & 1.29E+01 & 1.31E+01$^{\approx}$ & 1.31E+01$^{\approx}$ & 1.35E+01$^{+}$ & 1.30E+01$^{\approx}$ & \textbf{1.28E+01}$^{\approx}$ & 1.31E+01$^{\approx}$ & 1.36E+01$^{+}$ & 1.34E+01$^{+}$ & 1.36E+01$^{+}$ & 1.37E+01$^{+}$ & 1.37E+01$^{+}$ & 1.36E+01$^{+}$ \\
+ & IQR & 4.79E-01 & 4.39E-01 & 5.96E-01 & 4.09E-01 & 8.88E-01 & 5.46E-01 & 3.73E-01 & 2.26E-01 & 5.76E-01 & 2.80E-01 & 2.65E-01 & 2.21E-01 & 2.10E-01 \\
+\midrule
+\multicolumn{15}{l}{\textit{Hybrid composition functions}} \\
+\midrule
+\multirow{2}{*}{F15 Hybrid Composition 1} & Med & 4.00E+02 & 4.94E+02$^{+}$ & 4.13E+02$^{\approx}$ & 8.50E+02$^{+}$ & 5.34E+02$^{+}$ & 4.83E+02$^{+}$ & 4.81E+02$^{\approx}$ & \textbf{6.99E+01}$^{-}$ & 3.33E+02$^{\approx}$ & 4.12E+02$^{\approx}$ & 4.02E+02$^{\approx}$ & 4.03E+02$^{\approx}$ & 4.10E+02$^{\approx}$ \\
+ & IQR & 1.89E+02 & 1.41E+02 & 1.10E+02 & 2.15E+02 & 1.22E+02 & 6.55E+01 & 1.69E+02 & 2.49E+01 & 1.02E+02 & 4.72E+01 & 3.00E+00 & 6.22E+00 & 9.11E+01 \\
+\multirow{2}{*}{F16 Rotated Hybrid Composition 1} & Med & \textbf{7.96E+01} & 1.79E+02$^{+}$ & 2.44E+02$^{+}$ & 5.20E+02$^{+}$ & 2.18E+02$^{+}$ & 2.34E+02$^{+}$ & 3.16E+02$^{+}$ & 4.27E+02$^{+}$ & 3.06E+02$^{+}$ & 1.93E+02$^{+}$ & 1.86E+02$^{+}$ & 1.98E+02$^{+}$ & 1.85E+02$^{+}$ \\
+ & IQR & 7.58E+01 & 1.07E+02 & 2.19E+02 & 1.26E+02 & 3.29E+02 & 2.69E+02 & 2.67E+02 & 8.43E+01 & 1.57E+02 & 1.98E+01 & 2.49E+01 & 1.96E+01 & 4.33E+01 \\
+\multirow{2}{*}{F17 Rotated Hybrid Composition 1 with Noise} & Med & \textbf{9.36E+01} & 2.14E+02$^{+}$ & 2.93E+02$^{+}$ & 5.25E+02$^{+}$ & 2.87E+02$^{+}$ & 4.34E+02$^{+}$ & 4.56E+02$^{+}$ & 5.37E+02$^{+}$ & 4.45E+02$^{+}$ & 2.36E+02$^{+}$ & 2.35E+02$^{+}$ & 2.35E+02$^{+}$ & 2.29E+02$^{+}$ \\
+ & IQR & 2.12E+01 & 2.78E+02 & 2.71E+02 & 1.40E+02 & 3.52E+02 & 3.50E+02 & 3.34E+02 & 6.58E+01 & 1.35E+02 & 2.59E+01 & 1.98E+01 & 2.22E+01 & 2.57E+01 \\
+\multirow{2}{*}{F18 Rotated Hybrid Composition 2} & Med & 9.09E+02 & 9.10E+02$^{\approx}$ & 9.00E+02$^{-}$ & 9.00E+02$^{-}$ & 9.00E+02$^{-}$ & 9.64E+02$^{+}$ & 9.21E+02$^{+}$ & 9.41E+02$^{+}$ & 9.50E+02$^{+}$ & 9.08E+02$^{\approx}$ & 9.09E+02$^{\approx}$ & 9.07E+02$^{\approx}$ & \textbf{8.03E+02}$^{-}$ \\
+ & IQR & 4.81E+00 & 3.97E+00 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 1.84E+01 & 3.92E+01 & 1.62E+01 & 3.76E+01 & 7.07E-01 & 2.11E+00 & 9.48E-01 & 2.04E+01 \\
+\multirow{2}{*}{F19 Rotated Hybrid Composition 2 with Narrow Basin} & Med & 9.09E+02 & 9.12E+02$^{+}$ & 9.00E+02$^{-}$ & 9.00E+02$^{-}$ & 9.00E+02$^{-}$ & 9.73E+02$^{+}$ & 9.34E+02$^{+}$ & 9.45E+02$^{+}$ & 9.47E+02$^{+}$ & 9.07E+02$^{\approx}$ & 9.08E+02$^{\approx}$ & 9.07E+02$^{\approx}$ & \textbf{8.07E+02}$^{\approx}$ \\
+ & IQR & 4.35E+00 & 3.89E+00 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 2.99E+01 & 3.11E+01 & 1.44E+01 & 9.37E+01 & 7.75E-01 & 1.74E+00 & 1.12E+00 & 1.21E+02 \\
+\multirow{2}{*}{F20 Rotated Hybrid Composition 2 with Optimum on Bounds} & Med & 9.10E+02 & 9.10E+02$^{\approx}$ & 9.00E+02$^{-}$ & 9.00E+02$^{-}$ & 9.00E+02$^{-}$ & 9.58E+02$^{+}$ & 9.23E+02$^{+}$ & 9.44E+02$^{+}$ & 9.55E+02$^{+}$ & 9.07E+02$^{-}$ & 9.08E+02$^{-}$ & 9.07E+02$^{-}$ & \textbf{8.03E+02}$^{-}$ \\
+ & IQR & 4.36E+00 & 3.43E+00 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 3.56E+01 & 2.85E+01 & 1.21E+01 & 3.26E+01 & 1.25E+00 & 1.81E+00 & 1.53E+00 & 1.20E+02 \\
+\multirow{2}{*}{F21 Rotated Hybrid Composition 3} & Med & \textbf{5.00E+02} & \textbf{5.00E+02}$^{+}$ & 1.18E+03$^{+}$ & 1.30E+03$^{+}$ & 1.24E+03$^{+}$ & 1.01E+03$^{+}$ & 9.91E+02$^{+}$ & 5.34E+02$^{+}$ & 5.01E+02$^{+}$ & 5.01E+02$^{+}$ & \textbf{5.00E+02}$^{+}$ & \textbf{5.00E+02}$^{+}$ & 5.02E+02$^{+}$ \\
+ & IQR & 2.69E-05 & 3.02E+02 & 8.88E+01 & 4.87E+01 & 5.18E+01 & 3.64E+02 & 4.04E+02 & 1.34E+02 & 2.33E+02 & 7.05E-01 & 6.92E-02 & 7.69E-02 & 1.67E+00 \\
+\multirow{2}{*}{F22 Rotated Hybrid Composition 3 with High Condition Number} & Med & \textbf{9.02E+02} & 9.68E+02$^{+}$ & 1.03E+03$^{+}$ & 1.18E+03$^{+}$ & 1.07E+03$^{+}$ & 1.04E+03$^{+}$ & 9.98E+02$^{+}$ & 1.20E+03$^{+}$ & 1.08E+03$^{+}$ & 9.07E+02$^{\approx}$ & 9.13E+02$^{\approx}$ & 9.06E+02$^{\approx}$ & 9.50E+02$^{+}$ \\
+ & IQR & 3.04E+01 & 4.40E+01 & 7.47E+01 & 1.01E+02 & 7.82E+01 & 8.17E+01 & 5.31E+01 & 6.77E+01 & 1.13E+02 & 8.87E+00 & 1.94E+01 & 1.22E+01 & 1.08E+01 \\
+\multirow{2}{*}{F23 Non-Continuous Rotated Hybrid Composition 3} & Med & \textbf{5.34E+02} & 5.60E+02$^{+}$ & 1.16E+03$^{+}$ & 1.29E+03$^{+}$ & 1.25E+03$^{+}$ & 1.00E+03$^{+}$ & 9.67E+02$^{+}$ & 5.58E+02$^{+}$ & \textbf{5.34E+02}$^{+}$ & \textbf{5.34E+02}$^{+}$ & \textbf{5.34E+02}$^{+}$ & \textbf{5.34E+02}$^{+}$ & 5.44E+02$^{+}$ \\
+ & IQR & 9.07E-04 & 2.13E+01 & 4.61E+02 & 3.43E+01 & 3.73E+01 & 2.91E+02 & 3.43E+02 & 6.82E+01 & 1.25E-02 & 3.27E+00 & 9.24E-04 & 8.40E-04 & 2.38E+01 \\
+\multirow{2}{*}{F24 Rotated Hybrid Composition 4} & Med & \textbf{2.00E+02} & \textbf{2.00E+02}$^{+}$ & 9.96E+02$^{+}$ & 1.35E+03$^{+}$ & 1.23E+03$^{+}$ & 1.06E+03$^{+}$ & 9.89E+02$^{+}$ & 1.23E+03$^{+}$ & 2.01E+02$^{+}$ & 1.00E+03$^{+}$ & \textbf{2.00E+02}$^{+}$ & \textbf{2.00E+02}$^{+}$ & 2.01E+02$^{+}$ \\
+ & IQR & 3.84E-05 & 2.03E-01 & 6.81E+00 & 6.27E+01 & 2.35E+02 & 5.53E+02 & 7.00E+01 & 2.83E+02 & 2.58E+00 & 3.49E+02 & 2.66E-01 & 3.01E-01 & 1.32E+00 \\
+\multirow{2}{*}{F25 Rotated Hybrid Composition 4 without Bounds} & Med & 1.66E+03 & 1.68E+03$^{+}$ & \textbf{1.65E+03}$^{-}$ & 1.66E+03$^{+}$ & \textbf{1.65E+03}$^{\approx}$ & 1.66E+03$^{\approx}$ & 1.68E+03$^{+}$ & 1.74E+03$^{+}$ & 1.72E+03$^{+}$ & 1.66E+03$^{\approx}$ & 1.67E+03$^{+}$ & 1.67E+03$^{+}$ & 1.68E+03$^{+}$ \\
+ & IQR & 9.70E+00 & 1.69E+01 & 6.30E+00 & 5.68E+00 & 8.10E+00 & 6.41E+00 & 2.44E+01 & 2.17E+01 & 2.68E+01 & 3.19E+00 & 5.75E+00 & 5.72E+00 & 9.33E+00 \\
+\midrule
++/$\approx$/$-$ &  & -- & 19/5/1 & 17/3/5 & 22/0/3 & 16/5/4 & 22/2/1 & 21/4/0 & 20/1/4 & 20/2/3 & 14/7/4 & 13/7/5 & 13/6/6 & 18/3/4 \\
+Friedman mean rank &  & \textbf{3.24} & 6.16 & 6.76 & 10.68 & 7.24 & 8.84 & 8.08 & 8.44 & 7.40 & 6.48 & 5.80 & 5.12 & 6.76 \\
+Rank &  & 1 & 4 & 6 & 13 & 8 & 12 & 10 & 11 & 9 & 5 & 3 & 2 & 6 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{sidewaystable}
+
+\clearpage
+\begin{sidewaystable}
+\centering
+\caption{CEC 2005, D = 50. Median (Med) and interquartile range (IQR) of the error $|f(x^*) - f^*|$, with $x^*$ the best point of the run, over 30 runs, 15000 evaluations, best median in bold. Friedman rank on the median error. Mann-Whitney U test (Wilcoxon rank-sum) of UEDO-ES vs each algorithm, $\alpha = 0.05$. $^{+}$ UEDO-ES significantly better, $^{\approx}$ no significant difference, $^{-}$ UEDO-ES significantly worse. All $p$-values and marks are adjusted with the Holm procedure over the twelve competitors of each function}
+\label{tab:s_med_2005_50}
+\begin{adjustbox}{max width=\textheight, max totalheight=0.9\textwidth}
+\begin{tabular}{llrrrrrrrrrrrrr}
+\toprule
+Function &  & UEDO-ES & MVO & GBO & NRBO & RUN & GWO & PSO & ABC & GA & L-SHADE & jSO & jSOa & NL-SHADE-LBC \\
+\midrule
+\midrule
+\multicolumn{15}{l}{\textit{Unimodal functions}} \\
+\midrule
+\multirow{2}{*}{F1 Shifted Sphere} & Med & \textbf{7.35E-02} & 9.01E+00$^{+}$ & 2.17E+01$^{+}$ & 5.09E+04$^{+}$ & 1.20E+01$^{+}$ & 7.23E+03$^{+}$ & 3.51E+03$^{+}$ & 8.12E-02$^{\approx}$ & 1.84E+01$^{+}$ & 2.87E+02$^{+}$ & 7.97E+01$^{+}$ & 4.92E+01$^{+}$ & 7.47E+02$^{+}$ \\
+ & IQR & 5.00E-02 & 2.47E+00 & 1.23E+01 & 1.23E+04 & 1.37E+01 & 6.60E+03 & 4.28E+03 & 1.23E-01 & 3.26E+00 & 1.09E+02 & 5.26E+01 & 1.92E+01 & 5.48E+02 \\
+\multirow{2}{*}{F2 Shifted Schwefel 1.2} & Med & 1.22E+04 & \textbf{6.44E+03}$^{-}$ & 2.31E+04$^{+}$ & 7.11E+04$^{+}$ & 2.04E+04$^{+}$ & 3.43E+04$^{+}$ & 1.35E+04$^{\approx}$ & 9.28E+04$^{+}$ & 3.07E+04$^{+}$ & 1.92E+04$^{+}$ & 1.14E+04$^{\approx}$ & 8.81E+03$^{-}$ & 1.39E+04$^{\approx}$ \\
+ & IQR & 3.14E+03 & 1.70E+03 & 6.19E+03 & 1.72E+04 & 4.91E+03 & 9.06E+03 & 4.74E+03 & 1.80E+04 & 8.67E+03 & 5.55E+03 & 4.61E+03 & 2.78E+03 & 3.98E+03 \\
+\multirow{2}{*}{F3 Shifted Rotated High Conditioned Elliptic} & Med & 2.09E+07 & 2.41E+07$^{\approx}$ & 4.99E+07$^{+}$ & 5.96E+08$^{+}$ & 2.65E+07$^{\approx}$ & 1.02E+08$^{+}$ & 4.22E+07$^{+}$ & 1.35E+08$^{+}$ & 6.27E+07$^{+}$ & 3.67E+07$^{+}$ & 1.55E+07$^{-}$ & \textbf{1.30E+07}$^{-}$ & 2.53E+07$^{+}$ \\
+ & IQR & 1.08E+07 & 1.24E+07 & 2.09E+07 & 2.64E+08 & 1.30E+07 & 5.18E+07 & 1.98E+07 & 4.41E+07 & 2.18E+07 & 1.59E+07 & 6.99E+06 & 7.78E+06 & 7.32E+06 \\
+\multirow{2}{*}{F4 Shifted Schwefel 1.2 with Noise} & Med & 4.27E+04 & 5.04E+04$^{\approx}$ & 6.72E+04$^{+}$ & 9.52E+04$^{+}$ & 6.38E+04$^{+}$ & 4.88E+04$^{\approx}$ & 4.49E+04$^{\approx}$ & 1.78E+05$^{+}$ & 6.87E+04$^{+}$ & 3.19E+04$^{-}$ & 2.20E+04$^{-}$ & \textbf{1.71E+04}$^{-}$ & 2.35E+04$^{-}$ \\
+ & IQR & 1.37E+04 & 2.00E+04 & 2.18E+04 & 2.81E+04 & 1.21E+04 & 8.76E+03 & 1.68E+04 & 4.26E+04 & 1.65E+04 & 5.24E+03 & 4.86E+03 & 4.04E+03 & 6.16E+03 \\
+\multirow{2}{*}{F5 Schwefel 2.6 with Optimum on Bounds} & Med & 8.57E+03 & 9.11E+03$^{\approx}$ & 1.84E+04$^{+}$ & 2.97E+04$^{+}$ & 2.61E+04$^{+}$ & 1.42E+04$^{+}$ & 1.11E+04$^{+}$ & 3.18E+04$^{+}$ & 2.11E+04$^{+}$ & 8.72E+03$^{\approx}$ & 7.57E+03$^{-}$ & \textbf{6.84E+03}$^{-}$ & 9.50E+03$^{\approx}$ \\
+ & IQR & 1.98E+03 & 1.66E+03 & 4.98E+03 & 4.30E+03 & 4.48E+03 & 3.48E+03 & 1.76E+03 & 4.40E+03 & 4.70E+03 & 1.56E+03 & 7.93E+02 & 1.34E+03 & 1.28E+03 \\
+\midrule
+\multicolumn{15}{l}{\textit{Basic multimodal functions}} \\
+\midrule
+\multirow{2}{*}{F6 Shifted Rosenbrock} & Med & 8.21E+02 & 9.72E+03$^{+}$ & 1.10E+05$^{+}$ & 9.23E+09$^{+}$ & 3.88E+03$^{+}$ & 1.01E+09$^{+}$ & 5.28E+07$^{+}$ & \textbf{5.76E+02}$^{\approx}$ & 1.78E+04$^{+}$ & 1.45E+06$^{+}$ & 2.75E+05$^{+}$ & 1.25E+05$^{+}$ & 2.47E+07$^{+}$ \\
+ & IQR & 1.42E+03 & 1.10E+04 & 1.51E+05 & 5.66E+09 & 5.51E+03 & 1.39E+09 & 1.84E+08 & 1.15E+03 & 1.07E+04 & 8.29E+05 & 2.14E+05 & 8.56E+04 & 1.43E+07 \\
+\multirow{2}{*}{F7 Shifted Rotated Griewank without Bounds} & Med & 6.36E+03 & 6.41E+03$^{+}$ & 6.22E+03$^{-}$ & 6.45E+03$^{+}$ & 6.24E+03$^{-}$ & \textbf{6.20E+03}$^{-}$ & 7.51E+03$^{+}$ & 6.22E+03$^{-}$ & \textbf{6.20E+03}$^{-}$ & 6.23E+03$^{-}$ & 6.36E+03$^{\approx}$ & 6.31E+03$^{-}$ & 7.31E+03$^{+}$ \\
+ & IQR & 4.51E+01 & 6.60E+01 & 4.07E+01 & 1.61E+02 & 2.58E+01 & 4.25E+00 & 8.31E+02 & 4.37E+01 & 3.57E-01 & 1.47E+01 & 4.44E+01 & 4.59E+01 & 1.52E+02 \\
+\multirow{2}{*}{F8 Shifted Rotated Ackley with Optimum on Bounds} & Med & \textbf{2.06E+01} & 2.12E+01$^{+}$ & 2.12E+01$^{+}$ & 2.12E+01$^{+}$ & 2.13E+01$^{+}$ & 2.13E+01$^{+}$ & 2.12E+01$^{+}$ & 2.12E+01$^{+}$ & 2.12E+01$^{+}$ & 2.12E+01$^{+}$ & 2.12E+01$^{+}$ & 2.12E+01$^{+}$ & 2.13E+01$^{+}$ \\
+ & IQR & 1.73E-01 & 4.34E-02 & 5.91E-02 & 3.88E-02 & 4.11E-02 & 2.49E-02 & 7.74E-02 & 7.78E-02 & 7.87E-02 & 4.26E-02 & 5.31E-02 & 6.05E-02 & 4.68E-02 \\
+\multirow{2}{*}{F9 Shifted Rastrigin} & Med & 1.19E+02 & 2.45E+02$^{+}$ & 2.49E+02$^{+}$ & 6.46E+02$^{+}$ & 3.35E+02$^{+}$ & 2.80E+02$^{+}$ & 2.67E+02$^{+}$ & \textbf{3.19E+01}$^{-}$ & 4.51E+01$^{-}$ & 3.16E+02$^{+}$ & 3.61E+02$^{+}$ & 3.59E+02$^{+}$ & 3.24E+02$^{+}$ \\
+ & IQR & 3.12E+01 & 6.40E+01 & 5.64E+01 & 5.53E+01 & 5.56E+01 & 6.14E+01 & 6.37E+01 & 6.77E+00 & 1.72E+01 & 2.70E+01 & 2.80E+01 & 1.65E+01 & 3.60E+01 \\
+\multirow{2}{*}{F10 Shifted Rotated Rastrigin} & Med & \textbf{1.29E+02} & 2.52E+02$^{+}$ & 3.86E+02$^{+}$ & 9.76E+02$^{+}$ & 4.77E+02$^{+}$ & 3.65E+02$^{+}$ & 3.41E+02$^{+}$ & 1.20E+03$^{+}$ & 4.81E+02$^{+}$ & 3.89E+02$^{+}$ & 3.84E+02$^{+}$ & 3.66E+02$^{+}$ & 4.01E+02$^{+}$ \\
+ & IQR & 3.89E+01 & 6.65E+01 & 1.00E+02 & 1.76E+02 & 1.37E+02 & 1.13E+02 & 1.01E+02 & 2.10E+02 & 1.67E+02 & 2.07E+01 & 2.01E+01 & 2.31E+01 & 4.90E+01 \\
+\multirow{2}{*}{F11 Shifted Rotated Weierstrass} & Med & \textbf{3.34E+01} & 4.22E+01$^{+}$ & 5.83E+01$^{+}$ & 7.26E+01$^{+}$ & 6.06E+01$^{+}$ & 4.12E+01$^{+}$ & 4.04E+01$^{+}$ & 6.33E+01$^{+}$ & 5.93E+01$^{+}$ & 7.23E+01$^{+}$ & 7.56E+01$^{+}$ & 7.46E+01$^{+}$ & 7.08E+01$^{+}$ \\
+ & IQR & 4.80E+00 & 8.54E+00 & 6.44E+00 & 2.79E+00 & 8.80E+00 & 5.39E+00 & 6.17E+00 & 3.75E+00 & 8.98E+00 & 2.39E+00 & 2.85E+00 & 3.59E+00 & 4.16E+00 \\
+\multirow{2}{*}{F12 Schwefel 2.13} & Med & \textbf{1.60E+05} & 2.23E+05$^{\approx}$ & 3.24E+05$^{+}$ & 2.36E+06$^{+}$ & 2.20E+05$^{\approx}$ & 5.50E+05$^{+}$ & 1.85E+05$^{\approx}$ & 2.92E+05$^{+}$ & 2.15E+05$^{\approx}$ & 6.49E+05$^{+}$ & 2.53E+05$^{+}$ & 2.31E+05$^{+}$ & 2.96E+05$^{+}$ \\
+ & IQR & 1.17E+05 & 1.90E+05 & 2.68E+05 & 4.16E+05 & 7.34E+04 & 2.14E+05 & 1.21E+05 & 8.69E+04 & 1.01E+05 & 2.52E+05 & 8.06E+04 & 8.14E+04 & 1.00E+05 \\
+\midrule
+\multicolumn{15}{l}{\textit{Expanded multimodal functions}} \\
+\midrule
+\multirow{2}{*}{F13 Expanded Extended Griewank plus Rosenbrock} & Med & 1.05E+01 & 2.97E+01$^{+}$ & 2.25E+01$^{+}$ & 8.13E+01$^{+}$ & 1.82E+01$^{+}$ & 2.54E+01$^{+}$ & 1.23E+01$^{+}$ & \textbf{7.54E+00}$^{-}$ & 8.76E+00$^{-}$ & 3.34E+01$^{+}$ & 3.29E+01$^{+}$ & 3.20E+01$^{+}$ & 3.18E+01$^{+}$ \\
+ & IQR & 3.71E+00 & 6.83E+00 & 5.91E+00 & 1.94E+01 & 5.32E+00 & 1.01E+01 & 4.11E+00 & 1.40E+00 & 2.03E+00 & 2.29E+00 & 2.45E+00 & 2.31E+00 & 3.52E+00 \\
+\multirow{2}{*}{F14 Shifted Rotated Expanded Scaffer F6} & Med & \textbf{2.26E+01} & 2.28E+01$^{\approx}$ & 2.27E+01$^{\approx}$ & 2.31E+01$^{+}$ & 2.27E+01$^{\approx}$ & \textbf{2.26E+01}$^{\approx}$ & \textbf{2.26E+01}$^{\approx}$ & 2.33E+01$^{+}$ & 2.32E+01$^{+}$ & 2.35E+01$^{+}$ & 2.36E+01$^{+}$ & 2.35E+01$^{+}$ & 2.34E+01$^{+}$ \\
+ & IQR & 6.24E-01 & 5.12E-01 & 8.18E-01 & 4.37E-01 & 4.60E-01 & 4.56E-01 & 4.93E-01 & 3.23E-01 & 4.71E-01 & 2.28E-01 & 2.36E-01 & 1.78E-01 & 2.08E-01 \\
+\midrule
+\multicolumn{15}{l}{\textit{Hybrid composition functions}} \\
+\midrule
+\multirow{2}{*}{F15 Hybrid Composition 1} & Med & 4.01E+02 & 5.36E+02$^{+}$ & 5.07E+02$^{+}$ & 9.36E+02$^{+}$ & 6.47E+02$^{+}$ & 5.01E+02$^{+}$ & 5.16E+02$^{+}$ & \textbf{1.59E+02}$^{-}$ & 4.08E+02$^{\approx}$ & 4.56E+02$^{+}$ & 4.38E+02$^{+}$ & 4.39E+02$^{+}$ & 4.49E+02$^{+}$ \\
+ & IQR & 1.03E+01 & 1.70E+02 & 1.50E+02 & 1.08E+02 & 2.29E+02 & 4.28E+01 & 8.84E+01 & 1.11E+02 & 9.85E+01 & 9.26E+00 & 1.01E+01 & 1.20E+01 & 3.17E+00 \\
+\multirow{2}{*}{F16 Rotated Hybrid Composition 1} & Med & \textbf{9.66E+01} & 1.99E+02$^{+}$ & 2.96E+02$^{+}$ & 6.07E+02$^{+}$ & 3.36E+02$^{+}$ & 3.63E+02$^{+}$ & 2.93E+02$^{+}$ & 4.40E+02$^{+}$ & 3.97E+02$^{+}$ & 2.84E+02$^{+}$ & 2.67E+02$^{+}$ & 2.64E+02$^{+}$ & 2.60E+02$^{+}$ \\
+ & IQR & 3.90E+01 & 1.06E+02 & 1.36E+02 & 9.29E+01 & 1.82E+02 & 2.38E+02 & 2.41E+02 & 1.58E+01 & 9.10E+01 & 1.39E+01 & 2.02E+01 & 1.76E+01 & 3.43E+01 \\
+\multirow{2}{*}{F17 Rotated Hybrid Composition 1 with Noise} & Med & \textbf{1.90E+02} & 3.23E+02$^{+}$ & 3.90E+02$^{+}$ & 6.93E+02$^{+}$ & 4.00E+02$^{+}$ & 3.79E+02$^{+}$ & 3.64E+02$^{+}$ & 8.38E+02$^{+}$ & 4.78E+02$^{+}$ & 3.39E+02$^{+}$ & 3.17E+02$^{+}$ & 3.10E+02$^{+}$ & 3.15E+02$^{+}$ \\
+ & IQR & 8.75E+01 & 1.69E+02 & 1.43E+02 & 1.05E+02 & 1.26E+02 & 2.29E+02 & 1.53E+02 & 1.12E+02 & 1.55E+02 & 2.14E+01 & 2.50E+01 & 1.72E+01 & 2.08E+01 \\
+\multirow{2}{*}{F18 Rotated Hybrid Composition 2} & Med & 9.43E+02 & 9.36E+02$^{-}$ & \textbf{9.00E+02}$^{-}$ & \textbf{9.00E+02}$^{-}$ & \textbf{9.00E+02}$^{-}$ & 1.02E+03$^{+}$ & 9.62E+02$^{+}$ & 1.06E+03$^{+}$ & 1.10E+03$^{+}$ & 9.40E+02$^{\approx}$ & 9.37E+02$^{\approx}$ & 9.35E+02$^{-}$ & 9.85E+02$^{+}$ \\
+ & IQR & 6.91E+00 & 6.88E+00 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 3.41E+01 & 2.75E+01 & 4.69E+01 & 6.70E+01 & 8.10E+00 & 6.87E+00 & 8.46E+00 & 1.72E+01 \\
+\multirow{2}{*}{F19 Rotated Hybrid Composition 2 with Narrow Basin} & Med & 9.40E+02 & 9.39E+02$^{\approx}$ & \textbf{9.00E+02}$^{-}$ & \textbf{9.00E+02}$^{-}$ & \textbf{9.00E+02}$^{-}$ & 1.03E+03$^{+}$ & 9.47E+02$^{\approx}$ & 1.08E+03$^{+}$ & 1.11E+03$^{+}$ & 9.39E+02$^{\approx}$ & 9.41E+02$^{\approx}$ & 9.32E+02$^{-}$ & 9.79E+02$^{+}$ \\
+ & IQR & 8.32E+00 & 6.34E+00 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 3.16E+01 & 3.29E+01 & 6.96E+01 & 1.24E+02 & 8.47E+00 & 9.04E+00 & 6.55E+00 & 1.51E+01 \\
+\multirow{2}{*}{F20 Rotated Hybrid Composition 2 with Optimum on Bounds} & Med & 9.38E+02 & 9.38E+02$^{\approx}$ & \textbf{9.00E+02}$^{-}$ & \textbf{9.00E+02}$^{-}$ & \textbf{9.00E+02}$^{-}$ & 1.02E+03$^{+}$ & 9.55E+02$^{+}$ & 1.06E+03$^{+}$ & 1.16E+03$^{+}$ & 9.42E+02$^{\approx}$ & 9.40E+02$^{\approx}$ & 9.35E+02$^{-}$ & 9.85E+02$^{+}$ \\
+ & IQR & 1.66E+01 & 9.29E+00 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 4.07E+01 & 4.04E+01 & 6.75E+01 & 7.58E+01 & 6.77E+00 & 9.10E+00 & 9.09E+00 & 1.36E+01 \\
+\multirow{2}{*}{F21 Rotated Hybrid Composition 3} & Med & \textbf{5.00E+02} & 1.03E+03$^{+}$ & 1.24E+03$^{+}$ & 1.37E+03$^{+}$ & 1.30E+03$^{+}$ & 1.06E+03$^{+}$ & 1.02E+03$^{+}$ & 1.14E+03$^{+}$ & 7.86E+02$^{+}$ & 1.03E+03$^{+}$ & 5.28E+02$^{+}$ & 9.79E+02$^{+}$ & 6.67E+02$^{+}$ \\
+ & IQR & 5.28E+02 & 5.33E+02 & 2.14E+02 & 3.97E+01 & 5.86E+01 & 1.69E+02 & 7.61E+01 & 1.76E+02 & 7.29E+02 & 4.15E+00 & 1.95E+01 & 4.98E+02 & 1.50E+02 \\
+\multirow{2}{*}{F22 Rotated Hybrid Composition 3 with High Condition Number} & Med & 9.84E+02 & 1.04E+03$^{+}$ & 1.03E+03$^{+}$ & 1.28E+03$^{+}$ & 1.14E+03$^{+}$ & 1.09E+03$^{+}$ & 1.03E+03$^{+}$ & 1.30E+03$^{+}$ & 1.13E+03$^{+}$ & \textbf{9.43E+02}$^{-}$ & 9.72E+02$^{-}$ & 9.51E+02$^{-}$ & 1.05E+03$^{+}$ \\
+ & IQR & 1.28E+01 & 5.87E+01 & 6.32E+01 & 9.80E+01 & 6.09E+01 & 3.87E+01 & 5.69E+01 & 7.59E+01 & 4.60E+01 & 1.68E+01 & 2.84E+01 & 2.87E+01 & 1.89E+01 \\
+\multirow{2}{*}{F23 Non-Continuous Rotated Hybrid Composition 3} & Med & 5.62E+02 & 1.03E+03$^{\approx}$ & 1.25E+03$^{+}$ & 1.36E+03$^{+}$ & 1.28E+03$^{+}$ & 1.10E+03$^{+}$ & 1.03E+03$^{+}$ & 1.12E+03$^{+}$ & \textbf{5.40E+02}$^{\approx}$ & 1.02E+03$^{\approx}$ & 5.98E+02$^{\approx}$ & 1.02E+03$^{\approx}$ & 7.97E+02$^{\approx}$ \\
+ & IQR & 5.00E+02 & 4.49E+02 & 3.97E+01 & 4.21E+01 & 3.45E+01 & 1.34E+02 & 1.93E+02 & 1.07E+02 & 6.86E+02 & 3.99E+00 & 4.60E+01 & 3.72E+02 & 1.46E+02 \\
+\multirow{2}{*}{F24 Rotated Hybrid Composition 4} & Med & \textbf{2.00E+02} & 2.02E+02$^{+}$ & 1.28E+03$^{+}$ & 1.40E+03$^{+}$ & 1.31E+03$^{+}$ & 1.25E+03$^{+}$ & 1.07E+03$^{+}$ & 1.42E+03$^{+}$ & 1.29E+03$^{+}$ & 1.05E+03$^{+}$ & 5.29E+02$^{+}$ & 6.09E+02$^{+}$ & 1.22E+03$^{+}$ \\
+ & IQR & 1.80E+00 & 7.32E-01 & 6.85E+01 & 3.20E+01 & 3.80E+01 & 5.23E+01 & 2.08E+02 & 4.41E+01 & 5.57E+01 & 5.11E+00 & 4.51E+02 & 5.85E+02 & 3.86E+01 \\
+\multirow{2}{*}{F25 Rotated Hybrid Composition 4 without Bounds} & Med & 1.72E+03 & 1.74E+03$^{+}$ & 1.71E+03$^{-}$ & 1.75E+03$^{+}$ & 1.73E+03$^{+}$ & \textbf{1.70E+03}$^{-}$ & 1.74E+03$^{+}$ & 1.86E+03$^{+}$ & 1.81E+03$^{+}$ & \textbf{1.70E+03}$^{-}$ & 1.72E+03$^{\approx}$ & 1.72E+03$^{-}$ & 1.76E+03$^{+}$ \\
+ & IQR & 1.47E+01 & 1.99E+01 & 1.68E+01 & 8.56E+00 & 7.62E+00 & 5.03E+00 & 5.35E+01 & 2.51E+01 & 3.62E+01 & 5.09E+00 & 8.28E+00 & 9.41E+00 & 1.48E+01 \\
+\midrule
++/$\approx$/$-$ &  & -- & 15/8/2 & 19/1/5 & 22/0/3 & 18/3/4 & 21/2/2 & 20/5/0 & 19/2/4 & 19/3/3 & 16/5/4 & 14/7/4 & 14/1/10 & 21/3/1 \\
+Friedman mean rank &  & \textbf{3.04} & 5.60 & 6.80 & 10.56 & 7.52 & 8.20 & 6.72 & 8.84 & 7.48 & 7.12 & 6.12 & 5.20 & 7.80 \\
+Rank &  & 1 & 3 & 6 & 13 & 9 & 11 & 5 & 12 & 8 & 7 & 4 & 2 & 10 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{sidewaystable}
+
+\clearpage
+\begin{sidewaystable}
+\centering
+\caption{CEC 2020, D = 10. Median (Med) and interquartile range (IQR) of the error $|f(x^*) - f^*|$, with $x^*$ the best point of the run, over 30 runs, 15000 evaluations, best median in bold. Friedman rank on the median error. Mann-Whitney U test (Wilcoxon rank-sum) of UEDO-ES vs each algorithm, $\alpha = 0.05$. $^{+}$ UEDO-ES significantly better, $^{\approx}$ no significant difference, $^{-}$ UEDO-ES significantly worse. All $p$-values and marks are adjusted with the Holm procedure over the twelve competitors of each function}
+\label{tab:s_med_2020_10}
+\begin{adjustbox}{max width=\textheight, max totalheight=0.9\textwidth}
+\begin{tabular}{llrrrrrrrrrrrrr}
+\toprule
+Function &  & UEDO-ES & MVO & GBO & NRBO & RUN & GWO & PSO & ABC & GA & L-SHADE & jSO & jSOa & NL-SHADE-LBC \\
+\midrule
+\midrule
+\multicolumn{15}{l}{\textit{Unimodal function}} \\
+\midrule
+\multirow{2}{*}{F1 Shifted and Rotated Bent Cigar} & Med & 1.75E+02 & 1.34E+04$^{+}$ & 1.42E+03$^{+}$ & 5.18E+08$^{+}$ & 2.56E+03$^{+}$ & 1.93E+06$^{+}$ & 1.63E+03$^{+}$ & 9.77E+02$^{+}$ & 4.87E+03$^{+}$ & 2.04E-02$^{-}$ & \textbf{5.93E-05}$^{-}$ & 3.08E-04$^{-}$ & 1.54E-02$^{-}$ \\
+ & IQR & 1.56E+03 & 1.11E+04 & 4.42E+03 & 3.80E+08 & 1.65E+03 & 4.33E+07 & 5.19E+03 & 1.75E+03 & 8.32E+03 & 5.14E-02 & 1.44E-04 & 1.98E-03 & 1.58E-01 \\
+\midrule
+\multicolumn{15}{l}{\textit{Basic functions}} \\
+\midrule
+\multirow{2}{*}{F2 Shifted and Rotated Schwefel} & Med & 4.65E+02 & 6.95E+02$^{+}$ & 6.76E+02$^{+}$ & 1.11E+03$^{+}$ & 6.12E+02$^{+}$ & 5.72E+02$^{\approx}$ & 4.29E+02$^{\approx}$ & 3.51E+02$^{-}$ & 3.93E+02$^{\approx}$ & \textbf{1.73E+02}$^{-}$ & 7.86E+02$^{+}$ & 7.85E+02$^{+}$ & 4.76E+02$^{\approx}$ \\
+ & IQR & 2.23E+02 & 4.73E+02 & 3.78E+02 & 3.57E+02 & 2.65E+02 & 3.66E+02 & 2.74E+02 & 1.64E+02 & 2.52E+02 & 1.73E+02 & 3.68E+02 & 5.95E+02 & 4.27E+02 \\
+\multirow{2}{*}{F3 Shifted and Rotated Lunacek bi-Rastrigin} & Med & 1.77E+01 & 2.72E+01$^{+}$ & 3.14E+01$^{+}$ & 6.31E+01$^{+}$ & 5.10E+01$^{+}$ & 3.88E+01$^{+}$ & 2.05E+01$^{+}$ & 2.18E+01$^{+}$ & 2.10E+01$^{+}$ & \textbf{1.64E+01}$^{\approx}$ & 2.21E+01$^{+}$ & 2.33E+01$^{+}$ & 2.36E+01$^{+}$ \\
+ & IQR & 4.13E+00 & 1.51E+01 & 1.47E+01 & 3.35E+01 & 2.00E+01 & 2.17E+01 & 7.38E+00 & 6.17E+00 & 7.81E+00 & 2.12E+00 & 5.78E+00 & 7.27E+00 & 8.16E+00 \\
+\multirow{2}{*}{F4 Expanded Rosenbrock plus Griewank} & Med & \textbf{7.30E-01} & 1.33E+00$^{+}$ & 1.09E+00$^{+}$ & 1.49E+01$^{+}$ & 1.79E+00$^{+}$ & 2.63E+00$^{+}$ & 1.18E+00$^{+}$ & 2.27E+00$^{+}$ & 1.68E+00$^{+}$ & 9.33E-01$^{+}$ & 1.48E+00$^{+}$ & 1.63E+00$^{+}$ & 1.37E+00$^{+}$ \\
+ & IQR & 3.24E-01 & 8.68E-01 & 7.53E-01 & 4.23E+01 & 2.42E+00 & 1.03E+00 & 9.73E-01 & 1.01E+00 & 9.34E-01 & 3.60E-01 & 6.80E-01 & 4.22E-01 & 5.35E-01 \\
+\midrule
+\multicolumn{15}{l}{\textit{Hybrid functions}} \\
+\midrule
+\multirow{2}{*}{F5 Hybrid Function 1} & Med & 4.94E+01 & 3.66E+03$^{+}$ & 9.32E+02$^{+}$ & 5.20E+03$^{+}$ & 2.30E+03$^{+}$ & 3.67E+03$^{+}$ & 1.69E+03$^{+}$ & 6.02E+05$^{+}$ & 1.40E+05$^{+}$ & 4.61E+01$^{\approx}$ & \textbf{2.16E+01}$^{-}$ & 3.28E+01$^{\approx}$ & 2.26E+01$^{-}$ \\
+ & IQR & 3.50E+01 & 4.86E+03 & 8.00E+02 & 7.18E+03 & 2.77E+03 & 1.39E+04 & 1.69E+03 & 9.23E+05 & 3.67E+05 & 5.32E+01 & 2.31E+01 & 3.97E+01 & 3.26E+01 \\
+\multirow{2}{*}{F6 Hybrid Function 2} & Med & 1.51E+00 & 1.49E+02$^{+}$ & 1.37E+02$^{+}$ & 2.05E+02$^{+}$ & 1.34E+02$^{+}$ & 1.61E+02$^{+}$ & 2.38E+02$^{+}$ & 1.60E+01$^{+}$ & 1.21E+02$^{+}$ & 1.82E+00$^{\approx}$ & 1.53E+00$^{\approx}$ & 1.67E+00$^{\approx}$ & \textbf{1.31E+00}$^{\approx}$ \\
+ & IQR & 9.13E+01 & 1.38E+02 & 1.31E+02 & 1.47E+02 & 1.12E+02 & 1.06E+02 & 1.19E+02 & 2.20E+01 & 1.33E+02 & 4.25E-01 & 5.95E-01 & 5.04E-01 & 5.37E-01 \\
+\multirow{2}{*}{F7 Hybrid Function 3} & Med & 2.08E+01 & 2.47E+03$^{+}$ & 4.05E+02$^{+}$ & 1.65E+03$^{+}$ & 4.19E+02$^{+}$ & 7.42E+03$^{+}$ & 1.67E+03$^{+}$ & 6.91E+04$^{+}$ & 1.12E+04$^{+}$ & 3.11E+00$^{-}$ & \textbf{1.71E+00}$^{-}$ & 1.85E+00$^{-}$ & 2.29E+00$^{-}$ \\
+ & IQR & 2.08E+01 & 5.12E+03 & 3.24E+02 & 2.94E+03 & 3.57E+02 & 7.57E+03 & 1.81E+03 & 1.94E+05 & 2.59E+04 & 8.52E+00 & 2.95E+00 & 2.13E+00 & 8.16E+00 \\
+\midrule
+\multicolumn{15}{l}{\textit{Composition functions}} \\
+\midrule
+\multirow{2}{*}{F8 Composition Function 1} & Med & 1.01E+02 & 1.03E+02$^{+}$ & 1.03E+02$^{+}$ & 1.49E+02$^{+}$ & 1.04E+02$^{+}$ & 1.08E+02$^{+}$ & 1.03E+02$^{+}$ & 1.02E+02$^{\approx}$ & 1.03E+02$^{+}$ & \textbf{1.00E+02}$^{-}$ & \textbf{1.00E+02}$^{-}$ & \textbf{1.00E+02}$^{-}$ & \textbf{1.00E+02}$^{-}$ \\
+ & IQR & 7.52E-01 & 2.02E+00 & 2.98E+00 & 2.36E+01 & 2.47E+00 & 1.34E+01 & 2.95E+00 & 5.29E+01 & 1.89E+00 & 3.88E-01 & 3.52E-01 & 3.91E-01 & 8.62E-04 \\
+\multirow{2}{*}{F9 Composition Function 2} & Med & 3.38E+02 & 3.46E+02$^{+}$ & 3.53E+02$^{+}$ & 3.84E+02$^{+}$ & 3.48E+02$^{+}$ & 3.44E+02$^{+}$ & 3.55E+02$^{+}$ & \textbf{1.48E+02}$^{-}$ & 3.57E+02$^{+}$ & 3.35E+02$^{-}$ & 3.36E+02$^{-}$ & 3.34E+02$^{-}$ & 3.29E+02$^{-}$ \\
+ & IQR & 5.72E+00 & 1.69E+01 & 1.37E+01 & 3.46E+01 & 1.34E+01 & 2.01E+01 & 2.05E+01 & 7.24E+01 & 2.84E+01 & 3.60E+00 & 4.07E+00 & 6.75E+00 & 1.77E+02 \\
+\multirow{2}{*}{F10 Composition Function 3} & Med & \textbf{3.98E+02} & 4.45E+02$^{+}$ & 4.44E+02$^{+}$ & 4.62E+02$^{+}$ & 4.46E+02$^{+}$ & 4.46E+02$^{+}$ & 4.44E+02$^{+}$ & 3.99E+02$^{\approx}$ & 4.45E+02$^{+}$ & \textbf{3.98E+02}$^{\approx}$ & \textbf{3.98E+02}$^{\approx}$ & \textbf{3.98E+02}$^{\approx}$ & 3.99E+02$^{\approx}$ \\
+ & IQR & 4.54E+01 & 4.73E+01 & 4.64E+01 & 3.98E+01 & 4.77E+01 & 1.08E+01 & 3.19E+01 & 3.79E+01 & 4.71E+01 & 3.40E+01 & 7.80E-02 & 4.53E+01 & 4.56E+01 \\
+\midrule
++/$\approx$/$-$ &  & -- & 10/0/0 & 10/0/0 & 10/0/0 & 10/0/0 & 9/1/0 & 9/1/0 & 6/2/2 & 9/1/0 & 1/4/5 & 3/2/5 & 3/3/4 & 2/3/5 \\
+Friedman mean rank &  & 4.00 & 9.10 & 7.50 & 12.20 & 9.30 & 10.50 & 7.40 & 6.90 & 8.80 & \textbf{3.10} & 4.00 & 4.40 & 3.80 \\
+Rank &  & 3 & 10 & 8 & 13 & 11 & 12 & 7 & 6 & 9 & 1 & 3 & 5 & 2 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{sidewaystable}
+
+\clearpage
+\begin{sidewaystable}
+\centering
+\caption{CEC 2020, D = 20. Median (Med) and interquartile range (IQR) of the error $|f(x^*) - f^*|$, with $x^*$ the best point of the run, over 30 runs, 15000 evaluations, best median in bold. Friedman rank on the median error. Mann-Whitney U test (Wilcoxon rank-sum) of UEDO-ES vs each algorithm, $\alpha = 0.05$. $^{+}$ UEDO-ES significantly better, $^{\approx}$ no significant difference, $^{-}$ UEDO-ES significantly worse. All $p$-values and marks are adjusted with the Holm procedure over the twelve competitors of each function}
+\label{tab:s_med_2020_20}
+\begin{adjustbox}{max width=\textheight, max totalheight=0.9\textwidth}
+\begin{tabular}{llrrrrrrrrrrrrr}
+\toprule
+Function &  & UEDO-ES & MVO & GBO & NRBO & RUN & GWO & PSO & ABC & GA & L-SHADE & jSO & jSOa & NL-SHADE-LBC \\
+\midrule
+\midrule
+\multicolumn{15}{l}{\textit{Unimodal function}} \\
+\midrule
+\multirow{2}{*}{F1 Shifted and Rotated Bent Cigar} & Med & \textbf{4.93E+02} & 2.43E+05$^{+}$ & 2.09E+03$^{+}$ & 6.74E+09$^{+}$ & 9.20E+02$^{\approx}$ & 6.35E+08$^{+}$ & 5.28E+03$^{+}$ & 4.81E+03$^{+}$ & 1.97E+05$^{+}$ & 6.71E+03$^{+}$ & 6.41E+02$^{\approx}$ & 1.17E+03$^{+}$ & 2.03E+03$^{+}$ \\
+ & IQR & 1.81E+03 & 9.52E+04 & 5.33E+03 & 2.63E+09 & 8.26E+03 & 1.07E+09 & 2.13E+08 & 7.15E+03 & 1.33E+05 & 5.16E+03 & 1.27E+03 & 1.68E+03 & 2.13E+03 \\
+\midrule
+\multicolumn{15}{l}{\textit{Basic functions}} \\
+\midrule
+\multirow{2}{*}{F2 Shifted and Rotated Schwefel} & Med & 1.61E+03 & 2.08E+03$^{+}$ & 1.88E+03$^{\approx}$ & 3.80E+03$^{+}$ & 1.36E+03$^{\approx}$ & 1.79E+03$^{\approx}$ & 1.22E+03$^{-}$ & \textbf{4.92E+02}$^{-}$ & 7.56E+02$^{-}$ & 1.46E+03$^{\approx}$ & 3.70E+03$^{+}$ & 3.69E+03$^{+}$ & 2.91E+03$^{+}$ \\
+ & IQR & 6.00E+02 & 6.91E+02 & 7.64E+02 & 7.40E+02 & 4.48E+02 & 6.13E+02 & 6.80E+02 & 2.30E+02 & 2.70E+02 & 3.65E+02 & 4.86E+02 & 5.85E+02 & 1.06E+03 \\
+\multirow{2}{*}{F3 Shifted and Rotated Lunacek bi-Rastrigin} & Med & 4.41E+01 & 9.34E+01$^{+}$ & 1.04E+02$^{+}$ & 2.44E+02$^{+}$ & 1.45E+02$^{+}$ & 7.57E+01$^{+}$ & 5.33E+01$^{+}$ & \textbf{3.87E+01}$^{-}$ & 4.34E+01$^{\approx}$ & 7.33E+01$^{+}$ & 9.52E+01$^{+}$ & 9.87E+01$^{+}$ & 9.26E+01$^{+}$ \\
+ & IQR & 1.22E+01 & 2.93E+01 & 3.25E+01 & 7.35E+01 & 4.74E+01 & 2.86E+01 & 1.22E+01 & 3.81E+00 & 1.35E+01 & 2.12E+01 & 1.92E+01 & 1.54E+01 & 2.47E+01 \\
+\multirow{2}{*}{F4 Expanded Rosenbrock plus Griewank} & Med & \textbf{2.39E+00} & 6.82E+00$^{+}$ & 7.07E+00$^{+}$ & 1.60E+03$^{+}$ & 1.85E+01$^{+}$ & 1.85E+01$^{+}$ & 4.09E+00$^{+}$ & 3.70E+00$^{+}$ & 3.34E+00$^{+}$ & 6.91E+00$^{+}$ & 8.40E+00$^{+}$ & 8.04E+00$^{+}$ & 7.60E+00$^{+}$ \\
+ & IQR & 7.31E-01 & 2.00E+00 & 5.56E+00 & 2.08E+03 & 1.41E+01 & 3.44E+01 & 2.50E+00 & 1.56E+00 & 1.97E+00 & 1.68E+00 & 2.30E+00 & 1.05E+00 & 2.16E+00 \\
+\midrule
+\multicolumn{15}{l}{\textit{Hybrid functions}} \\
+\midrule
+\multirow{2}{*}{F5 Hybrid Function 1} & Med & 1.12E+03 & 1.86E+05$^{+}$ & 4.90E+04$^{+}$ & 5.80E+05$^{+}$ & 2.56E+04$^{+}$ & 5.52E+05$^{+}$ & 2.26E+05$^{+}$ & 8.81E+05$^{+}$ & 1.21E+06$^{+}$ & 1.05E+03$^{\approx}$ & 6.88E+02$^{-}$ & 8.49E+02$^{-}$ & \textbf{5.72E+02}$^{-}$ \\
+ & IQR & 7.14E+02 & 1.19E+05 & 7.98E+04 & 5.60E+05 & 2.43E+04 & 8.67E+05 & 2.65E+05 & 1.08E+06 & 1.95E+06 & 4.62E+02 & 3.01E+02 & 3.43E+02 & 2.88E+02 \\
+\multirow{2}{*}{F6 Hybrid Function 2} & Med & 1.80E+02 & 4.11E+02$^{+}$ & 2.67E+02$^{+}$ & 1.00E+03$^{+}$ & 3.25E+02$^{+}$ & 4.16E+02$^{+}$ & 3.31E+02$^{+}$ & \textbf{9.45E+00}$^{-}$ & 2.49E+02$^{\approx}$ & 6.46E+01$^{-}$ & 1.59E+02$^{\approx}$ & 1.68E+02$^{\approx}$ & 7.48E+01$^{\approx}$ \\
+ & IQR & 1.34E+02 & 1.79E+02 & 2.17E+02 & 2.35E+02 & 2.95E+02 & 2.27E+02 & 1.19E+02 & 9.19E+00 & 2.14E+02 & 2.46E+01 & 1.18E+02 & 1.22E+02 & 1.19E+02 \\
+\multirow{2}{*}{F7 Hybrid Function 3} & Med & 6.47E+02 & 7.05E+04$^{+}$ & 5.22E+03$^{+}$ & 1.02E+05$^{+}$ & 1.25E+04$^{+}$ & 2.39E+05$^{+}$ & 9.55E+04$^{+}$ & 4.82E+05$^{+}$ & 1.07E+06$^{+}$ & 7.53E+02$^{\approx}$ & 5.79E+02$^{\approx}$ & 6.01E+02$^{\approx}$ & \textbf{3.22E+02}$^{-}$ \\
+ & IQR & 3.32E+02 & 1.19E+05 & 3.51E+03 & 1.06E+05 & 1.63E+04 & 9.74E+04 & 9.35E+04 & 5.78E+05 & 1.18E+06 & 3.40E+02 & 2.11E+02 & 2.95E+02 & 1.35E+02 \\
+\midrule
+\multicolumn{15}{l}{\textit{Composition functions}} \\
+\midrule
+\multirow{2}{*}{F8 Composition Function 1} & Med & \textbf{1.00E+02} & 1.12E+03$^{+}$ & 1.01E+02$^{+}$ & 8.62E+02$^{+}$ & 1.02E+02$^{+}$ & 7.47E+02$^{+}$ & 1.02E+02$^{\approx}$ & 1.14E+02$^{+}$ & 1.07E+02$^{+}$ & 1.01E+02$^{+}$ & \textbf{1.00E+02}$^{+}$ & \textbf{1.00E+02}$^{+}$ & \textbf{1.00E+02}$^{+}$ \\
+ & IQR & 2.26E-03 & 2.39E+03 & 2.08E+00 & 3.25E+02 & 3.13E+00 & 2.18E+03 & 1.44E+02 & 7.51E+00 & 1.67E+03 & 1.08E+00 & 8.51E-02 & 8.57E-02 & 4.17E-01 \\
+\multirow{2}{*}{F9 Composition Function 2} & Med & \textbf{4.24E+02} & 4.56E+02$^{+}$ & 4.65E+02$^{+}$ & 5.94E+02$^{+}$ & 4.57E+02$^{+}$ & 4.66E+02$^{+}$ & 5.12E+02$^{+}$ & 5.07E+02$^{+}$ & 4.97E+02$^{+}$ & 4.59E+02$^{+}$ & 4.64E+02$^{+}$ & 4.66E+02$^{+}$ & 4.25E+02$^{\approx}$ \\
+ & IQR & 1.62E+01 & 2.93E+01 & 3.94E+01 & 4.23E+01 & 2.83E+01 & 6.69E+01 & 6.12E+01 & 2.77E+02 & 3.02E+01 & 1.81E+01 & 1.08E+01 & 1.40E+01 & 2.03E+01 \\
+\multirow{2}{*}{F10 Composition Function 3} & Med & \textbf{4.14E+02} & \textbf{4.14E+02}$^{+}$ & 4.65E+02$^{+}$ & 6.33E+02$^{+}$ & 4.92E+02$^{+}$ & 5.06E+02$^{+}$ & 4.44E+02$^{+}$ & 4.52E+02$^{+}$ & 4.54E+02$^{+}$ & \textbf{4.14E+02}$^{+}$ & \textbf{4.14E+02}$^{+}$ & \textbf{4.14E+02}$^{+}$ & \textbf{4.14E+02}$^{+}$ \\
+ & IQR & 7.52E-02 & 4.62E+01 & 4.22E+01 & 1.05E+02 & 3.05E+01 & 3.79E+01 & 5.66E+01 & 4.99E+01 & 4.98E+01 & 9.94E-02 & 1.04E-01 & 8.78E-02 & 2.60E-01 \\
+\midrule
++/$\approx$/$-$ &  & -- & 10/0/0 & 9/1/0 & 10/0/0 & 8/2/0 & 9/1/0 & 8/1/1 & 7/0/3 & 7/2/1 & 6/3/1 & 6/3/1 & 7/2/1 & 6/2/2 \\
+Friedman mean rank &  & \textbf{2.90} & 8.20 & 7.60 & 12.40 & 7.60 & 10.00 & 7.30 & 6.60 & 7.70 & 5.00 & 5.20 & 5.90 & 4.60 \\
+Rank &  & 1 & 11 & 8 & 13 & 8 & 12 & 7 & 6 & 10 & 3 & 4 & 5 & 2 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{sidewaystable}
+
+\clearpage
+\begin{sidewaystable}
+\centering
+\caption{CEC 2022, D = 10. Median (Med) and interquartile range (IQR) of the error $|f(x^*) - f^*|$, with $x^*$ the best point of the run, over 30 runs, 15000 evaluations, best median in bold. Friedman rank on the median error. Mann-Whitney U test (Wilcoxon rank-sum) of UEDO-ES vs each algorithm, $\alpha = 0.05$. $^{+}$ UEDO-ES significantly better, $^{\approx}$ no significant difference, $^{-}$ UEDO-ES significantly worse. All $p$-values and marks are adjusted with the Holm procedure over the twelve competitors of each function}
+\label{tab:s_med_2022_10}
+\begin{adjustbox}{max width=\textheight, max totalheight=0.9\textwidth}
+\begin{tabular}{llrrrrrrrrrrrrr}
+\toprule
+Function &  & UEDO-ES & MVO & GBO & NRBO & RUN & GWO & PSO & ABC & GA & L-SHADE & jSO & jSOa & NL-SHADE-LBC \\
+\midrule
+\midrule
+\multicolumn{15}{l}{\textit{Unimodal function}} \\
+\midrule
+\multirow{2}{*}{F1 Shifted and full Rotated Zakharov} & Med & 2.87E-06 & 6.82E-02$^{+}$ & 1.58E-03$^{+}$ & 9.49E+02$^{+}$ & 3.18E-04$^{+}$ & 2.93E+03$^{+}$ & 1.46E-05$^{+}$ & 1.46E+04$^{+}$ & 2.17E+01$^{+}$ & 6.16E-08$^{-}$ & \textbf{0.00E+00}$^{-}$ & \textbf{0.00E+00}$^{-}$ & 1.24E-07$^{-}$ \\
+ & IQR & 8.05E-06 & 6.88E-02 & 1.17E-02 & 8.85E+02 & 7.15E-04 & 4.47E+03 & 2.03E-04 & 6.31E+03 & 5.80E+01 & 1.68E-07 & 0.00E+00 & 3.16E-08 & 5.79E-07 \\
+\midrule
+\multicolumn{15}{l}{\textit{Basic functions}} \\
+\midrule
+\multirow{2}{*}{F2 Shifted and full Rotated Rosenbrock} & Med & 4.10E+00 & 8.92E+00$^{+}$ & 4.95E+00$^{\approx}$ & 4.70E+01$^{+}$ & 2.32E+00$^{\approx}$ & 1.12E+01$^{+}$ & 8.92E+00$^{\approx}$ & 8.17E-01$^{-}$ & 5.70E+00$^{\approx}$ & 3.99E+00$^{\approx}$ & 3.99E+00$^{\approx}$ & 3.99E+00$^{\approx}$ & \textbf{7.11E-05}$^{-}$ \\
+ & IQR & 4.93E+00 & 3.53E+00 & 4.69E+00 & 3.87E+01 & 8.88E+00 & 2.59E+01 & 8.36E+00 & 1.51E+00 & 8.41E+00 & 2.99E-03 & 4.93E+00 & 4.93E+00 & 2.93E-03 \\
+\multirow{2}{*}{F3 Shifted and full Rotated Expanded Schaffer f6} & Med & 5.06E-03 & 1.70E+00$^{+}$ & 6.49E-02$^{+}$ & 2.10E+01$^{+}$ & 1.34E+01$^{+}$ & 9.92E-01$^{+}$ & 5.85E-04$^{\approx}$ & 5.32E-04$^{-}$ & 8.11E-02$^{+}$ & 2.05E-03$^{-}$ & 3.70E-04$^{-}$ & 1.10E-03$^{-}$ & \textbf{1.84E-04}$^{-}$ \\
+ & IQR & 3.75E-03 & 4.01E+00 & 1.79E-01 & 1.66E+01 & 8.47E+00 & 1.99E+00 & 9.71E-01 & 5.51E-04 & 6.86E-02 & 2.14E-03 & 4.62E-04 & 1.10E-03 & 2.24E-04 \\
+\multirow{2}{*}{F4 Shifted and full Rotated Non-Continuous Rastrigin} & Med & 7.96E+00 & 1.99E+01$^{+}$ & 1.79E+01$^{+}$ & 3.42E+01$^{+}$ & 2.34E+01$^{+}$ & 1.77E+01$^{+}$ & 1.54E+01$^{+}$ & 3.32E+01$^{+}$ & 2.44E+01$^{+}$ & \textbf{6.36E+00}$^{\approx}$ & 8.37E+00$^{\approx}$ & 8.20E+00$^{\approx}$ & 1.30E+01$^{+}$ \\
+ & IQR & 3.73E+00 & 1.19E+01 & 1.49E+01 & 1.20E+01 & 6.72E+00 & 2.13E+01 & 9.70E+00 & 9.82E+00 & 1.59E+01 & 2.67E+00 & 3.47E+00 & 5.08E+00 & 9.40E+00 \\
+\multirow{2}{*}{F5 Shifted and full Rotated Levy} & Med & 6.92E-07 & 1.22E-02$^{+}$ & 2.15E+00$^{+}$ & 1.44E+02$^{+}$ & 8.09E+01$^{+}$ & 8.50E+00$^{+}$ & 8.95E-02$^{\approx}$ & 4.70E+02$^{+}$ & 1.18E+00$^{+}$ & \textbf{0.00E+00}$^{-}$ & \textbf{0.00E+00}$^{-}$ & \textbf{0.00E+00}$^{-}$ & \textbf{0.00E+00}$^{-}$ \\
+ & IQR & 2.15E-06 & 8.68E-02 & 1.09E+01 & 1.30E+02 & 5.35E+01 & 2.15E+01 & 3.63E-01 & 3.17E+02 & 2.36E+00 & 1.93E-08 & 0.00E+00 & 0.00E+00 & 0.00E+00 \\
+\midrule
+\multicolumn{15}{l}{\textit{Hybrid functions}} \\
+\midrule
+\multirow{2}{*}{F6 Hybrid Function 1} & Med & 1.01E+01 & 1.07E+03$^{+}$ & 1.26E+03$^{+}$ & 1.36E+03$^{+}$ & 7.06E+02$^{+}$ & 6.34E+03$^{+}$ & 8.15E+02$^{+}$ & 7.34E+02$^{+}$ & 9.19E+02$^{+}$ & 1.30E+00$^{-}$ & \textbf{4.08E-01}$^{-}$ & 5.49E-01$^{-}$ & 1.04E+00$^{-}$ \\
+ & IQR & 1.69E+01 & 2.89E+03 & 2.36E+03 & 1.79E+03 & 2.18E+03 & 3.70E+03 & 2.77E+03 & 1.30E+03 & 2.16E+03 & 1.60E+00 & 7.97E-01 & 8.96E-01 & 1.83E+00 \\
+\multirow{2}{*}{F7 Hybrid Function 2} & Med & 2.10E+01 & 2.59E+01$^{+}$ & 2.23E+01$^{+}$ & 5.56E+01$^{+}$ & 3.79E+01$^{+}$ & 3.07E+01$^{+}$ & 2.50E+01$^{+}$ & 5.95E+00$^{-}$ & 2.01E+01$^{\approx}$ & 7.16E+00$^{-}$ & 2.30E+01$^{\approx}$ & 2.07E+01$^{\approx}$ & \textbf{3.87E+00}$^{-}$ \\
+ & IQR & 1.72E+01 & 3.27E+01 & 3.95E+00 & 2.54E+01 & 1.26E+01 & 1.51E+01 & 5.75E+00 & 1.55E+01 & 6.00E-01 & 5.07E+00 & 6.35E+00 & 1.35E+01 & 4.03E+00 \\
+\multirow{2}{*}{F8 Hybrid Function 3} & Med & 1.46E+01 & 2.57E+01$^{+}$ & 2.09E+01$^{+}$ & 3.15E+01$^{+}$ & 2.32E+01$^{+}$ & 2.67E+01$^{+}$ & 2.09E+01$^{\approx}$ & 2.08E+01$^{\approx}$ & 2.06E+01$^{\approx}$ & 1.67E+01$^{\approx}$ & 1.53E+01$^{+}$ & 2.40E+01$^{+}$ & \textbf{5.45E+00}$^{\approx}$ \\
+ & IQR & 1.95E+01 & 1.10E+01 & 1.33E+00 & 1.42E+01 & 2.97E+00 & 5.39E+00 & 1.01E+00 & 1.18E+00 & 8.19E-01 & 1.00E+01 & 1.45E+01 & 8.66E+00 & 1.86E+01 \\
+\midrule
+\multicolumn{15}{l}{\textit{Composition functions}} \\
+\midrule
+\multirow{2}{*}{F9 Composition Function 1} & Med & \textbf{2.29E+02} & \textbf{2.29E+02}$^{+}$ & \textbf{2.29E+02}$^{-}$ & 2.93E+02$^{+}$ & \textbf{2.29E+02}$^{+}$ & 2.73E+02$^{+}$ & \textbf{2.29E+02}$^{-}$ & 2.36E+02$^{+}$ & \textbf{2.29E+02}$^{+}$ & \textbf{2.29E+02}$^{-}$ & \textbf{2.29E+02}$^{-}$ & \textbf{2.29E+02}$^{-}$ & \textbf{2.29E+02}$^{+}$ \\
+ & IQR & 2.58E-07 & 1.62E-01 & 0.00E+00 & 6.65E+01 & 1.35E-04 & 3.71E+01 & 5.56E-01 & 1.60E+01 & 1.74E-02 & 1.00E-09 & 7.50E-10 & 0.00E+00 & 1.39E-05 \\
+\multirow{2}{*}{F10 Composition Function 2} & Med & 1.00E+02 & 1.55E+02$^{+}$ & 1.00E+02$^{+}$ & 1.03E+02$^{+}$ & 1.01E+02$^{+}$ & 1.01E+02$^{+}$ & 1.00E+02$^{+}$ & \textbf{3.65E+00}$^{-}$ & 1.00E+02$^{+}$ & 1.00E+02$^{\approx}$ & 1.00E+02$^{\approx}$ & 1.00E+02$^{\approx}$ & 1.00E+02$^{\approx}$ \\
+ & IQR & 1.15E-01 & 1.24E+02 & 2.31E-01 & 1.31E+02 & 1.10E+02 & 1.15E+02 & 1.13E+02 & 5.84E+00 & 2.07E-01 & 4.18E-02 & 1.09E-01 & 8.46E-02 & 7.26E-02 \\
+\multirow{2}{*}{F11 Composition Function 3} & Med & 8.52E-03 & 1.42E+00$^{+}$ & 3.30E-07$^{-}$ & 1.76E+02$^{+}$ & 2.84E-02$^{+}$ & 1.33E+02$^{+}$ & \textbf{0.00E+00}$^{\approx}$ & 3.87E+01$^{+}$ & 1.08E+00$^{+}$ & 3.78E-05$^{-}$ & 2.77E-06$^{-}$ & 8.54E-06$^{-}$ & 2.35E-05$^{-}$ \\
+ & IQR & 1.46E-02 & 3.01E+02 & 1.50E+02 & 3.84E+02 & 1.50E+02 & 1.90E+02 & 3.00E+02 & 1.33E+02 & 1.50E+02 & 5.36E-05 & 2.89E-06 & 9.69E-06 & 3.79E-05 \\
+\multirow{2}{*}{F12 Composition Function 4} & Med & \textbf{1.61E+02} & 1.64E+02$^{+}$ & 1.64E+02$^{+}$ & 1.67E+02$^{+}$ & 1.65E+02$^{+}$ & 1.64E+02$^{+}$ & 1.71E+02$^{+}$ & 1.68E+02$^{+}$ & 1.68E+02$^{+}$ & \textbf{1.61E+02}$^{\approx}$ & 1.63E+02$^{+}$ & 1.63E+02$^{+}$ & 1.65E+02$^{+}$ \\
+ & IQR & 1.16E+00 & 5.22E-01 & 2.65E+00 & 4.33E+00 & 1.09E+00 & 1.38E+01 & 3.44E+00 & 3.16E+00 & 8.52E+00 & 1.16E+00 & 2.23E+00 & 1.01E+00 & 9.07E-03 \\
+\midrule
++/$\approx$/$-$ &  & -- & 12/0/0 & 9/1/2 & 12/0/0 & 11/1/0 & 12/0/0 & 6/5/1 & 7/1/4 & 9/3/0 & 0/5/7 & 2/4/6 & 2/4/6 & 3/2/7 \\
+Friedman mean rank &  & 4.67 & 9.58 & 7.25 & 12.33 & 8.83 & 10.67 & 6.83 & 7.75 & 8.42 & 3.62 & 3.67 & 3.83 & \textbf{3.54} \\
+Rank &  & 5 & 11 & 7 & 13 & 10 & 12 & 6 & 8 & 9 & 2 & 3 & 4 & 1 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{sidewaystable}
+
+\clearpage
+\begin{sidewaystable}
+\centering
+\caption{CEC 2022, D = 20. Median (Med) and interquartile range (IQR) of the error $|f(x^*) - f^*|$, with $x^*$ the best point of the run, over 30 runs, 15000 evaluations, best median in bold. Friedman rank on the median error. Mann-Whitney U test (Wilcoxon rank-sum) of UEDO-ES vs each algorithm, $\alpha = 0.05$. $^{+}$ UEDO-ES significantly better, $^{\approx}$ no significant difference, $^{-}$ UEDO-ES significantly worse. All $p$-values and marks are adjusted with the Holm procedure over the twelve competitors of each function}
+\label{tab:s_med_2022_20}
+\begin{adjustbox}{max width=\textheight, max totalheight=0.9\textwidth}
+\begin{tabular}{llrrrrrrrrrrrrr}
+\toprule
+Function &  & UEDO-ES & MVO & GBO & NRBO & RUN & GWO & PSO & ABC & GA & L-SHADE & jSO & jSOa & NL-SHADE-LBC \\
+\midrule
+\midrule
+\multicolumn{15}{l}{\textit{Unimodal function}} \\
+\midrule
+\multirow{2}{*}{F1 Shifted and full Rotated Zakharov} & Med & 4.57E+02 & 1.07E+01$^{-}$ & 2.22E+03$^{+}$ & 1.54E+04$^{+}$ & 6.24E+01$^{-}$ & 1.49E+04$^{+}$ & 1.74E+03$^{+}$ & 4.88E+04$^{+}$ & 9.55E+03$^{+}$ & 1.33E+02$^{-}$ & 9.62E+00$^{-}$ & \textbf{7.39E+00}$^{-}$ & 8.98E+01$^{-}$ \\
+ & IQR & 7.35E+02 & 1.07E+01 & 3.35E+03 & 7.70E+03 & 1.19E+02 & 7.62E+03 & 1.47E+03 & 1.20E+04 & 1.08E+04 & 2.00E+02 & 1.18E+01 & 1.76E+01 & 1.83E+02 \\
+\midrule
+\multicolumn{15}{l}{\textit{Basic functions}} \\
+\midrule
+\multirow{2}{*}{F2 Shifted and full Rotated Rosenbrock} & Med & \textbf{4.91E+01} & 4.92E+01$^{+}$ & \textbf{4.91E+01}$^{+}$ & 2.91E+02$^{+}$ & 4.94E+01$^{+}$ & 9.45E+01$^{+}$ & \textbf{4.91E+01}$^{+}$ & 4.96E+01$^{+}$ & 4.95E+01$^{+}$ & \textbf{4.91E+01}$^{+}$ & \textbf{4.91E+01}$^{+}$ & \textbf{4.91E+01}$^{\approx}$ & 4.95E+01$^{+}$ \\
+ & IQR & 4.19E+00 & 1.49E+01 & 3.71E+00 & 1.43E+02 & 2.20E+01 & 6.07E+01 & 6.55E+00 & 5.03E+00 & 2.27E+01 & 5.87E-03 & 1.46E-03 & 4.97E-04 & 4.63E-01 \\
+\multirow{2}{*}{F3 Shifted and full Rotated Expanded Schaffer f6} & Med & \textbf{1.24E-01} & 1.32E+01$^{+}$ & 7.69E+00$^{+}$ & 5.80E+01$^{+}$ & 2.84E+01$^{+}$ & 5.59E+00$^{+}$ & 1.75E+00$^{+}$ & 2.91E-01$^{\approx}$ & 4.89E-01$^{+}$ & 5.81E-01$^{+}$ & 1.45E-01$^{\approx}$ & 2.31E-01$^{\approx}$ & 1.25E-01$^{\approx}$ \\
+ & IQR & 5.63E-01 & 1.28E+01 & 8.45E+00 & 1.97E+01 & 9.63E+00 & 4.63E+00 & 3.21E+00 & 1.92E-01 & 6.60E-01 & 2.79E-01 & 8.79E-02 & 1.50E-01 & 6.22E-02 \\
+\multirow{2}{*}{F4 Shifted and full Rotated Non-Continuous Rastrigin} & Med & \textbf{2.59E+01} & 5.38E+01$^{+}$ & 6.67E+01$^{+}$ & 1.39E+02$^{+}$ & 7.71E+01$^{+}$ & 5.19E+01$^{+}$ & 5.57E+01$^{+}$ & 1.68E+02$^{+}$ & 7.32E+01$^{+}$ & 6.47E+01$^{+}$ & 7.97E+01$^{+}$ & 7.83E+01$^{+}$ & 7.49E+01$^{+}$ \\
+ & IQR & 8.71E+00 & 2.79E+01 & 2.34E+01 & 2.18E+01 & 1.32E+01 & 2.85E+01 & 2.36E+01 & 3.40E+01 & 2.12E+01 & 1.27E+01 & 2.29E+01 & 1.03E+01 & 2.18E+01 \\
+\multirow{2}{*}{F5 Shifted and full Rotated Levy} & Med & \textbf{1.07E-04} & 2.69E+02$^{+}$ & 4.99E+02$^{+}$ & 1.51E+03$^{+}$ & 9.68E+02$^{+}$ & 4.44E+02$^{+}$ & 9.49E+00$^{+}$ & 4.25E+03$^{+}$ & 7.73E+01$^{+}$ & 8.40E-01$^{+}$ & 9.28E-02$^{+}$ & 1.39E-01$^{+}$ & 1.00E-01$^{+}$ \\
+ & IQR & 1.74E-04 & 5.63E+02 & 3.78E+02 & 5.87E+02 & 2.97E+02 & 5.16E+02 & 1.55E+02 & 1.49E+03 & 2.21E+02 & 7.53E-01 & 1.10E-01 & 3.28E-01 & 2.25E-01 \\
+\midrule
+\multicolumn{15}{l}{\textit{Hybrid functions}} \\
+\midrule
+\multirow{2}{*}{F6 Hybrid Function 1} & Med & 1.64E+02 & 6.63E+03$^{+}$ & 2.47E+03$^{+}$ & 1.81E+07$^{+}$ & 1.87E+03$^{+}$ & 5.97E+04$^{+}$ & 6.09E+02$^{+}$ & 1.38E+04$^{+}$ & 1.07E+03$^{+}$ & 2.75E+02$^{+}$ & 1.17E+02$^{-}$ & 1.54E+02$^{\approx}$ & \textbf{1.10E+02}$^{-}$ \\
+ & IQR & 5.90E+01 & 1.16E+04 & 5.07E+03 & 3.82E+07 & 1.13E+03 & 1.10E+06 & 1.56E+03 & 1.95E+04 & 3.62E+03 & 2.86E+02 & 4.31E+01 & 7.70E+01 & 7.00E+01 \\
+\multirow{2}{*}{F7 Hybrid Function 2} & Med & \textbf{3.63E+01} & 1.07E+02$^{+}$ & 9.36E+01$^{+}$ & 1.88E+02$^{+}$ & 1.00E+02$^{+}$ & 8.61E+01$^{+}$ & 6.89E+01$^{+}$ & 5.65E+01$^{+}$ & 9.09E+01$^{+}$ & 5.93E+01$^{+}$ & 6.53E+01$^{+}$ & 8.03E+01$^{+}$ & 4.05E+01$^{+}$ \\
+ & IQR & 1.05E+01 & 9.40E+01 & 3.83E+01 & 9.24E+01 & 3.46E+01 & 5.69E+01 & 4.69E+01 & 1.69E+01 & 8.67E+01 & 8.01E+00 & 3.14E+01 & 2.07E+01 & 8.47E+00 \\
+\multirow{2}{*}{F8 Hybrid Function 3} & Med & 2.49E+01 & 4.96E+01$^{+}$ & 2.83E+01$^{+}$ & 1.54E+02$^{+}$ & 2.68E+01$^{+}$ & 3.49E+01$^{+}$ & 4.31E+01$^{+}$ & \textbf{2.47E+01}$^{\approx}$ & 6.92E+01$^{+}$ & 3.08E+01$^{+}$ & 3.34E+01$^{+}$ & 3.54E+01$^{+}$ & 3.03E+01$^{+}$ \\
+ & IQR & 2.62E+00 & 1.24E+02 & 2.53E+01 & 1.28E+02 & 4.25E+00 & 9.13E+01 & 1.16E+02 & 1.91E+00 & 1.20E+02 & 3.73E+00 & 2.72E+00 & 2.50E+00 & 2.29E+00 \\
+\midrule
+\multicolumn{15}{l}{\textit{Composition functions}} \\
+\midrule
+\multirow{2}{*}{F9 Composition Function 1} & Med & \textbf{1.81E+02} & 1.82E+02$^{+}$ & \textbf{1.81E+02}$^{-}$ & 3.48E+02$^{+}$ & \textbf{1.81E+02}$^{-}$ & 2.23E+02$^{+}$ & \textbf{1.81E+02}$^{\approx}$ & \textbf{1.81E+02}$^{\approx}$ & 1.86E+02$^{+}$ & \textbf{1.81E+02}$^{-}$ & \textbf{1.81E+02}$^{-}$ & \textbf{1.81E+02}$^{-}$ & \textbf{1.81E+02}$^{-}$ \\
+ & IQR & 3.05E-01 & 6.40E-01 & 2.35E-03 & 5.80E+01 & 6.66E-02 & 3.58E+01 & 2.96E+01 & 8.23E-01 & 5.18E+00 & 5.01E-03 & 1.28E-03 & 5.35E-04 & 9.55E-02 \\
+\multirow{2}{*}{F10 Composition Function 2} & Med & 1.64E+02 & 1.59E+03$^{\approx}$ & 2.55E+02$^{\approx}$ & 3.19E+03$^{+}$ & 1.01E+02$^{\approx}$ & 1.36E+03$^{\approx}$ & 1.09E+03$^{\approx}$ & \textbf{2.86E+01}$^{-}$ & 2.74E+02$^{\approx}$ & 1.01E+02$^{\approx}$ & 1.01E+02$^{\approx}$ & 1.01E+02$^{\approx}$ & 1.01E+02$^{-}$ \\
+ & IQR & 1.45E+03 & 9.52E+02 & 1.38E+03 & 3.58E+03 & 1.34E+00 & 1.62E+03 & 1.36E+03 & 7.84E+01 & 2.94E+02 & 1.56E-01 & 2.32E-01 & 1.74E-01 & 2.01E-01 \\
+\multirow{2}{*}{F11 Composition Function 3} & Med & 4.00E+02 & 3.22E+02$^{\approx}$ & 4.00E+02$^{\approx}$ & 2.35E+03$^{+}$ & \textbf{3.00E+02}$^{\approx}$ & 8.07E+02$^{+}$ & 5.67E+02$^{\approx}$ & 3.04E+02$^{\approx}$ & 3.28E+02$^{\approx}$ & 3.02E+02$^{\approx}$ & \textbf{3.00E+02}$^{\approx}$ & 3.01E+02$^{\approx}$ & 3.04E+02$^{\approx}$ \\
+ & IQR & 9.99E+01 & 8.62E+01 & 1.00E+02 & 1.36E+03 & 4.18E-01 & 2.78E+02 & 4.22E+02 & 1.00E+02 & 8.75E+01 & 1.28E+00 & 2.42E-01 & 3.23E-01 & 4.62E+00 \\
+\multirow{2}{*}{F12 Composition Function 4} & Med & 2.45E+02 & 2.62E+02$^{+}$ & 2.64E+02$^{+}$ & 3.33E+02$^{+}$ & 2.80E+02$^{+}$ & 2.76E+02$^{+}$ & 2.89E+02$^{+}$ & 2.58E+02$^{+}$ & 2.94E+02$^{+}$ & 2.38E+02$^{-}$ & \textbf{2.37E+02}$^{-}$ & \textbf{2.37E+02}$^{-}$ & 2.51E+02$^{+}$ \\
+ & IQR & 4.89E+00 & 3.82E+01 & 3.67E+01 & 6.81E+01 & 2.66E+01 & 2.78E+01 & 8.38E+01 & 7.28E+00 & 4.29E+01 & 6.00E+00 & 4.12E+00 & 6.26E+00 & 6.21E+00 \\
+\midrule
++/$\approx$/$-$ &  & -- & 9/2/1 & 9/2/1 & 12/0/0 & 8/2/2 & 11/1/0 & 9/3/0 & 7/4/1 & 10/2/0 & 7/2/3 & 5/3/4 & 4/5/3 & 6/2/4 \\
+Friedman mean rank &  & 3.83 & 8.42 & 7.75 & 12.75 & 7.42 & 9.58 & 7.58 & 7.58 & 8.92 & 4.75 & \textbf{3.67} & 4.17 & 4.58 \\
+Rank &  & 2 & 10 & 9 & 13 & 6 & 12 & 7 & 7 & 11 & 5 & 1 & 3 & 4 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{sidewaystable}
+
+\clearpage
+\begin{sidewaystable}
+\centering
+\caption{Engineering design problems. Median (Med) and interquartile range (IQR) of the best feasible cost over 30 runs, best median in bold. Mann-Whitney U test (Wilcoxon rank-sum) of UEDO-ES vs each algorithm, $\alpha = 0.05$. $^{+}$ UEDO-ES significantly better, $^{\approx}$ no significant difference, $^{-}$ UEDO-ES significantly worse. All $p$-values and marks are adjusted with the Holm procedure over the twelve competitors of each function}
+\label{tab:s_med_ing}
+\begin{adjustbox}{max width=\textheight, max totalheight=0.9\textwidth}
+\begin{tabular}{llccccccccccccc}
+\toprule
+Problem &  & UEDO-ES & MVO & GBO & NRBO & RUN & GWO & PSO & ABC & GA & L-SHADE & jSO & jSOa & NL-SHADE-LBC \\
+\midrule
+\multirow{2}{*}{Pressure vessel} & Med & \textbf{6.05971E+03} & 6.82455E+03$^{+}$ & 6.77160E+03$^{+}$ & 6.79265E+03$^{+}$ & 7.27353E+03$^{+}$ & 6.08137E+03$^{+}$ & 6.41009E+03$^{+}$ & 6.16732E+03$^{+}$ & 6.62694E+03$^{+}$ & \textbf{6.05971E+03}$^{\approx}$ & \textbf{6.05971E+03}$^{\approx}$ & \textbf{6.05971E+03}$^{\approx}$ & \textbf{6.05971E+03}$^{+}$ \\
+ & IQR & 0.00E+00 & 7.89E+02 & 4.50E+02 & 7.08E+02 & 1.30E+03 & 7.45E+02 & 3.93E+01 & 1.12E+02 & 4.17E+02 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 2.31E+01 \\
+\multirow{2}{*}{Welded beam} & Med & \textbf{1.72485E+00} & 1.74575E+00$^{+}$ & 1.72487E+00$^{+}$ & 1.81562E+00$^{+}$ & 1.72926E+00$^{+}$ & 1.72909E+00$^{+}$ & 1.72486E+00$^{+}$ & 2.05571E+00$^{+}$ & 1.74909E+00$^{+}$ & \textbf{1.72485E+00}$^{-}$ & \textbf{1.72485E+00}$^{-}$ & \textbf{1.72485E+00}$^{-}$ & \textbf{1.72485E+00}$^{-}$ \\
+ & IQR & 2.16E-07 & 3.14E-02 & 7.70E-05 & 6.82E-02 & 9.51E-03 & 1.90E-03 & 5.49E-04 & 2.63E-01 & 6.96E-02 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 2.00E-11 \\
+\multirow{2}{*}{Tension/compression spring} & Med & \textbf{1.26652E-02} & 1.81464E-02$^{+}$ & 1.27120E-02$^{+}$ & 1.30625E-02$^{+}$ & 1.27192E-02$^{+}$ & 1.27368E-02$^{+}$ & 1.29981E-02$^{+}$ & 1.29771E-02$^{+}$ & 1.32542E-02$^{+}$ & 1.26653E-02$^{\approx}$ & \textbf{1.26652E-02}$^{\approx}$ & 1.26655E-02$^{\approx}$ & 1.26785E-02$^{+}$ \\
+ & IQR & 4.20E-08 & 4.18E-04 & 2.31E-05 & 1.03E-03 & 4.77E-04 & 3.47E-05 & 6.73E-04 & 2.29E-04 & 8.53E-04 & 9.03E-07 & 9.31E-08 & 3.85E-06 & 3.49E-05 \\
+\multirow{2}{*}{Three-bar truss} & Med & \textbf{2.63896E+02} & 2.63898E+02$^{+}$ & \textbf{2.63896E+02}$^{+}$ & \textbf{2.63896E+02}$^{+}$ & 2.63897E+02$^{+}$ & 2.63903E+02$^{+}$ & \textbf{2.63896E+02}$^{+}$ & 2.63945E+02$^{+}$ & 2.63900E+02$^{+}$ & \textbf{2.63896E+02}$^{\approx}$ & \textbf{2.63896E+02}$^{\approx}$ & \textbf{2.63896E+02}$^{\approx}$ & \textbf{2.63896E+02}$^{\approx}$ \\
+ & IQR & 0.00E+00 & 1.48E-03 & 1.00E-05 & 3.01E-04 & 3.26E-03 & 6.80E-03 & 8.36E-04 & 5.80E-02 & 1.20E-02 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 0.00E+00 \\
+\multirow{2}{*}{Speed reducer} & Med & \textbf{2.99447E+03} & 3.03935E+03$^{+}$ & \textbf{2.99447E+03}$^{-}$ & 3.04906E+03$^{+}$ & 2.99734E+03$^{+}$ & 3.00993E+03$^{+}$ & 3.03375E+03$^{+}$ & \textbf{2.99447E+03}$^{-}$ & 2.99448E+03$^{+}$ & \textbf{2.99447E+03}$^{-}$ & \textbf{2.99447E+03}$^{-}$ & \textbf{2.99447E+03}$^{-}$ & \textbf{2.99447E+03}$^{-}$ \\
+ & IQR & 3.09E-03 & 2.32E+01 & 3.00E-08 & 5.42E+01 & 4.70E+00 & 6.09E+00 & 7.00E+00 & 1.21E-06 & 9.39E-03 & 1.00E-08 & 0.00E+00 & 0.00E+00 & 1.52E-05 \\
+\multirow{2}{*}{Cantilever beam} & Med & \textbf{1.33996E+00} & 1.34122E+00$^{+}$ & 1.33998E+00$^{+}$ & 1.36757E+00$^{+}$ & 1.33997E+00$^{+}$ & 1.34008E+00$^{+}$ & 1.33998E+00$^{+}$ & 1.36999E+00$^{+}$ & 1.34353E+00$^{+}$ & \textbf{1.33996E+00}$^{-}$ & \textbf{1.33996E+00}$^{-}$ & \textbf{1.33996E+00}$^{-}$ & \textbf{1.33996E+00}$^{-}$ \\
+ & IQR & 1.00E-09 & 1.47E-03 & 4.03E-05 & 2.01E-02 & 1.05E-05 & 9.61E-05 & 2.07E-05 & 1.83E-02 & 4.38E-03 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 1.65E-10 \\
+\multirow{2}{*}{I-beam} & Med & \textbf{1.30741E-02} & 1.30766E-02$^{+}$ & \textbf{1.30741E-02}$^{\approx}$ & \textbf{1.30741E-02}$^{+}$ & \textbf{1.30741E-02}$^{+}$ & 1.30747E-02$^{+}$ & \textbf{1.30741E-02}$^{\approx}$ & 1.34808E-02$^{+}$ & 1.30796E-02$^{+}$ & \textbf{1.30741E-02}$^{\approx}$ & \textbf{1.30741E-02}$^{\approx}$ & \textbf{1.30741E-02}$^{\approx}$ & \textbf{1.30741E-02}$^{+}$ \\
+ & IQR & 0.00E+00 & 3.34E-06 & 0.00E+00 & 2.30E-09 & 3.94E-09 & 5.99E-07 & 0.00E+00 & 2.32E-04 & 3.24E-05 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 2.50E-13 \\
+\multirow{2}{*}{Multiple disc clutch brake} & Med & \textbf{2.35242E-01} & \textbf{2.35242E-01}$^{\approx}$ & \textbf{2.35242E-01}$^{\approx}$ & \textbf{2.35242E-01}$^{\approx}$ & \textbf{2.35242E-01}$^{\approx}$ & \textbf{2.35242E-01}$^{\approx}$ & 3.13657E-01$^{+}$ & \textbf{2.35242E-01}$^{+}$ & \textbf{2.35242E-01}$^{\approx}$ & \textbf{2.35242E-01}$^{\approx}$ & \textbf{2.35242E-01}$^{\approx}$ & \textbf{2.35242E-01}$^{\approx}$ & \textbf{2.35242E-01}$^{\approx}$ \\
+ & IQR & 0.00E+00 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 5.88E-02 & 2.94E-03 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 0.00E+00 & 0.00E+00 \\
+\midrule
++/$\approx$/$-$ &  & -- & 7/1/0 & 5/2/1 & 7/1/0 & 7/1/0 & 7/1/0 & 7/1/0 & 7/0/1 & 7/1/0 & 0/5/3 & 0/5/3 & 0/5/3 & 3/2/3 \\
+Friedman mean rank &  & 4.44 & 10.56 & 6.44 & 10.06 & 8.56 & 8.69 & 8.38 & 9.94 & 10.06 & 3.25 & \textbf{3.00} & 3.38 & 4.25 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{sidewaystable}
+
+\clearpage
+\subsection*{Mann-Whitney U p-values, other dimensions}
+\begin{sidewaystable}
+\centering
+\caption{CEC 2005, D = 10. p-values of the two-sided Mann-Whitney U test (Wilcoxon rank-sum) of UEDO-ES vs each algorithm over the 30 runs, $p \geq 0.05$ in bold. $^{+}$ UEDO-ES significantly better, $^{\approx}$ no significant difference, $^{-}$ UEDO-ES significantly worse. All $p$-values and marks are adjusted with the Holm procedure over the twelve competitors of each function}
+\label{tab:s_p_2005_10}
+\begin{adjustbox}{max width=\textheight, max totalheight=0.9\textwidth}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+Function & vs MVO & vs GBO & vs NRBO & vs RUN & vs GWO & vs PSO & vs ABC & vs GA & vs L-SHADE & vs jSO & vs jSOa & vs NL-SHADE-LBC \\
+\midrule
+\midrule
+\multicolumn{13}{l}{\textit{Unimodal functions}} \\
+\midrule
+F1 Shifted Sphere & 1.99E-10$^{+}$ & 1.99E-10$^{-}$ & 1.99E-10$^{+}$ & 1.64E-06$^{+}$ & 1.99E-10$^{+}$ & 8.81E-04$^{-}$ & 1.99E-10$^{-}$ & 1.99E-10$^{+}$ & 1.99E-10$^{-}$ & 1.99E-10$^{-}$ & 1.99E-10$^{-}$ & 1.99E-10$^{-}$ \\
+F2 Shifted Schwefel 1.2 & 3.02E-10$^{+}$ & 4.37E-10$^{+}$ & 3.02E-10$^{+}$ & 3.02E-10$^{+}$ & 3.02E-10$^{+}$ & 6.70E-08$^{+}$ & 3.02E-10$^{+}$ & 3.02E-10$^{+}$ & 2.43E-09$^{-}$ & 5.49E-11$^{-}$ & 9.51E-11$^{-}$ & 8.09E-05$^{-}$ \\
+F3 Shifted Rotated High Conditioned Elliptic & 4.84E-10$^{+}$ & 1.11E-07$^{+}$ & 3.62E-10$^{+}$ & 1.11E-07$^{+}$ & 3.62E-10$^{+}$ & 4.37E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{-}$ & 3.62E-10$^{-}$ & 3.62E-10$^{-}$ & 3.62E-10$^{-}$ \\
+F4 Shifted Schwefel 1.2 with Noise & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & \textbf{8.24E-02}$^{\approx}$ & 2.16E-09$^{-}$ & 4.15E-06$^{-}$ & 1.83E-04$^{-}$ \\
+F5 Schwefel 2.6 with Optimum on Bounds & 3.32E-10$^{+}$ & 3.32E-10$^{-}$ & 8.15E-05$^{+}$ & 2.72E-07$^{+}$ & 3.32E-10$^{+}$ & 1.45E-11$^{-}$ & 3.32E-10$^{+}$ & 3.32E-10$^{+}$ & 3.32E-10$^{-}$ & 3.32E-10$^{-}$ & 3.32E-10$^{-}$ & 3.32E-10$^{+}$ \\
+\midrule
+\multicolumn{13}{l}{\textit{Basic multimodal functions}} \\
+\midrule
+F6 Shifted Rosenbrock & 1.56E-07$^{+}$ & \textbf{3.81E-01}$^{\approx}$ & 3.62E-10$^{+}$ & \textbf{1.04E-01}$^{\approx}$ & 4.06E-10$^{+}$ & 1.78E-04$^{+}$ & \textbf{7.73E-01}$^{\approx}$ & 1.00E-04$^{+}$ & \textbf{1.13E-01}$^{\approx}$ & 1.72E-05$^{-}$ & 7.96E-06$^{-}$ & 2.21E-02$^{+}$ \\
+F7 Shifted Rotated Griewank without Bounds & 2.11E-10$^{+}$ & 2.76E-06$^{-}$ & 1.18E-09$^{+}$ & \textbf{4.42E-01}$^{\approx}$ & 2.11E-10$^{+}$ & 9.86E-11$^{+}$ & 8.21E-11$^{-}$ & 6.34E-06$^{-}$ & 5.48E-11$^{-}$ & 5.48E-11$^{-}$ & 5.48E-11$^{-}$ & 2.11E-10$^{+}$ \\
+F8 Shifted Rotated Ackley with Optimum on Bounds & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 7.38E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ \\
+F9 Shifted Rastrigin & 5.94E-08$^{+}$ & 1.22E-06$^{+}$ & 3.32E-10$^{+}$ & 4.06E-09$^{+}$ & 7.46E-06$^{+}$ & 2.69E-05$^{+}$ & 9.45E-11$^{-}$ & 3.32E-10$^{-}$ & 3.32E-10$^{-}$ & \textbf{1.26E-01}$^{\approx}$ & \textbf{9.82E-01}$^{\approx}$ & \textbf{8.41E-01}$^{\approx}$ \\
+F10 Shifted Rotated Rastrigin & 3.62E-06$^{+}$ & 3.62E-06$^{+}$ & 3.62E-10$^{+}$ & 9.63E-09$^{+}$ & 7.07E-08$^{+}$ & 6.78E-08$^{+}$ & 5.47E-10$^{+}$ & 1.09E-09$^{+}$ & \textbf{5.72E-01}$^{\approx}$ & \textbf{5.72E-01}$^{\approx}$ & \textbf{5.72E-01}$^{\approx}$ & 1.27E-02$^{+}$ \\
+F11 Shifted Rotated Weierstrass & 4.11E-07$^{+}$ & 5.95E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 1.40E-08$^{+}$ & 3.19E-07$^{+}$ & 3.62E-10$^{+}$ & 7.32E-10$^{+}$ & 3.62E-10$^{+}$ & 4.25E-10$^{+}$ & 3.62E-10$^{+}$ & 1.96E-07$^{+}$ \\
+F12 Schwefel 2.13 & 3.01E-06$^{+}$ & 4.33E-03$^{+}$ & 1.08E-09$^{+}$ & 1.34E-03$^{+}$ & 7.17E-08$^{+}$ & 3.93E-04$^{+}$ & 1.49E-05$^{+}$ & 8.58E-06$^{+}$ & 5.25E-03$^{-}$ & 1.34E-03$^{-}$ & 3.93E-04$^{-}$ & \textbf{7.48E-02}$^{\approx}$ \\
+\midrule
+\multicolumn{13}{l}{\textit{Expanded multimodal functions}} \\
+\midrule
+F13 Expanded Extended Griewank plus Rosenbrock & 1.14E-04$^{+}$ & 2.33E-02$^{+}$ & 4.43E-10$^{+}$ & \textbf{1.65E-01}$^{\approx}$ & 4.38E-03$^{+}$ & \textbf{9.82E-01}$^{\approx}$ & 3.88E-07$^{-}$ & 5.87E-03$^{-}$ & \textbf{1.26E-01}$^{\approx}$ & 5.03E-08$^{+}$ & 1.10E-07$^{+}$ & 7.25E-07$^{+}$ \\
+F14 Shifted Rotated Expanded Scaffer F6 & 4.45E-04$^{+}$ & 3.06E-04$^{+}$ & 2.63E-07$^{+}$ & 3.33E-02$^{+}$ & 3.33E-02$^{+}$ & 2.02E-02$^{+}$ & 4.20E-08$^{+}$ & 8.35E-07$^{+}$ & 3.33E-02$^{+}$ & 3.71E-05$^{+}$ & 4.60E-04$^{+}$ & \textbf{4.38E-01}$^{\approx}$ \\
+\midrule
+\multicolumn{13}{l}{\textit{Hybrid composition functions}} \\
+\midrule
+F15 Hybrid Composition 1 & \textbf{1.00E+00}$^{\approx}$ & \textbf{1.00E+00}$^{\approx}$ & 1.60E-04$^{+}$ & \textbf{1.00E+00}$^{\approx}$ & \textbf{1.00E+00}$^{\approx}$ & \textbf{1.00E+00}$^{\approx}$ & 3.62E-10$^{-}$ & \textbf{5.78E-01}$^{\approx}$ & 4.44E-06$^{-}$ & 4.44E-06$^{-}$ & 1.60E-04$^{-}$ & 2.22E-06$^{-}$ \\
+F16 Rotated Hybrid Composition 1 & 1.00E-06$^{+}$ & 9.63E-09$^{+}$ & 3.62E-10$^{+}$ & 3.63E-06$^{+}$ & 9.81E-05$^{+}$ & 4.33E-04$^{+}$ & 3.62E-10$^{+}$ & 5.07E-09$^{+}$ & \textbf{1.51E-01}$^{\approx}$ & \textbf{3.67E-01}$^{\approx}$ & \textbf{1.00E+00}$^{\approx}$ & \textbf{1.00E+00}$^{\approx}$ \\
+F17 Rotated Hybrid Composition 1 with Noise & 3.80E-06$^{+}$ & 1.67E-07$^{+}$ & 3.62E-10$^{+}$ & 9.63E-09$^{+}$ & 3.80E-06$^{+}$ & 3.80E-06$^{+}$ & 3.62E-10$^{+}$ & 7.39E-10$^{+}$ & 3.80E-06$^{+}$ & 1.67E-07$^{+}$ & 6.79E-08$^{+}$ & 1.41E-04$^{+}$ \\
+F18 Rotated Hybrid Composition 2 & 1.13E-08$^{+}$ & 5.96E-07$^{+}$ & 2.65E-10$^{+}$ & 6.35E-07$^{+}$ & 5.02E-09$^{+}$ & 4.20E-09$^{+}$ & 1.07E-04$^{+}$ & 3.32E-10$^{+}$ & \textbf{7.58E-01}$^{\approx}$ & \textbf{1.43E-01}$^{\approx}$ & \textbf{7.58E-01}$^{\approx}$ & 9.02E-04$^{+}$ \\
+F19 Rotated Hybrid Composition 2 with Narrow Basin & 7.80E-09$^{+}$ & 2.79E-10$^{+}$ & 2.06E-11$^{+}$ & 1.23E-08$^{+}$ & 1.75E-08$^{+}$ & 3.69E-10$^{+}$ & 1.42E-03$^{+}$ & 1.20E-09$^{+}$ & \textbf{5.87E-01}$^{\approx}$ & \textbf{5.87E-01}$^{\approx}$ & \textbf{5.87E-01}$^{\approx}$ & \textbf{2.15E-01}$^{\approx}$ \\
+F20 Rotated Hybrid Composition 2 with Optimum on Bounds & 2.53E-09$^{+}$ & 2.08E-09$^{+}$ & 4.05E-11$^{+}$ & 2.53E-09$^{+}$ & 5.85E-09$^{+}$ & 1.78E-09$^{+}$ & 7.15E-08$^{+}$ & 3.32E-10$^{+}$ & \textbf{1.00E+00}$^{\approx}$ & \textbf{1.00E+00}$^{\approx}$ & \textbf{1.00E+00}$^{\approx}$ & 2.69E-05$^{+}$ \\
+F21 Rotated Hybrid Composition 3 & 1.69E-03$^{+}$ & 6.29E-06$^{+}$ & 4.42E-10$^{+}$ & 7.19E-06$^{+}$ & 1.33E-09$^{+}$ & 1.69E-03$^{+}$ & \textbf{1.00E+00}$^{\approx}$ & 1.43E-07$^{+}$ & 1.54E-05$^{-}$ & 2.32E-06$^{-}$ & 4.87E-04$^{-}$ & \textbf{1.00E+00}$^{\approx}$ \\
+F22 Rotated Hybrid Composition 3 with High Condition Number & 5.97E-06$^{+}$ & 1.43E-06$^{+}$ & 3.62E-10$^{+}$ & 7.47E-07$^{+}$ & 1.29E-08$^{+}$ & 2.68E-07$^{+}$ & 9.26E-08$^{+}$ & 1.40E-07$^{+}$ & 1.58E-04$^{+}$ & 1.26E-04$^{+}$ & 1.58E-04$^{+}$ & 1.58E-04$^{+}$ \\
+F23 Non-Continuous Rotated Hybrid Composition 3 & 3.69E-08$^{+}$ & 3.79E-06$^{+}$ & 5.88E-11$^{+}$ & 9.33E-09$^{+}$ & 2.43E-10$^{+}$ & 7.77E-09$^{+}$ & \textbf{8.23E-01}$^{\approx}$ & 2.45E-10$^{+}$ & \textbf{8.23E-01}$^{\approx}$ & \textbf{4.29E-01}$^{\approx}$ & \textbf{8.23E-01}$^{\approx}$ & 1.15E-07$^{+}$ \\
+F24 Rotated Hybrid Composition 4 & 2.41E-10$^{+}$ & 1.78E-03$^{-}$ & 2.41E-10$^{+}$ & \textbf{2.46E-01}$^{\approx}$ & 2.41E-10$^{+}$ & 2.83E-08$^{+}$ & 1.68E-06$^{+}$ & 2.41E-10$^{+}$ & 1.99E-10$^{-}$ & 1.99E-10$^{-}$ & 1.99E-10$^{-}$ & 1.99E-10$^{-}$ \\
+F25 Rotated Hybrid Composition 4 without Bounds & 1.03E-09$^{+}$ & 2.13E-07$^{+}$ & 3.62E-10$^{+}$ & 1.01E-07$^{+}$ & 3.62E-10$^{+}$ & 5.36E-10$^{+}$ & 3.62E-10$^{+}$ & 1.03E-09$^{+}$ & 1.13E-07$^{+}$ & 5.86E-06$^{+}$ & 1.91E-06$^{+}$ & 3.62E-10$^{+}$ \\
+\midrule
++/$\approx$/$-$ & 24/1/0 & 19/2/4 & 25/0/0 & 20/5/0 & 24/1/0 & 21/2/2 & 17/3/5 & 21/1/3 & 6/9/10 & 7/7/11 & 7/7/11 & 13/6/6 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{sidewaystable}
+
+\clearpage
+\begin{sidewaystable}
+\centering
+\caption{CEC 2005, D = 50. p-values of the two-sided Mann-Whitney U test (Wilcoxon rank-sum) of UEDO-ES vs each algorithm over the 30 runs, $p \geq 0.05$ in bold. $^{+}$ UEDO-ES significantly better, $^{\approx}$ no significant difference, $^{-}$ UEDO-ES significantly worse. All $p$-values and marks are adjusted with the Holm procedure over the twelve competitors of each function}
+\label{tab:s_p_2005_50}
+\begin{adjustbox}{max width=\textheight, max totalheight=0.9\textwidth}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+Function & vs MVO & vs GBO & vs NRBO & vs RUN & vs GWO & vs PSO & vs ABC & vs GA & vs L-SHADE & vs jSO & vs jSOa & vs NL-SHADE-LBC \\
+\midrule
+\midrule
+\multicolumn{13}{l}{\textit{Unimodal functions}} \\
+\midrule
+F1 Shifted Sphere & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & \textbf{4.55E-01}$^{\approx}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ \\
+F2 Shifted Schwefel 1.2 & 8.47E-09$^{-}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 7.49E-09$^{+}$ & 3.62E-10$^{+}$ & \textbf{1.75E-01}$^{\approx}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 2.73E-08$^{+}$ & \textbf{1.75E-01}$^{\approx}$ & 3.55E-05$^{-}$ & \textbf{6.71E-02}$^{\approx}$ \\
+F3 Shifted Rotated High Conditioned Elliptic & \textbf{2.71E-01}$^{\approx}$ & 4.77E-08$^{+}$ & 3.62E-10$^{+}$ & \textbf{2.59E-01}$^{\approx}$ & 3.62E-10$^{+}$ & 1.09E-07$^{+}$ & 3.62E-10$^{+}$ & 3.67E-10$^{+}$ & 5.30E-06$^{+}$ & 3.43E-03$^{-}$ & 1.14E-04$^{-}$ & 3.51E-02$^{+}$ \\
+F4 Shifted Schwefel 1.2 with Noise & \textbf{2.32E-01}$^{\approx}$ & 3.01E-07$^{+}$ & 8.99E-10$^{+}$ & 2.01E-07$^{+}$ & \textbf{2.32E-01}$^{\approx}$ & \textbf{8.19E-01}$^{\approx}$ & 3.62E-10$^{+}$ & 5.44E-08$^{+}$ & 4.11E-06$^{-}$ & 9.84E-10$^{-}$ & 3.67E-10$^{-}$ & 1.57E-09$^{-}$ \\
+F5 Schwefel 2.6 with Optimum on Bounds & \textbf{6.08E-01}$^{\approx}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 1.51E-09$^{+}$ & 9.98E-05$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & \textbf{6.08E-01}$^{\approx}$ & 1.69E-03$^{-}$ & 1.81E-06$^{-}$ & \textbf{5.96E-02}$^{\approx}$ \\
+\midrule
+\multicolumn{13}{l}{\textit{Basic multimodal functions}} \\
+\midrule
+F6 Shifted Rosenbrock & 4.42E-07$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 6.74E-05$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & \textbf{5.79E-01}$^{\approx}$ & 6.78E-09$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ \\
+F7 Shifted Rotated Griewank without Bounds & 3.90E-03$^{+}$ & 6.01E-08$^{-}$ & 6.67E-03$^{+}$ & 1.02E-08$^{-}$ & 3.62E-10$^{-}$ & 5.17E-09$^{+}$ & 3.62E-10$^{-}$ & 3.62E-10$^{-}$ & 3.62E-10$^{-}$ & \textbf{1.45E-01}$^{\approx}$ & 6.54E-05$^{-}$ & 3.62E-10$^{+}$ \\
+F8 Shifted Rotated Ackley with Optimum on Bounds & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ \\
+F9 Shifted Rastrigin & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{-}$ & 3.62E-10$^{-}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ \\
+F10 Shifted Rotated Rastrigin & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ \\
+F11 Shifted Rotated Weierstrass & 2.95E-07$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 6.58E-08$^{+}$ & 2.95E-07$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ \\
+F12 Schwefel 2.13 & \textbf{1.09E-01}$^{\approx}$ & 6.22E-05$^{+}$ & 3.62E-10$^{+}$ & \textbf{1.04E-01}$^{\approx}$ & 3.16E-09$^{+}$ & \textbf{6.00E-01}$^{\approx}$ & 2.50E-06$^{+}$ & \textbf{1.09E-01}$^{\approx}$ & 4.48E-10$^{+}$ & 5.20E-04$^{+}$ & 1.45E-02$^{+}$ & 1.38E-05$^{+}$ \\
+\midrule
+\multicolumn{13}{l}{\textit{Expanded multimodal functions}} \\
+\midrule
+F13 Expanded Extended Griewank plus Rosenbrock & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.70E-08$^{+}$ & 6.64E-10$^{+}$ & 1.12E-02$^{+}$ & 3.47E-07$^{-}$ & 2.35E-03$^{-}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ \\
+F14 Shifted Rotated Expanded Scaffer F6 & \textbf{2.18E-01}$^{\approx}$ & \textbf{2.18E-01}$^{\approx}$ & 1.32E-06$^{+}$ & \textbf{5.72E-01}$^{\approx}$ & \textbf{9.84E-01}$^{\approx}$ & \textbf{9.84E-01}$^{\approx}$ & 5.91E-10$^{+}$ & 1.54E-07$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ \\
+\midrule
+\multicolumn{13}{l}{\textit{Hybrid composition functions}} \\
+\midrule
+F15 Hybrid Composition 1 & 7.79E-08$^{+}$ & 2.95E-07$^{+}$ & 3.62E-10$^{+}$ & 1.23E-07$^{+}$ & 3.62E-10$^{+}$ & 2.95E-07$^{+}$ & 3.62E-10$^{-}$ & \textbf{4.73E-01}$^{\approx}$ & 1.17E-09$^{+}$ & 4.18E-08$^{+}$ & 4.18E-08$^{+}$ & 3.62E-10$^{+}$ \\
+F16 Rotated Hybrid Composition 1 & 4.57E-09$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ \\
+F17 Rotated Hybrid Composition 1 with Noise & 5.54E-06$^{+}$ & 2.23E-06$^{+}$ & 4.48E-10$^{+}$ & 3.57E-07$^{+}$ & 3.36E-06$^{+}$ & 3.36E-06$^{+}$ & 3.62E-10$^{+}$ & 5.97E-08$^{+}$ & 4.10E-06$^{+}$ & 5.54E-06$^{+}$ & 5.54E-06$^{+}$ & 5.54E-06$^{+}$ \\
+F18 Rotated Hybrid Composition 2 & 2.97E-02$^{-}$ & 1.45E-11$^{-}$ & 1.45E-11$^{-}$ & 1.45E-11$^{-}$ & 2.72E-10$^{+}$ & 1.18E-04$^{+}$ & 2.72E-10$^{+}$ & 2.72E-10$^{+}$ & \textbf{6.10E-01}$^{\approx}$ & \textbf{9.68E-02}$^{\approx}$ & 1.14E-04$^{-}$ & 2.72E-10$^{+}$ \\
+F19 Rotated Hybrid Composition 2 with Narrow Basin & \textbf{1.00E+00}$^{\approx}$ & 1.45E-11$^{-}$ & 1.45E-11$^{-}$ & 1.45E-11$^{-}$ & 2.72E-10$^{+}$ & \textbf{3.85E-01}$^{\approx}$ & 2.72E-10$^{+}$ & 2.72E-10$^{+}$ & \textbf{1.00E+00}$^{\approx}$ & \textbf{1.00E+00}$^{\approx}$ & 5.09E-05$^{-}$ & 2.72E-10$^{+}$ \\
+F20 Rotated Hybrid Composition 2 with Optimum on Bounds & \textbf{9.55E-01}$^{\approx}$ & 1.45E-11$^{-}$ & 1.45E-11$^{-}$ & 1.45E-11$^{-}$ & 2.72E-10$^{+}$ & 6.62E-04$^{+}$ & 2.72E-10$^{+}$ & 2.72E-10$^{+}$ & \textbf{9.55E-01}$^{\approx}$ & \textbf{9.55E-01}$^{\approx}$ & 2.55E-02$^{-}$ & 3.34E-09$^{+}$ \\
+F21 Rotated Hybrid Composition 3 & 6.34E-04$^{+}$ & 2.37E-09$^{+}$ & 3.62E-10$^{+}$ & 8.97E-10$^{+}$ & 3.29E-06$^{+}$ & 3.60E-04$^{+}$ & 2.15E-07$^{+}$ & 6.66E-05$^{+}$ & 1.66E-04$^{+}$ & 2.88E-02$^{+}$ & 7.87E-03$^{+}$ & 2.88E-02$^{+}$ \\
+F22 Rotated Hybrid Composition 3 with High Condition Number & 3.58E-08$^{+}$ & 1.15E-05$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.54E-06$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.02E-06$^{-}$ & 3.64E-02$^{-}$ & 5.19E-05$^{-}$ & 3.62E-10$^{+}$ \\
+F23 Non-Continuous Rotated Hybrid Composition 3 & \textbf{4.35E-01}$^{\approx}$ & 4.20E-09$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 2.86E-05$^{+}$ & 4.67E-02$^{+}$ & 2.55E-07$^{+}$ & \textbf{7.27E-01}$^{\approx}$ & \textbf{1.00E+00}$^{\approx}$ & \textbf{1.00E+00}$^{\approx}$ & \textbf{1.00E+00}$^{\approx}$ & \textbf{1.00E+00}$^{\approx}$ \\
+F24 Rotated Hybrid Composition 4 & 2.71E-04$^{+}$ & 1.08E-08$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 1.29E-09$^{+}$ & 1.90E-06$^{+}$ & 3.62E-10$^{+}$ & 8.93E-10$^{+}$ & 2.71E-04$^{+}$ & 2.71E-04$^{+}$ & 2.71E-04$^{+}$ & 1.46E-08$^{+}$ \\
+F25 Rotated Hybrid Composition 4 without Bounds & 3.60E-04$^{+}$ & 2.67E-06$^{-}$ & 4.98E-08$^{+}$ & 1.54E-02$^{+}$ & 1.45E-09$^{-}$ & 2.09E-02$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 1.45E-09$^{-}$ & \textbf{9.00E-01}$^{\approx}$ & 2.34E-02$^{-}$ & 3.62E-10$^{+}$ \\
+\midrule
++/$\approx$/$-$ & 15/8/2 & 19/1/5 & 22/0/3 & 18/3/4 & 21/2/2 & 20/5/0 & 19/2/4 & 19/3/3 & 16/5/4 & 14/7/4 & 14/1/10 & 21/3/1 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{sidewaystable}
+
+\clearpage
+\begin{sidewaystable}
+\centering
+\caption{CEC 2020, D = 10. p-values of the two-sided Mann-Whitney U test (Wilcoxon rank-sum) of UEDO-ES vs each algorithm over the 30 runs, $p \geq 0.05$ in bold. $^{+}$ UEDO-ES significantly better, $^{\approx}$ no significant difference, $^{-}$ UEDO-ES significantly worse. All $p$-values and marks are adjusted with the Holm procedure over the twelve competitors of each function}
+\label{tab:s_p_2020_10}
+\begin{adjustbox}{max width=\textheight, max totalheight=0.9\textwidth}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+Function & vs MVO & vs GBO & vs NRBO & vs RUN & vs GWO & vs PSO & vs ABC & vs GA & vs L-SHADE & vs jSO & vs jSOa & vs NL-SHADE-LBC \\
+\midrule
+\midrule
+\multicolumn{13}{l}{\textit{Unimodal function}} \\
+\midrule
+F1 Shifted and Rotated Bent Cigar & 8.44E-10$^{+}$ & 1.89E-02$^{+}$ & 3.62E-10$^{+}$ & 1.20E-03$^{+}$ & 3.62E-10$^{+}$ & 1.39E-02$^{+}$ & 1.89E-02$^{+}$ & 7.98E-07$^{+}$ & 4.40E-10$^{-}$ & 3.62E-10$^{-}$ & 3.62E-10$^{-}$ & 4.86E-09$^{-}$ \\
+\midrule
+\multicolumn{13}{l}{\textit{Basic functions}} \\
+\midrule
+F2 Shifted and Rotated Schwefel & 1.59E-02$^{+}$ & 4.96E-03$^{+}$ & 1.19E-09$^{+}$ & 2.91E-02$^{+}$ & \textbf{8.94E-02}$^{\approx}$ & \textbf{1.00E+00}$^{\approx}$ & 2.91E-02$^{-}$ & \textbf{1.00E+00}$^{\approx}$ & 5.15E-07$^{-}$ & 6.74E-05$^{+}$ & 9.37E-04$^{+}$ & \textbf{7.02E-01}$^{\approx}$ \\
+F3 Shifted and Rotated Lunacek bi-Rastrigin & 1.03E-05$^{+}$ & 3.20E-08$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 1.18E-07$^{+}$ & 6.68E-03$^{+}$ & 2.80E-04$^{+}$ & 3.17E-03$^{+}$ & \textbf{1.30E-01}$^{\approx}$ & 3.06E-04$^{+}$ & 1.74E-05$^{+}$ & 7.50E-05$^{+}$ \\
+F4 Expanded Rosenbrock plus Griewank & 2.82E-06$^{+}$ & 4.75E-04$^{+}$ & 4.01E-10$^{+}$ & 2.93E-08$^{+}$ & 6.67E-10$^{+}$ & 4.75E-04$^{+}$ & 2.30E-09$^{+}$ & 1.43E-07$^{+}$ & 4.75E-04$^{+}$ & 1.96E-09$^{+}$ & 1.96E-09$^{+}$ & 9.37E-07$^{+}$ \\
+\midrule
+\multicolumn{13}{l}{\textit{Hybrid functions}} \\
+\midrule
+F5 Hybrid Function 1 & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & \textbf{9.82E-01}$^{\approx}$ & 5.21E-03$^{-}$ & \textbf{1.40E-01}$^{\approx}$ & 2.84E-02$^{-}$ \\
+F6 Hybrid Function 2 & 4.19E-06$^{+}$ & 1.38E-05$^{+}$ & 9.33E-08$^{+}$ & 2.50E-05$^{+}$ & 4.19E-06$^{+}$ & 4.19E-06$^{+}$ & 3.49E-02$^{+}$ & 7.95E-04$^{+}$ & \textbf{1.00E+00}$^{\approx}$ & \textbf{1.00E+00}$^{\approx}$ & \textbf{1.00E+00}$^{\approx}$ & \textbf{1.31E-01}$^{\approx}$ \\
+F7 Hybrid Function 3 & 3.62E-10$^{+}$ & 4.02E-10$^{+}$ & 3.62E-10$^{+}$ & 4.08E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.37E-04$^{-}$ & 3.55E-05$^{-}$ & 4.01E-05$^{-}$ & 1.84E-04$^{-}$ \\
+\midrule
+\multicolumn{13}{l}{\textit{Composition functions}} \\
+\midrule
+F8 Composition Function 1 & 7.77E-08$^{+}$ & 3.36E-06$^{+}$ & 5.08E-09$^{+}$ & 9.09E-08$^{+}$ & 5.97E-10$^{+}$ & 8.78E-07$^{+}$ & \textbf{1.30E-01}$^{\approx}$ & 3.45E-07$^{+}$ & 1.71E-03$^{-}$ & 6.76E-04$^{-}$ & 6.34E-04$^{-}$ & 2.55E-05$^{-}$ \\
+F9 Composition Function 2 & 3.61E-03$^{+}$ & 7.05E-04$^{+}$ & 9.19E-07$^{+}$ & 3.29E-05$^{+}$ & 2.49E-03$^{+}$ & 3.82E-05$^{+}$ & 6.69E-09$^{-}$ & 1.60E-06$^{+}$ & 6.80E-03$^{-}$ & 6.80E-03$^{-}$ & 6.80E-03$^{-}$ & 2.99E-05$^{-}$ \\
+F10 Composition Function 3 & 4.94E-04$^{+}$ & 7.81E-03$^{+}$ & 2.08E-06$^{+}$ & 5.05E-04$^{+}$ & 1.64E-05$^{+}$ & 7.80E-03$^{+}$ & \textbf{6.51E-01}$^{\approx}$ & 6.13E-04$^{+}$ & \textbf{9.47E-01}$^{\approx}$ & \textbf{1.20E-01}$^{\approx}$ & \textbf{9.47E-01}$^{\approx}$ & \textbf{5.65E-01}$^{\approx}$ \\
+\midrule
++/$\approx$/$-$ & 10/0/0 & 10/0/0 & 10/0/0 & 10/0/0 & 9/1/0 & 9/1/0 & 6/2/2 & 9/1/0 & 1/4/5 & 3/2/5 & 3/3/4 & 2/3/5 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{sidewaystable}
+
+\clearpage
+\begin{sidewaystable}
+\centering
+\caption{CEC 2022, D = 10. p-values of the two-sided Mann-Whitney U test (Wilcoxon rank-sum) of UEDO-ES vs each algorithm over the 30 runs, $p \geq 0.05$ in bold. $^{+}$ UEDO-ES significantly better, $^{\approx}$ no significant difference, $^{-}$ UEDO-ES significantly worse. All $p$-values and marks are adjusted with the Holm procedure over the twelve competitors of each function}
+\label{tab:s_p_2022_10}
+\begin{adjustbox}{max width=\textheight, max totalheight=0.9\textwidth}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+Function & vs MVO & vs GBO & vs NRBO & vs RUN & vs GWO & vs PSO & vs ABC & vs GA & vs L-SHADE & vs jSO & vs jSOa & vs NL-SHADE-LBC \\
+\midrule
+\midrule
+\multicolumn{13}{l}{\textit{Unimodal function}} \\
+\midrule
+F1 Shifted and full Rotated Zakharov & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 2.44E-04$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 2.63E-04$^{-}$ & 2.64E-09$^{-}$ & 8.27E-07$^{-}$ & 7.19E-04$^{-}$ \\
+\midrule
+\multicolumn{13}{l}{\textit{Basic functions}} \\
+\midrule
+F2 Shifted and full Rotated Rosenbrock & 2.67E-02$^{+}$ & \textbf{1.00E+00}$^{\approx}$ & 3.62E-10$^{+}$ & \textbf{1.00E+00}$^{\approx}$ & 3.96E-07$^{+}$ & \textbf{1.00E+00}$^{\approx}$ & 2.86E-03$^{-}$ & \textbf{1.00E+00}$^{\approx}$ & \textbf{3.05E-01}$^{\approx}$ & \textbf{1.00E+00}$^{\approx}$ & \textbf{4.94E-01}$^{\approx}$ & 1.83E-08$^{-}$ \\
+F3 Shifted and full Rotated Expanded Schaffer f6 & 3.62E-10$^{+}$ & 2.85E-08$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & \textbf{1.96E-01}$^{\approx}$ & 3.62E-10$^{-}$ & 3.62E-10$^{+}$ & 2.21E-04$^{-}$ & 3.62E-10$^{-}$ & 1.53E-07$^{-}$ & 3.62E-10$^{-}$ \\
+F4 Shifted and full Rotated Non-Continuous Rastrigin & 8.82E-08$^{+}$ & 6.87E-07$^{+}$ & 3.62E-10$^{+}$ & 3.82E-09$^{+}$ & 2.47E-05$^{+}$ & 3.86E-05$^{+}$ & 4.06E-10$^{+}$ & 1.27E-08$^{+}$ & \textbf{1.78E-01}$^{\approx}$ & \textbf{1.00E+00}$^{\approx}$ & \textbf{1.00E+00}$^{\approx}$ & 1.21E-02$^{+}$ \\
+F5 Shifted and full Rotated Levy & 3.61E-10$^{+}$ & 1.59E-09$^{+}$ & 3.61E-10$^{+}$ & 3.61E-10$^{+}$ & 3.61E-10$^{+}$ & \textbf{2.38E-01}$^{\approx}$ & 3.61E-10$^{+}$ & 3.61E-10$^{+}$ & 2.36E-08$^{-}$ & 3.61E-10$^{-}$ & 4.95E-10$^{-}$ & 9.18E-10$^{-}$ \\
+\midrule
+\multicolumn{13}{l}{\textit{Hybrid functions}} \\
+\midrule
+F6 Hybrid Function 1 & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 3.62E-10$^{+}$ & 2.20E-07$^{-}$ & 8.91E-09$^{-}$ & 7.17E-08$^{-}$ & 1.67E-07$^{-}$ \\
+F7 Hybrid Function 2 & 2.31E-06$^{+}$ & 4.34E-03$^{+}$ & 3.62E-10$^{+}$ & 1.70E-08$^{+}$ & 3.08E-07$^{+}$ & 6.52E-04$^{+}$ & 5.02E-03$^{-}$ & \textbf{1.11E-01}$^{\approx}$ & 2.03E-02$^{-}$ & \textbf{1.02E-01}$^{\approx}$ & \textbf{1.11E-01}$^{\approx}$ & 4.38E-03$^{-}$ \\
+F8 Hybrid Function 3 & 2.37E-09$^{+}$ & 4.27E-02$^{+}$ & 3.62E-10$^{+}$ & 3.57E-07$^{+}$ & 4.57E-08$^{+}$ & \textbf{6.37E-02}$^{\approx}$ & \textbf{6.37E-02}$^{\approx}$ & \textbf{7.03E-02}$^{\approx}$ & \textbf{6.37E-02}$^{\approx}$ & 4.27E-02$^{+}$ & 2.53E-04$^{+}$ & \textbf{4.04E-01}$^{\approx}$ \\
+\midrule
+\multicolumn{13}{l}{\textit{Composition functions}} \\
+\midrule
+F9 Composition Function 1 & 2.41E-10$^{+}$ & 1.45E-11$^{-}$ & 2.41E-10$^{+}$ & 2.41E-10$^{+}$ & 2.41E-10$^{+}$ & 6.63E-03$^{-}$ & 2.13E-07$^{+}$ & 2.41E-10$^{+}$ & 1.26E-10$^{-}$ & 8.86E-11$^{-}$ & 3.46E-11$^{-}$ & 2.41E-10$^{+}$ \\
+F10 Composition Function 2 & 4.72E-05$^{+}$ & 4.48E-06$^{+}$ & 1.07E-08$^{+}$ & 8.48E-08$^{+}$ & 2.14E-06$^{+}$ & 7.49E-04$^{+}$ & 3.62E-10$^{-}$ & 1.50E-03$^{+}$ & \textbf{1.00E+00}$^{\approx}$ & \textbf{1.00E+00}$^{\approx}$ & \textbf{1.00E+00}$^{\approx}$ & \textbf{1.00E+00}$^{\approx}$ \\
+F11 Composition Function 3 & 1.19E-07$^{+}$ & 9.71E-03$^{-}$ & 3.13E-09$^{+}$ & 4.22E-04$^{+}$ & 1.09E-07$^{+}$ & \textbf{4.97E-01}$^{\approx}$ & 1.87E-07$^{+}$ & 1.09E-07$^{+}$ & 3.69E-09$^{-}$ & 3.62E-10$^{-}$ & 6.04E-10$^{-}$ & 2.37E-09$^{-}$ \\
+F12 Composition Function 4 & 3.52E-06$^{+}$ & 6.17E-05$^{+}$ & 3.57E-10$^{+}$ & 4.66E-08$^{+}$ & 1.42E-08$^{+}$ & 3.57E-10$^{+}$ & 4.07E-10$^{+}$ & 4.91E-10$^{+}$ & \textbf{4.29E-01}$^{\approx}$ & 3.85E-06$^{+}$ & 2.70E-05$^{+}$ & 4.91E-10$^{+}$ \\
+\midrule
++/$\approx$/$-$ & 12/0/0 & 9/1/2 & 12/0/0 & 11/1/0 & 12/0/0 & 6/5/1 & 7/1/4 & 9/3/0 & 0/5/7 & 2/4/6 & 2/4/6 & 3/2/7 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{sidewaystable}
+
+\clearpage
+\subsection*{Boxplots}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2005_d10_0.pdf}
+\caption{CEC 2005, D = 10, unimodal functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2005_10_0}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2005_d10_1.pdf}
+\caption{CEC 2005, D = 10, basic multimodal functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2005_10_1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2005_d10_2.pdf}
+\caption{CEC 2005, D = 10, expanded multimodal functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2005_10_2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2005_d10_3.pdf}
+\caption{CEC 2005, D = 10, hybrid composition functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2005_10_3}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2005_d30_0.pdf}
+\caption{CEC 2005, D = 30, unimodal functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2005_30_0}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2005_d30_1.pdf}
+\caption{CEC 2005, D = 30, basic multimodal functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2005_30_1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2005_d30_2.pdf}
+\caption{CEC 2005, D = 30, expanded multimodal functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2005_30_2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2005_d30_3.pdf}
+\caption{CEC 2005, D = 30, hybrid composition functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2005_30_3}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2005_d50_0.pdf}
+\caption{CEC 2005, D = 50, unimodal functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2005_50_0}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2005_d50_1.pdf}
+\caption{CEC 2005, D = 50, basic multimodal functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2005_50_1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2005_d50_2.pdf}
+\caption{CEC 2005, D = 50, expanded multimodal functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2005_50_2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2005_d50_3.pdf}
+\caption{CEC 2005, D = 50, hybrid composition functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2005_50_3}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2020_d10_0.pdf}
+\caption{CEC 2020, D = 10, unimodal function. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2020_10_0}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2020_d10_1.pdf}
+\caption{CEC 2020, D = 10, basic functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2020_10_1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2020_d10_2.pdf}
+\caption{CEC 2020, D = 10, hybrid functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2020_10_2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2020_d10_3.pdf}
+\caption{CEC 2020, D = 10, composition functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2020_10_3}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2020_d20_0.pdf}
+\caption{CEC 2020, D = 20, unimodal function. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2020_20_0}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2020_d20_1.pdf}
+\caption{CEC 2020, D = 20, basic functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2020_20_1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2020_d20_2.pdf}
+\caption{CEC 2020, D = 20, hybrid functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2020_20_2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2020_d20_3.pdf}
+\caption{CEC 2020, D = 20, composition functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2020_20_3}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2022_d10_0.pdf}
+\caption{CEC 2022, D = 10, unimodal function. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2022_10_0}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2022_d10_1.pdf}
+\caption{CEC 2022, D = 10, basic functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2022_10_1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2022_d10_2.pdf}
+\caption{CEC 2022, D = 10, hybrid functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2022_10_2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2022_d10_3.pdf}
+\caption{CEC 2022, D = 10, composition functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2022_10_3}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2022_d20_0.pdf}
+\caption{CEC 2022, D = 20, unimodal function. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2022_20_0}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2022_d20_1.pdf}
+\caption{CEC 2022, D = 20, basic functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2022_20_1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2022_d20_2.pdf}
+\caption{CEC 2022, D = 20, hybrid functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2022_20_2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/box_2022_d20_3.pdf}
+\caption{CEC 2022, D = 20, composition functions. Error over 30 runs, outliers not shown, log scale when the panel spans more than two decades, errors below 1e-8 drawn at 1e-8}
+\label{fig:box_2022_20_3}
+\end{figure}
+
+\clearpage
+\subsection*{Search history}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/history_2d_F1.pdf}
+\caption{UEDO-ES on CEC 2005 F1 in 2 dimensions, one run, 3000 evaluations, parameters tuned for 15000 evaluations. Landscape of $\log_{10}$ of the error. Search history with every evaluated solution, darker is later, black line is the path of the best solution and the red star the global optimum. Trajectory of $x_1$ of the best solution. Convergence of the error of the best solution}
+\label{fig:hist_F1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/history_2d_F13.pdf}
+\caption{UEDO-ES on CEC 2005 F13 in 2 dimensions, one run, 3000 evaluations, parameters tuned for 15000 evaluations. Landscape of $\log_{10}$ of the error. Search history with every evaluated solution, darker is later, black line is the path of the best solution and the red star the global optimum. Trajectory of $x_1$ of the best solution. Convergence of the error of the best solution}
+\label{fig:hist_F13}
+\end{figure}
+
+\end{document}
